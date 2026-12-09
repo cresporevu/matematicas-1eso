@@ -19,7 +19,7 @@
   <div class="actions" id="topActions">
     <button class="pill" id="btnTheory" type="button">Teoría</button>
     <button class="pill" id="btnTry" type="button">Ahora hazlo tú</button>
-    <button class="pill exam-btn" id="btnExamMode" type="button">Modo Examen (15 ej.)</button>
+    <button class="pill exam-btn" id="btnExamMode" type="button">Modo Examen</button>
   </div>
 </header>
 
@@ -50,36 +50,82 @@
       <button type="button" class="m-pill" id="mFactors">2.º Factorizando (rayita)</button>
     </div>
     <div id="rows"></div>
+
+    <!-- ZONA DE RESPUESTA INTERACTIVA -->
     <div class="try">
       <label for="ans" id="ansLabel">¿Cuánto da? Escribe el resultado:</label>
-      <div class="line">
-        <input id="ans" type="text" inputmode="text" autocomplete="off" placeholder="24" style="width:15ch;">
+
+      <!-- MODO A: Input numérico para m.c.m. y M.C.D. -->
+      <div class="line" id="numInputWrap">
+        <input id="ans" type="text" inputmode="numeric" autocomplete="off" placeholder="24" style="width:12ch;">
         <button class="btn" id="check" type="button">Comprobar</button>
         <button class="link" id="giveup" type="button">Ver la resolución</button>
       </div>
+
+      <!-- MODO B: Botonera visual de exponentes primos para Factorización -->
+      <div id="factorInputWrap" class="hidden">
+        <div class="factor-builder" id="studyFactorBuilder"></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;">
+          <div class="factor-preview" id="studyFactorPreview">Selecciona los factores primos</div>
+          <button class="btn" id="checkFactor" type="button">Comprobar</button>
+          <button class="link" id="giveupFactor" type="button">Ver la resolución</button>
+        </div>
+      </div>
+
       <p class="fb" id="fb" role="status"></p>
       <p class="meta" id="score" hidden style="margin-top:10px;"></p>
     </div>
   </section>
 </main>
 
-<!-- VISTA TEORÍA -->
+<!-- VISTA TEORÍA AMPLIADA -->
 <section class="exam-container hidden" id="theoryView">
   <div class="exam-card">
     <div class="exam-header">
       <span class="exam-badge">TEORÍA · DIVISIBILIDAD (1.º ESO)</span>
       <button class="link" id="btnCloseTheory" type="button">← Volver a los ejercicios</button>
     </div>
-    <h2 style="margin:0 0 6px;font-family:var(--math);">Factorización, m.c.m. y M.C.D.</h2>
-    <p style="color:var(--mut);margin:0;">Repasa cómo descomponer con la rayita vertical y los dos métodos para calcular el mínimo común múltiplo y el máximo común divisor.</p>
+    <h2 style="margin:0 0 6px;font-family:var(--math);">Conceptos clave, números primos, m.c.m. y M.C.D.</h2>
+    <p style="color:var(--mut);margin:0;">Repasa las definiciones fundamentales y los dos métodos de cálculo.</p>
 
     <div class="theory-grid">
       <div class="theory-box">
-        <h3>1. Descomposición en factores primos (la rayita)</h3>
+        <h3>1. Relación entre divisible, múltiplo y divisor</h3>
+        <p>Cuando al dividir un número natural <strong>a</strong> entre otro número natural <strong>b</strong> la división es <strong>exacta</strong> (resto 0), decimos tres cosas equivalentes:</p>
         <ul>
-          <li>Colocamos el número a la izquierda de una <strong>línea vertical</strong>.</li>
-          <li>Dividimos entre el <strong>número primo más pequeño</strong> posible (2, 3, 5, 7, 11...) que dé división exacta.</li>
-          <li>Escribimos el primo a la derecha y el cociente debajo a la izquierda, hasta llegar a <strong>1</strong>.</li>
+          <li><strong>a es divisible por b</strong> (o entre b).</li>
+          <li><strong>a es múltiplo de b</strong> (se obtiene multiplicando <em>b</em> por un número natural).</li>
+          <li><strong>b es divisor de a</strong> (divide exactamente a <em>a</em>).</li>
+        </ul>
+        <div class="theory-ex">
+          Como 20 : 4 = 5 (resto 0):<br>
+          • 20 es <strong>divisible</strong> por 4.<br>
+          • 20 es <strong>múltiplo</strong> de 4.<br>
+          • 4 es <strong>divisor</strong> de 20.<br>
+          <em>Recuerda: el 1 es divisor de todos los números; los múltiplos son infinitos y los divisores son finitos.</em>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h3>2. Números primos y compuestos</h3>
+        <ul>
+          <li><strong>Número primo:</strong> solo tiene <strong>dos divisores</strong> distintos: el <strong>1</strong> y <strong>él mismo</strong>.<br>Primeros primos: <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29...</strong></li>
+          <li><strong>Número compuesto:</strong> tiene <strong>más de dos divisores</strong> (se puede descomponer como producto de primos).</li>
+          <li><strong>Casos especiales:</strong> El <strong>1</strong> no es ni primo ni compuesto (solo tiene 1 divisor). El <strong>2</strong> es el único número primo que es par.</li>
+        </ul>
+        <div class="theory-ex">
+          • 13 → divisores: 1 y 13 → <strong>Primo</strong>.<br>
+          • 12 → divisores: 1, 2, 3, 4, 6 y 12 → <strong>Compuesto</strong>.
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h3>3. Descomposición factorial y criterios</h3>
+        <ul>
+          <li><strong>Entre 2:</strong> acaba en cifra par (0, 2, 4, 6, 8).</li>
+          <li><strong>Entre 3:</strong> la suma de sus cifras es múltiplo de 3.</li>
+          <li><strong>Entre 5:</strong> acaba en 0 o en 5.</li>
+          <li><strong>Entre 11:</strong> diferencia entre cifras en lugar par e impar es 0 o múltiplo de 11.</li>
         </ul>
         <div class="theory-ex">
           60 | 2<br>
@@ -91,55 +137,38 @@
       </div>
 
       <div class="theory-box">
-        <h3>2. Criterios rápidos de divisibilidad</h3>
+        <h3>4. Cálculo de m.c.m. y M.C.D.</h3>
+        <p><strong>m.c.m.(a, b) — Mínimo Común Múltiplo:</strong></p>
         <ul>
-          <li><strong>Entre 2:</strong> acaba en cifra par (0, 2, 4, 6, 8).</li>
-          <li><strong>Entre 3:</strong> la suma de sus cifras es múltiplo de 3.</li>
-          <li><strong>Entre 5:</strong> acaba en 0 o en 5.</li>
-          <li><strong>Entre 11:</strong> diferencia entre cifras en lugar par e impar es 0 o múltiplo de 11.</li>
+          <li><em>Por listas:</em> escribimos los primeros múltiplos y elegimos el <strong>menor común</strong> (distinto de 0).</li>
+          <li><em>Factorizando:</em> factores <strong>comunes y no comunes al mayor exponente</strong>.</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>M.C.D.(a, b) — Máximo Común Divisor:</strong></p>
+        <ul>
+          <li><em>Por listas:</em> escribimos todos los divisores y elegimos el <strong>mayor común</strong>.</li>
+          <li><em>Factorizando:</em> solo factores <strong>comunes al menor exponente</strong> (si no hay ninguno, es 1).</li>
         </ul>
         <div class="theory-ex">
-          84 → acaba en 4 (par) → divisible entre 2.<br>
-          42 → acaba en 2 (par) → divisible entre 2.<br>
-          21 → 2 + 1 = 3 → divisible entre 3.
-        </div>
-      </div>
-
-      <div class="theory-box">
-        <h3>3. Mínimo Común Múltiplo: m.c.m.(a, b)</h3>
-        <p><strong>Método 1 (Listas de múltiplos):</strong> Escribimos los primeros múltiplos de cada número, rodeamos los comunes y elegimos el <strong>menor</strong> (distinto de 0).</p>
-        <p><strong>Método 2 (Factorizando):</strong> Descomponemos ambos números y multiplicamos los <strong>factores comunes y no comunes elevados al mayor exponente</strong>.</p>
-        <div class="theory-ex">
           12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3²<br>
-          m.c.m.(12, 18) = 2² · 3² = 4 · 9 = <strong>36</strong>
-        </div>
-      </div>
-
-      <div class="theory-box">
-        <h3>4. Máximo Común Divisor: M.C.D.(a, b)</h3>
-        <p><strong>Método 1 (Listas de divisores):</strong> Escribimos todos los divisores de cada número, rodeamos los comunes y elegimos el <strong>mayor</strong>.</p>
-        <p><strong>Método 2 (Factorizando):</strong> Descomponemos ambos números y multiplicamos <strong>solo los factores comunes elevados al menor exponente</strong> (si no hay ninguno, es 1).</p>
-        <div class="theory-ex">
-          12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3²<br>
-          M.C.D.(12, 18) = 2 · 3 = <strong>6</strong>
+          m.c.m.(12, 18) = 2² · 3² = <strong>36</strong> &nbsp;|&nbsp; M.C.D.(12, 18) = 2 · 3 = <strong>6</strong>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- VISTA 2: MODO EXAMEN REAL (15 EJERCICIOS · SIN LÍMITE DE TIEMPO · ANTI-TRAMPAS) -->
+<!-- VISTA 2: MODO EXAMEN REAL (14 PREGUNTAS: 6 TEST + 8 PRÁCTICOS) -->
 <section class="exam-container hidden" id="examView">
   <div class="exam-card" id="examSetup">
     <div class="exam-header">
       <span class="exam-badge">EVALUACIÓN · 1.º ESO</span>
       <button class="link" id="btnBackToStudy" type="button">← Volver al modo estudio</button>
     </div>
-    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen de Divisibilidad (15 ejercicios)</h2>
-    <p style="color:var(--mut);margin:0 0 16px;">Incluye factorización en números primos, m.c.m. y M.C.D. Lee las condiciones antes de empezar:</p>
+    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen de Divisibilidad</h2>
+    <p style="color:var(--mut);margin:0 0 16px;">Consta de <strong>14 preguntas</strong> (6 cuestiones teóricas tipo test y 8 ejercicios prácticos de factorización, m.c.m. y M.C.D.):</p>
     <ul class="rules-list">
-      <li>Consta de <strong>15 ejercicios</strong> (5 de descomposición factorial, 5 de m.c.m. y 5 de M.C.D.).</li>
-      <li>Para escribir potencias en las factorizaciones usa el símbolo <strong>^</strong> o el número seguido (por ejemplo: <code>2^2 * 3 * 5</code> o <code>2^2 · 3 · 5</code>).</li>
+      <li><strong>Parte 1 (6 preguntas tipo test):</strong> selecciona la única afirmación verdadera sobre múltiplos, divisores, números primos y criterios de divisibilidad.</li>
+      <li><strong>Parte 2 (8 ejercicios prácticos):</strong> 2 de factorización en primos (con botones de exponentes), 3 de m.c.m. y 3 de M.C.D.</li>
       <li><strong>No se puede volver atrás</strong> una vez enviada una pregunta. Si cambias de pestaña o ventana quedará registrado en el informe.</li>
     </ul>
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px;">
@@ -155,13 +184,13 @@
         </div>
       </div>
     </div>
-    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 15 preguntas</button>
+    <button class="btn" id="btnStartExam" type="button">Comenzar examen</button>
     <p class="fb no" id="setupError"></p>
   </div>
 
   <div class="exam-card hidden" id="examRunning">
     <div class="exam-header">
-      <span class="exam-badge" id="examCounter">Pregunta 1 de 15</span>
+      <span class="exam-badge" id="examCounter">Pregunta 1 de 14</span>
       <div class="exam-stats">
         <span id="examStudentTag" style="color:var(--mut);"></span>
         <span class="timer-pill" id="examElapsed" title="Tiempo transcurrido">⏱ 00:00</span>
@@ -169,21 +198,45 @@
     </div>
 
     <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="examProgressFill" style="width:6.6%;"></div>
+      <div class="progress-bar-fill" id="examProgressFill" style="width:6%;"></div>
     </div>
 
     <div class="anti-cheat-banner" id="cheatBanner"></div>
 
-    <div class="exam-canvas-wrap" oncontextmenu="return false;">
-      <canvas id="examCanvas" width="760" height="135"></canvas>
+    <!-- Contenedor para preguntas tipo test -->
+    <div id="examMcqWrap" class="hidden">
+      <div class="mcq-box">
+        <p class="mcq-question" id="mcqQuestionText"></p>
+        <div class="mcq-options" id="mcqOptionsContainer"></div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn" id="btnSubmitMcq" type="button">Siguiente pregunta →</button>
+      </div>
     </div>
 
-    <div class="exam-input-group">
-      <span style="font-family:var(--math);font-size:1.8rem;font-weight:700;">=</span>
-      <input type="text" id="examAnswerInput" placeholder="Resultado" autocomplete="off" spellcheck="false" style="width:16ch;">
-      <button class="btn" id="btnSubmitExamAnswer" type="button">Siguiente pregunta →</button>
+    <!-- Contenedor para preguntas prácticas (Canvas + respuesta) -->
+    <div id="examPracticeWrap" class="hidden">
+      <div class="exam-canvas-wrap" oncontextmenu="return false;">
+        <canvas id="examCanvas" width="760" height="135"></canvas>
+      </div>
+
+      <!-- Entrada numérica (mcm / MCD) -->
+      <div class="exam-input-group" id="examNumGroup">
+        <span style="font-family:var(--math);font-size:1.8rem;font-weight:700;">=</span>
+        <input type="text" id="examAnswerInput" inputmode="numeric" placeholder="Resultado" autocomplete="off" spellcheck="false" style="width:12ch;">
+        <button class="btn" id="btnSubmitExamAnswer" type="button">Siguiente pregunta →</button>
+      </div>
+
+      <!-- Entrada visual de factores primos (Factorización) -->
+      <div id="examFactorGroup" class="hidden" style="text-align:center;">
+        <div class="factor-builder" id="examFactorBuilder" style="justify-content:center;"></div>
+        <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          <div class="factor-preview" id="examFactorPreview">Selecciona los factores</div>
+          <button class="btn" id="btnSubmitExamFactor" type="button">Siguiente pregunta →</button>
+        </div>
+      </div>
     </div>
-    <p style="text-align:center;font-size:.85rem;color:var(--mut);margin:8px 0 0;" id="examFormatHint"></p>
+
     <p class="fb no" id="examInputError" style="text-align:center;"></p>
   </div>
 
@@ -199,7 +252,7 @@
       <div class="report-grid">
         <div class="stat-tile">
           <div class="lbl">Aciertos</div>
-          <div class="val" id="repScore">0 / 15</div>
+          <div class="val" id="repScore">0 / 14</div>
         </div>
         <div class="stat-tile">
           <div class="lbl">Calificación</div>
@@ -220,13 +273,13 @@
       </div>
     </div>
 
-    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 15 operaciones</h3>
+    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las preguntas</h3>
     <div style="overflow-x:auto;">
       <table class="review-table">
         <thead>
           <tr>
             <th>#</th>
-            <th>Ejercicio</th>
+            <th>Pregunta / Ejercicio</th>
             <th>Tu respuesta</th>
             <th>Correcta</th>
             <th>Tiempo</th>
@@ -244,6 +297,332 @@ document.addEventListener('DOMContentLoaded', function() {
   function $(id) { return document.getElementById(id); }
 
   /* =========================================================
+     BANCO AMPLIO DE PREGUNTAS TIPO TEST (DIVISIBILIDAD 1.º ESO)
+     ========================================================= */
+  var MCQ_BANK = [
+    {
+      q: "Sobre la divisibilidad y el número 1, ¿cuál de estas afirmaciones es verdadera?",
+      opts: [
+        "El número 1 es divisor de cualquier número natural.",
+        "El número 1 es el primer número primo de la lista de números naturales.",
+        "El número 1 es múltiplo de todos los números naturales.",
+        "El número 1 tiene infinitos divisores distintos."
+      ],
+      ans: 0
+    },
+    {
+      q: "Respecto a los números primos y compuestos, señala la opción correcta:",
+      opts: [
+        "El único número par que es un número primo es el 2.",
+        "Todos los números impares son necesariamente números primos.",
+        "Un número compuesto se caracteriza por tener solo dos divisores.",
+        "Todos los números primos terminan siempre en cifra impar."
+      ],
+      ans: 0
+    },
+    {
+      q: "Aplicando los criterios de divisibilidad usuales, ¿cuál es verdadera?",
+      opts: [
+        "Si la suma de las cifras de un número es 15, dicho número es divisible por 3.",
+        "Un número es divisible por 3 si su última cifra es un 3 o un 9.",
+        "Si un número es divisible por 5, sus dos últimas cifras tienen que ser cero.",
+        "Cualquier número terminado en cifra impar es divisible entre 2."
+      ],
+      ans: 0
+    },
+    {
+      q: "Sobre las relaciones entre múltiplos y divisores, indica la respuesta correcta:",
+      opts: [
+        "Si a es divisor de b, entonces se cumple que b es múltiplo de a.",
+        "El número de múltiplos que tiene un número positivo es finito.",
+        "Si un número es múltiplo de 10, no puede ser divisible por 2 ni por 5.",
+        "Un número siempre es menor que cualquiera de sus divisores positivos."
+      ],
+      ans: 0
+    },
+    {
+      q: "En relación con el m.c.d. y el m.c.m., ¿qué afirmación es verdadera?",
+      opts: [
+        "El m.c.m. de dos números siempre es mayor o igual que cualquiera de ellos.",
+        "El m.c.d. de dos números primos entre sí siempre da como resultado 0.",
+        "Para calcular el m.c.m. tomamos solo los factores comunes con el menor exponente.",
+        "La suma de dos números primos cualesquiera siempre vuelve a ser otro número primo."
+      ],
+      ans: 0
+    },
+    {
+      q: "Sobre los múltiplos y divisores de un número natural, marca la correcta:",
+      opts: [
+        "El número 1 es divisor de cualquier número natural.",
+        "El número 0 es divisor de todos los números naturales.",
+        "Todo número natural tiene un número finito de múltiplos.",
+        "Si un número es múltiplo de 6, no puede ser múltiplo de 3."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuándo decimos que un número natural es divisible por 11?",
+      opts: [
+        "Cuando la diferencia entre la suma de las cifras de lugar par y la suma de las de lugar impar es 0 o múltiplo de 11.",
+        "Cuando sus dos últimas cifras forman un número terminado en 1.",
+        "Cuando la suma de todas sus cifras es igual a 11.",
+        "Cuando es un número impar mayor que 10."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si sabemos que 12 es múltiplo de 4, ¿qué relación equivalente se cumple?",
+      opts: [
+        "12 es divisible por 4 y 4 es divisor de 12.",
+        "4 es divisible por 12 y 12 es divisor de 4.",
+        "4 es múltiplo de 12.",
+        "12 y 4 son números primos entre sí."
+      ],
+      ans: 0
+    },
+    {
+      q: "Sobre la cantidad de múltiplos y divisores de un número natural mayor que 1:",
+      opts: [
+        "Los múltiplos de cualquier número positivo son infinitos, mientras que sus divisores son finitos.",
+        "Tanto los múltiplos como los divisores de un número son infinitos.",
+        "El número 15 tiene infinitos divisores.",
+        "Todos los números compuestos terminan en cifra par."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Qué significa que dos números naturales sean «primos entre sí»?",
+      opts: [
+        "Que su único divisor común es el 1, es decir, M.C.D.(a, b) = 1.",
+        "Que los dos números tienen que ser obligatoriamente números primos.",
+        "Que su mínimo común múltiplo es igual a 1.",
+        "Que uno es múltiplo del otro."
+      ],
+      ans: 0
+    },
+    {
+      q: "Para calcular el M.C.D. de dos números mediante su descomposición factorial:",
+      opts: [
+        "Elegimos solo los factores primos comunes elevados al menor exponente.",
+        "Elegimos todos los factores comunes y no comunes elevados al mayor exponente.",
+        "Elegimos solo los factores no comunes elevados al mayor exponente.",
+        "Sumamos todos los exponentes de los factores primos."
+      ],
+      ans: 0
+    },
+    {
+      q: "Para calcular el m.c.m. de dos números mediante su descomposición factorial:",
+      opts: [
+        "Elegimos los factores primos comunes y no comunes elevados al mayor exponente.",
+        "Elegimos solo los factores primos comunes elevados al menor exponente.",
+        "Multiplicamos los dos números y dividimos entre 2.",
+        "Elegimos solo los factores comunes con el mayor exponente."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuál de los siguientes números es un número compuesto?",
+      opts: [
+        "51 (porque 51 = 3 · 17, tiene más de dos divisores).",
+        "29 (porque solo es divisible entre 1 y 29).",
+        "37 (porque es impar y solo tiene dos divisores).",
+        "1 (porque es la unidad)."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si un número es divisible a la vez por 2 y por 3, entonces podemos asegurar que:",
+      opts: [
+        "Es divisible por 6.",
+        "Es divisible por 5.",
+        "Es un número primo.",
+        "Acaba obligatoriamente en 6."
+      ],
+      ans: 0
+    },
+    {
+      q: "Sobre los divisores de un número natural N (con N > 1), ¿qué afirmación es siempre cierta?",
+      opts: [
+        "El menor divisor positivo de N es 1 y el mayor divisor positivo de N es el propio N.",
+        "Todos los divisores de N son mayores que N.",
+        "El 0 es siempre el menor divisor de N.",
+        "N tiene exactamente dos divisores siempre que sea impar."
+      ],
+      ans: 0
+    },
+    {
+      q: "Un número natural es divisible por 5 cuando:",
+      opts: [
+        "Su última cifra es 0 o 5.",
+        "La suma de sus cifras es 5 o múltiplo de 5.",
+        "Sus dos últimas cifras son 55.",
+        "Es un número impar."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si el número A es múltiplo del número B (con B > 0), ¿cuánto vale su M.C.D.(A, B)?",
+      opts: [
+        "Vale B (el menor de los dos).",
+        "Vale A (el mayor de los dos).",
+        "Vale siempre 1.",
+        "Vale A · B."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si el número A es múltiplo del número B (con B > 0), ¿cuánto vale su m.c.m.(A, B)?",
+      opts: [
+        "Vale A (el mayor de los dos).",
+        "Vale B (el menor de los dos).",
+        "Vale siempre 1.",
+        "Vale A + B."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuántos divisores distintos tiene exactamente cualquier número primo?",
+      opts: [
+        "Exactamente 2 divisores: el 1 y él mismo.",
+        "Solo 1 divisor: él mismo.",
+        "Infinitos divisores.",
+        "Al menos 3 divisores distintos."
+      ],
+      ans: 0
+    },
+    {
+      q: "Sobre el número 1, ¿a qué grupo pertenece?",
+      opts: [
+        "No es ni primo ni compuesto, porque solo tiene un divisor.",
+        "Es un número primo porque solo es divisible entre 1.",
+        "Es un número compuesto porque es impar.",
+        "Es el único número primo que es divisor de 2."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuál de los siguientes números es divisible por 9?",
+      opts: [
+        "738 (porque 7 + 3 + 8 = 18, que es múltiplo de 9).",
+        "129 (porque acaba en cifra 9).",
+        "345 (porque la suma de sus cifras es 12).",
+        "902 (porque empieza por 9)."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si un número natural es divisible por 10, ¿qué podemos afirmar con seguridad?",
+      opts: [
+        "Que es divisible por 2 y por 5 a la vez, y su última cifra es 0.",
+        "Que sus dos últimas cifras tienen que ser 00.",
+        "Que es divisible por 100.",
+        "Que es siempre un número primo."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuál de estas parejas de números son «primos entre sí»?",
+      opts: [
+        "8 y 15 (aunque ambos son compuestos, su único divisor común es 1).",
+        "6 y 9 (porque el 9 es impar).",
+        "14 y 21 (porque 14 es par y 21 es impar).",
+        "12 y 18 (porque ambos tienen varios divisores)."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si dos números A y B son primos entre sí, ¿cuánto vale su m.c.m.(A, B)?",
+      opts: [
+        "Vale A · B (el producto de ambos números).",
+        "Vale siempre 1.",
+        "Vale A + B.",
+        "Vale 0."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Qué condición cumple siempre el M.C.D. de dos números naturales?",
+      opts: [
+        "Es menor o igual que el más pequeño de los dos números.",
+        "Es siempre mayor que los dos números.",
+        "Es siempre mayor o igual que su m.c.m.",
+        "Es siempre un número primo."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuál de las siguientes descomposiciones en factores primos está escrita correctamente?",
+      opts: [
+        "36 = 2² · 3²",
+        "36 = 4 · 9 (porque 4 y 9 son factores).",
+        "36 = 2 · 3 · 6 (porque 2 · 3 · 6 = 36).",
+        "36 = 1 · 2² · 3²"
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Qué cifra debemos poner en el hueco de 43_ para que el número de tres cifras sea divisible por 2 y por 3 a la vez?",
+      opts: [
+        "La cifra 2 (formando 432: acaba en par y 4 + 3 + 2 = 9).",
+        "La cifra 5 (formando 435: 4 + 3 + 5 = 12).",
+        "La cifra 4 (formando 434: acaba en cifra par).",
+        "La cifra 0 (formando 430: acaba en 0)."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuántos números primos hay menores que 10?",
+      opts: [
+        "4 números primos (2, 3, 5 y 7).",
+        "5 números primos (1, 2, 3, 5 y 7).",
+        "3 números primos (3, 5 y 7).",
+        "6 números primos (1, 2, 3, 5, 7 y 9)."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si un número es múltiplo de 8, ¿de qué otros números es necesariamente múltiplo?",
+      opts: [
+        "De 1, de 2 y de 4 (que son los divisores de 8).",
+        "De 16 y de 24.",
+        "De 3 y de 6.",
+        "Solo de 2 y de 8."
+      ],
+      ans: 0
+    },
+    {
+      q: "¿Cuál de los siguientes números es divisible por 11?",
+      opts: [
+        "616 (cifras impares: 6 + 6 = 12; cifra par: 1; diferencia: 12 − 1 = 11).",
+        "112 (porque empieza por 11).",
+        "314 (porque 3 + 1 + 4 = 8).",
+        "521 (porque acaba en 1)."
+      ],
+      ans: 0
+    },
+    {
+      q: "Si el M.C.D.(a, b) = 1, ¿qué podemos asegurar sobre a y b?",
+      opts: [
+        "Que no tienen ningún factor primo en común en su descomposición.",
+        "Que alguno de los dos números vale 0.",
+        "Que ambos números son pares.",
+        "Que uno es el doble del otro."
+      ],
+      ans: 0
+    },
+    {
+      q: "Un número natural es divisible por 4 cuando:",
+      opts: [
+        "El número formado por sus dos últimas cifras es 00 o múltiplo de 4.",
+        "Su última cifra es 4 u 8.",
+        "La suma de sus cifras es múltiplo de 4.",
+        "Acaba en cualquier cifra par."
+      ],
+      ans: 0
+    }
+  ];
+
+  /* =========================================================
      UTILIDADES MATEMÁTICAS DE DIVISIBILIDAD
      ========================================================= */
   var SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
@@ -252,9 +631,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function primeSteps(n) {
-    var rows = [];
-    var cur = n;
-    var d = 2;
+    var rows = [], cur = n, d = 2;
     while (cur > 1) {
       if (cur % d === 0) {
         rows.push({ left: cur, prime: d, next: cur / d });
@@ -263,52 +640,52 @@ document.addEventListener('DOMContentLoaded', function() {
         d = (d === 2) ? 3 : d + 2;
       }
     }
-    return rows; // [{left: 60, prime: 2, next: 30}, ...]
+    return rows;
   }
 
   function primeMap(n) {
     var map = {};
-    primeSteps(n).forEach(function(r) {
-      map[r.prime] = (map[r.prime] || 0) + 1;
-    });
+    primeSteps(n).forEach(function(r) { map[r.prime] = (map[r.prime] || 0) + 1; });
     return map;
   }
 
   function formatFactorizationHTML(map, highlightPrimes) {
     var primes = Object.keys(map).map(Number).sort(function(a,b){ return a - b; });
+    if (!primes.length) return '1';
     return primes.map(function(p) {
       var e = map[p];
       var term = p + (e > 1 ? '<sup>' + e + '</sup>' : '');
-      if (highlightPrimes && highlightPrimes[p] === e) {
-        return '<span class="res">' + term + '</span>';
-      }
+      if (highlightPrimes && highlightPrimes[p] === e) return '<span class="res">' + term + '</span>';
       return term;
     }).join(' · ');
   }
 
   function formatFactorizationPlain(map) {
     var primes = Object.keys(map).map(Number).sort(function(a,b){ return a - b; });
+    if (!primes.length) return '—';
     return primes.map(function(p) {
       var e = map[p];
       return p + (e > 1 ? toSup(e) : '');
     }).join(' · ');
   }
 
-  function getDivisors(n) {
-    var divs = [];
-    for (var i = 1; i <= n; i++) {
-      if (n % i === 0) divs.push(i);
+  function sameFactorMaps(m1, m2) {
+    if (!m1 || !m2) return false;
+    var k1 = Object.keys(m1), k2 = Object.keys(m2);
+    if (k1.length !== k2.length) return false;
+    for (var i = 0; i < k1.length; i++) {
+      if (m1[k1[i]] !== m2[k1[i]]) return false;
     }
-    return divs;
+    return true;
   }
 
-  function gcd(a, b) {
-    while (b !== 0) { var t = b; b = a % b; a = t; }
-    return a;
+  function getDivisors(n) {
+    var divs = [];
+    for (var i = 1; i <= n; i++) if (n % i === 0) divs.push(i);
+    return divs;
   }
-  function lcm(a, b) {
-    return (a * b) / gcd(a, b);
-  }
+  function gcd(a, b) { while (b !== 0) { var t = b; b = a % b; a = t; } return a; }
+  function lcm(a, b) { return (a * b) / gcd(a, b); }
 
   function ruleExplanation(n, p) {
     if (p === 2) return n + ' acaba en cifra par (' + (n % 10) + '), así que es divisible entre 2.';
@@ -331,15 +708,77 @@ document.addEventListener('DOMContentLoaded', function() {
       html += '<tr' + rowClass + '><td class="left">' + steps[i].left + '</td><td class="right">' + pText + '</td></tr>';
       if (i >= visibleRows) break;
     }
-    if (visibleRows >= steps.length) {
-      html += '<tr><td class="left">1</td><td class="right"></td></tr>';
-    }
+    if (visibleRows >= steps.length) html += '<tr><td class="left">1</td><td class="right"></td></tr>';
     html += '</table>';
-    if (showProd) {
-      html += '<div class="fact-prod">' + n + ' = ' + formatFactorizationHTML(map) + '</div>';
-    }
+    if (showProd) html += '<div class="fact-prod">' + n + ' = ' + formatFactorizationHTML(map) + '</div>';
     html += '</div>';
     return html;
+  }
+
+  /* =========================================================
+     CONSTRUCTOR INTERACTIVO DE FACTORIZACIÓN (BOTONERA DE PRIMOS)
+     ========================================================= */
+  var PRIMES_UI = [2, 3, 5, 7, 11, 13];
+
+  function createFactorBuilder(containerEl, previewEl, targetNum) {
+    var state = {}; // {2: 0, 3: 0, ...}
+    PRIMES_UI.forEach(function(p) { state[p] = 0; });
+
+    function updateUI() {
+      containerEl.innerHTML = '';
+      var activeMap = {};
+      PRIMES_UI.forEach(function(p) {
+        var exp = state[p];
+        if (exp > 0) activeMap[p] = exp;
+
+        var box = document.createElement('div');
+        box.className = 'prime-stepper' + (exp > 0 ? ' has-exp' : '');
+
+        var btnMinus = document.createElement('button');
+        btnMinus.type = 'button';
+        btnMinus.textContent = '−';
+        btnMinus.setAttribute('aria-label', 'Quitar un factor ' + p);
+        btnMinus.addEventListener('click', function() {
+          if (state[p] > 0) { state[p]--; updateUI(); }
+        });
+
+        var label = document.createElement('span');
+        label.innerHTML = '<span class="p-base">' + p + '</span>' + (exp > 0 ? '<span class="p-exp">' + exp + '</span>' : '<span class="p-exp" style="opacity:.35">0</span>');
+
+        var btnPlus = document.createElement('button');
+        btnPlus.type = 'button';
+        btnPlus.textContent = '+';
+        btnPlus.setAttribute('aria-label', 'Añadir un factor ' + p);
+        btnPlus.addEventListener('click', function() {
+          if (state[p] < 8) { state[p]++; updateUI(); }
+        });
+
+        box.appendChild(btnMinus);
+        box.appendChild(label);
+        box.appendChild(btnPlus);
+        containerEl.appendChild(box);
+      });
+
+      var keys = Object.keys(activeMap);
+      if (!keys.length) {
+        previewEl.innerHTML = targetNum + ' = <span style="color:var(--mut);font-family:var(--ui);font-size:.95rem;font-weight:600;">pulsa + en cada primo</span>';
+      } else {
+        previewEl.innerHTML = targetNum + ' = ' + formatFactorizationHTML(activeMap);
+      }
+    }
+
+    updateUI();
+    return {
+      getMap: function() {
+        var res = {};
+        PRIMES_UI.forEach(function(p) { if (state[p] > 0) res[p] = state[p]; });
+        return res;
+      },
+      reset: function() {
+        PRIMES_UI.forEach(function(p) { state[p] = 0; });
+        updateUI();
+      }
+    };
   }
 
   /* =========================================================
@@ -355,8 +794,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
   }
 
-  // Números compuestos didácticos para 1.º ESO
-  var POOL_FACT = [12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 54, 56, 60, 63, 72, 75, 80, 84, 90, 96, 100, 108, 120, 140, 150, 180];
+  var POOL_FACT = [12, 18, 20, 24, 28, 30, 36, 40, 42, 44, 45, 48, 50, 52, 54, 56, 60, 63, 66, 70, 72, 75, 78, 80, 84, 90, 96, 98, 100, 108, 110, 120, 126, 132, 140, 150, 180];
   var PAIRS_SMALL = [
     [4, 6], [6, 8], [6, 9], [8, 12], [9, 12], [10, 15], [12, 15], [12, 16],
     [12, 18], [14, 21], [15, 20], [16, 24], [18, 24], [20, 30], [24, 36], [18, 30], [15, 25], [24, 30]
@@ -369,25 +807,11 @@ document.addEventListener('DOMContentLoaded', function() {
   function createProblem(level, seed) {
     var r = mulberry(seed * 13 + level * 7);
     function pick(arr) { return arr[Math.floor(r() * arr.length)]; }
-
-    if (level === 1) {
-      var n = pick(POOL_FACT);
-      return { type: 'fact', n: n };
-    }
-    if (level === 2) {
-      var p1 = pick(PAIRS_SMALL);
-      return { type: 'mcm', a: p1[0], b: p1[1] };
-    }
-    if (level === 3) {
-      var p2 = pick(PAIRS_SMALL);
-      return { type: 'mcd', a: p2[0], b: p2[1] };
-    }
-    if (level === 4) {
-      var p3 = pick(PAIRS_MED);
-      return { type: 'mcm', a: p3[0], b: p3[1] };
-    }
-    var p4 = pick(PAIRS_MED);
-    return { type: 'mcd', a: p4[0], b: p4[1] };
+    if (level === 1) return { type: 'fact', n: pick(POOL_FACT) };
+    if (level === 2) { var p1 = pick(PAIRS_SMALL); return { type: 'mcm', a: p1[0], b: p1[1] }; }
+    if (level === 3) { var p2 = pick(PAIRS_SMALL); return { type: 'mcd', a: p2[0], b: p2[1] }; }
+    if (level === 4) { var p3 = pick(PAIRS_MED); return { type: 'mcm', a: p3[0], b: p3[1] }; }
+    var p4 = pick(PAIRS_MED); return { type: 'mcd', a: p4[0], b: p4[1] };
   }
 
   /* =========================================================
@@ -395,19 +819,13 @@ document.addEventListener('DOMContentLoaded', function() {
      ========================================================= */
   function buildSteps(prob, method) {
     var steps = [];
-
-    // 1. DESCOMPOSICIÓN EN FACTORES PRIMOS (CON RAYITA)
     if (prob.type === 'fact') {
-      var n = prob.n;
-      var pSteps = primeSteps(n);
-      var map = primeMap(n);
-
+      var n = prob.n, pSteps = primeSteps(n), map = primeMap(n);
       steps.push({
         text: 'Colocamos ' + n + ' a la izquierda de la rayita vertical. Buscamos el número primo más pequeño (2, 3, 5, 7...) que lo divida exactamente.',
         detail: 'Los primeros números primos son 2, 3, 5, 7, 11, 13. Siempre empezamos probando por el 2.',
         render: function() { return '<div class="fact-wrap">' + renderRayitaBox(n, 0, 0, false) + '</div>'; }
       });
-
       pSteps.forEach(function(st, idx) {
         steps.push({
           text: 'Dividimos ' + st.left + ' entre ' + st.prime + ': ' + st.left + ' : ' + st.prime + ' = ' + st.next + '. Escribimos ' + st.prime + ' a la derecha y ' + st.next + ' debajo.',
@@ -415,9 +833,8 @@ document.addEventListener('DOMContentLoaded', function() {
           render: function() { return '<div class="fact-wrap">' + renderRayitaBox(n, idx + 1, idx, false) + '</div>'; }
         });
       });
-
       steps.push({
-        text: 'Como hemos llegado a 1 en la columna izquierda, hemos terminado. Multiplicamos todos los primos de la derecha agrupando los repetidos en forma de potencia: ' + n + ' = ' + formatFactorizationPlain(map) + '.',
+        text: 'Como hemos llegado a 1 en la columna izquierda, hemos terminado. Agrupamos los factores repetidos en forma de potencia: ' + n + ' = ' + formatFactorizationPlain(map) + '.',
         detail: 'Cada factor primo repetido varias veces se escribe con exponente (por ejemplo, 2 · 2 = 2²).',
         render: function() { return '<div class="fact-wrap">' + renderRayitaBox(n, pSteps.length, -1, true) + '</div>'; }
       });
@@ -425,11 +842,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     var a = prob.a, b = prob.b;
-
-    // 2. MÍNIMO COMÚN MÚLTIPLO (m.c.m.)
     if (prob.type === 'mcm') {
       var ansMcm = lcm(a, b);
-
       if (method === 'lists') {
         var countA = Math.max(8, Math.round(ansMcm / a) + 2);
         var countB = Math.max(8, Math.round(ansMcm / b) + 2);
@@ -441,223 +855,99 @@ document.addEventListener('DOMContentLoaded', function() {
         function renderLists(stage) {
           var h = '<div class="list-block"><div class="list-label">Múltiplos de ' + a + ':</div><div class="num-chips">';
           multA.forEach(function(v) {
-            var cls = 'chip';
-            if (stage >= 2 && v === ansMcm) cls += ' winner';
-            else if (stage >= 1 && commons.indexOf(v) !== -1) cls += ' common';
+            var cls = 'chip' + (stage >= 2 && v === ansMcm ? ' winner' : (stage >= 1 && commons.indexOf(v) !== -1 ? ' common' : ''));
             h += '<span class="' + cls + '">' + v + '</span>';
           });
-          h += '<span style="color:var(--mut);">…</span></div></div>';
-
-          h += '<div class="list-block"><div class="list-label">Múltiplos de ' + b + ':</div><div class="num-chips">';
+          h += '<span style="color:var(--mut);">…</span></div></div><div class="list-block"><div class="list-label">Múltiplos de ' + b + ':</div><div class="num-chips">';
           multB.forEach(function(v) {
-            var cls = 'chip';
-            if (stage >= 2 && v === ansMcm) cls += ' winner';
-            else if (stage >= 1 && commons.indexOf(v) !== -1) cls += ' common';
+            var cls = 'chip' + (stage >= 2 && v === ansMcm ? ' winner' : (stage >= 1 && commons.indexOf(v) !== -1 ? ' common' : ''));
             h += '<span class="' + cls + '">' + v + '</span>';
           });
           h += '<span style="color:var(--mut);">…</span></div></div>';
-
-          if (stage >= 2) {
-            h += '<div class="summary-callout">El menor de los múltiplos comunes es:<div class="math-big">m.c.m.(' + a + ', ' + b + ') = ' + ansMcm + '</div></div>';
-          }
+          if (stage >= 2) h += '<div class="summary-callout">El menor de los múltiplos comunes es:<div class="math-big">m.c.m.(' + a + ', ' + b + ') = ' + ansMcm + '</div></div>';
           return h;
         }
-
-        steps.push({
-          text: 'Calculamos los primeros múltiplos de ' + a + ' y de ' + b + ' multiplicando cada número por 1, 2, 3, 4...',
-          detail: 'Los múltiplos de un número son infinitos; escribimos los primeros hasta encontrar coincidencias.',
-          render: function() { return renderLists(0); }
-        });
-        steps.push({
-          text: 'Marcamos en amarillo los múltiplos comunes que aparecen en ambas listas: ' + commons.join(', ') + '...',
-          detail: 'Un múltiplo común es un número que está a la vez en la tabla de ' + a + ' y en la de ' + b + '.',
-          render: function() { return renderLists(1); }
-        });
-        steps.push({
-          text: 'De todos los múltiplos comunes, elegimos el más pequeño (distinto de 0): m.c.m.(' + a + ', ' + b + ') = ' + ansMcm + '.',
-          detail: 'Por eso se llama mínimo común múltiplo: es el menor múltiplo que comparten ambos.',
-          render: function() { return renderLists(2); }
-        });
+        steps.push({ text: 'Calculamos los primeros múltiplos de ' + a + ' y de ' + b + ' multiplicando cada número por 1, 2, 3, 4...', detail: 'Los múltiplos de un número son infinitos.', render: function() { return renderLists(0); } });
+        steps.push({ text: 'Marcamos en amarillo los múltiplos comunes que aparecen en ambas listas: ' + commons.join(', ') + '...', detail: 'Un múltiplo común está a la vez en la tabla de ' + a + ' y en la de ' + b + '.', render: function() { return renderLists(1); } });
+        steps.push({ text: 'De todos los múltiplos comunes, elegimos el más pequeño (distinto de 0): m.c.m.(' + a + ', ' + b + ') = ' + ansMcm + '.', detail: 'Es el menor múltiplo compartido por ambos.', render: function() { return renderLists(2); } });
         return steps;
       }
 
-      // Método 2: Factorizando
       var mapA = primeMap(a), mapB = primeMap(b);
       var allPrimes = Array.from(new Set(Object.keys(mapA).concat(Object.keys(mapB)))).map(Number).sort(function(x,y){ return x - y; });
-      var chosen = {};
-      var factorTerms = [];
+      var chosen = {}, factorTerms = [];
       allPrimes.forEach(function(p) {
         var maxE = Math.max(mapA[p] || 0, mapB[p] || 0);
         chosen[p] = maxE;
         factorTerms.push(p + (maxE > 1 ? toSup(maxE) : ''));
       });
-
       steps.push({
         text: 'Descomponemos ' + a + ' y ' + b + ' en factores primos usando la rayita vertical.',
         detail: 'Dividimos cada número sucesivamente entre los primos 2, 3, 5, 7... hasta llegar a 1.',
-        render: function() {
-          return '<div class="fact-wrap">' +
-            renderRayitaBox(a, primeSteps(a).length, -1, true) +
-            renderRayitaBox(b, primeSteps(b).length, -1, true) +
-          '</div>';
-        }
+        render: function() { return '<div class="fact-wrap">' + renderRayitaBox(a, primeSteps(a).length, -1, true) + renderRayitaBox(b, primeSteps(b).length, -1, true) + '</div>'; }
       });
-
       steps.push({
-        text: 'Seleccionamos todos los factores primos (comunes y no comunes) elevados al mayor exponente con el que aparecen: ' + factorTerms.join(' · ') + '.',
+        text: 'Seleccionamos todos los factores primos (comunes y no comunes) elevados al mayor exponente: ' + factorTerms.join(' · ') + '.',
         detail: 'Para cada primo que aparece en alguna descomposición, nos quedamos con la potencia de mayor exponente.',
-        render: function() {
-          return '<div class="summary-callout">' +
-            '<div style="font-family:var(--math);font-size:1.25rem;margin-bottom:6px;">' + a + ' = ' + formatFactorizationHTML(mapA, chosen) + '</div>' +
-            '<div style="font-family:var(--math);font-size:1.25rem;">' + b + ' = ' + formatFactorizationHTML(mapB, chosen) + '</div>' +
-          '</div>';
-        }
+        render: function() { return '<div class="summary-callout"><div style="font-family:var(--math);font-size:1.25rem;margin-bottom:6px;">' + a + ' = ' + formatFactorizationHTML(mapA, chosen) + '</div><div style="font-family:var(--math);font-size:1.25rem;">' + b + ' = ' + formatFactorizationHTML(mapB, chosen) + '</div></div>'; }
       });
-
       steps.push({
         text: 'Multiplicamos las potencias elegidas: m.c.m.(' + a + ', ' + b + ') = ' + factorTerms.join(' · ') + ' = ' + ansMcm + '.',
         detail: 'Calculamos cada potencia y multiplicamos los resultados entre sí.',
-        render: function() {
-          return '<div class="summary-callout">' +
-            'Factores comunes y no comunes al mayor exponente:' +
-            '<div class="math-big">m.c.m.(' + a + ', ' + b + ') = ' + formatFactorizationHTML(chosen) + ' = ' + ansMcm + '</div>' +
-          '</div>';
-        }
+        render: function() { return '<div class="summary-callout">Factores comunes y no comunes al mayor exponente:<div class="math-big">m.c.m.(' + a + ', ' + b + ') = ' + formatFactorizationHTML(chosen) + ' = ' + ansMcm + '</div></div>'; }
       });
       return steps;
     }
 
-    // 3. MÁXIMO COMÚN DIVISOR (M.C.D.)
     var ansMcd = gcd(a, b);
-
     if (method === 'lists') {
       var divA = getDivisors(a), divB = getDivisors(b);
       var commDivs = divA.filter(function(x){ return divB.indexOf(x) !== -1; });
-
       function renderDivLists(stage) {
         var h = '<div class="list-block"><div class="list-label">Divisores de ' + a + ':</div><div class="num-chips">';
         divA.forEach(function(v) {
-          var cls = 'chip';
-          if (stage >= 2 && v === ansMcd) cls += ' winner';
-          else if (stage >= 1 && commDivs.indexOf(v) !== -1) cls += ' common';
+          var cls = 'chip' + (stage >= 2 && v === ansMcd ? ' winner' : (stage >= 1 && commDivs.indexOf(v) !== -1 ? ' common' : ''));
           h += '<span class="' + cls + '">' + v + '</span>';
         });
-        h += '</div></div>';
-
-        h += '<div class="list-block"><div class="list-label">Divisores de ' + b + ':</div><div class="num-chips">';
+        h += '</div></div><div class="list-block"><div class="list-label">Divisores de ' + b + ':</div><div class="num-chips">';
         divB.forEach(function(v) {
-          var cls = 'chip';
-          if (stage >= 2 && v === ansMcd) cls += ' winner';
-          else if (stage >= 1 && commDivs.indexOf(v) !== -1) cls += ' common';
+          var cls = 'chip' + (stage >= 2 && v === ansMcd ? ' winner' : (stage >= 1 && commDivs.indexOf(v) !== -1 ? ' common' : ''));
           h += '<span class="' + cls + '">' + v + '</span>';
         });
         h += '</div></div>';
-
-        if (stage >= 2) {
-          h += '<div class="summary-callout">El mayor de los divisores comunes es:<div class="math-big">M.C.D.(' + a + ', ' + b + ') = ' + ansMcd + '</div></div>';
-        }
+        if (stage >= 2) h += '<div class="summary-callout">El mayor de los divisores comunes es:<div class="math-big">M.C.D.(' + a + ', ' + b + ') = ' + ansMcd + '</div></div>';
         return h;
       }
-
-      steps.push({
-        text: 'Escribimos todos los divisores exactos de ' + a + ' y todos los divisores exactos de ' + b + '.',
-        detail: 'Un número d es divisor de N si al dividir N : d el resto es 0. El 1 y el propio número siempre son divisores.',
-        render: function() { return renderDivLists(0); }
-      });
-      steps.push({
-        text: 'Marcamos en amarillo los divisores comunes que aparecen en ambas listas: ' + commDivs.join(', ') + '.',
-        detail: 'El 1 siempre aparece como divisor común de cualquier pareja de números.',
-        render: function() { return renderDivLists(1); }
-      });
-      steps.push({
-        text: 'Elegimos el mayor de todos los divisores comunes: M.C.D.(' + a + ', ' + b + ') = ' + ansMcd + '.',
-        detail: 'Por eso se llama Máximo Común Divisor: es el mayor número que divide exactamente a ambos.',
-        render: function() { return renderDivLists(2); }
-      });
+      steps.push({ text: 'Escribimos todos los divisores exactos de ' + a + ' y todos los divisores exactos de ' + b + '.', detail: 'El 1 y el propio número siempre son divisores.', render: function() { return renderDivLists(0); } });
+      steps.push({ text: 'Marcamos en amarillo los divisores comunes que aparecen en ambas listas: ' + commDivs.join(', ') + '.', detail: 'El 1 siempre aparece como divisor común.', render: function() { return renderDivLists(1); } });
+      steps.push({ text: 'Elegimos el mayor de todos los divisores comunes: M.C.D.(' + a + ', ' + b + ') = ' + ansMcd + '.', detail: 'Es el mayor número que divide exactamente a ambos.', render: function() { return renderDivLists(2); } });
       return steps;
     }
 
-    // Método 2: Factorizando para M.C.D.
     var dMapA = primeMap(a), dMapB = primeMap(b);
     var commPrimes = Object.keys(dMapA).map(Number).filter(function(p){ return dMapB[p] !== undefined; }).sort(function(x,y){ return x - y; });
-    var chosenGcd = {};
-    var gcdTerms = [];
+    var chosenGcd = {}, gcdTerms = [];
     commPrimes.forEach(function(p) {
       var minE = Math.min(dMapA[p], dMapB[p]);
       chosenGcd[p] = minE;
       gcdTerms.push(p + (minE > 1 ? toSup(minE) : ''));
     });
-
     steps.push({
       text: 'Descomponemos ' + a + ' y ' + b + ' en factores primos con la rayita vertical.',
       detail: 'Dividimos cada número entre sus factores primos hasta llegar a 1.',
-      render: function() {
-        return '<div class="fact-wrap">' +
-          renderRayitaBox(a, primeSteps(a).length, -1, true) +
-          renderRayitaBox(b, primeSteps(b).length, -1, true) +
-        '</div>';
-      }
+      render: function() { return '<div class="fact-wrap">' + renderRayitaBox(a, primeSteps(a).length, -1, true) + renderRayitaBox(b, primeSteps(b).length, -1, true) + '</div>'; }
     });
-
     steps.push({
-      text: commPrimes.length
-        ? 'Nos fijamos solo en los factores primos comunes a ambos números y los cogemos con el menor exponente: ' + gcdTerms.join(' · ') + '.'
-        : 'No tienen ningún factor primo en común, por lo que su único divisor común es 1.',
+      text: commPrimes.length ? 'Nos fijamos solo en los factores primos comunes a ambos números con el menor exponente: ' + gcdTerms.join(' · ') + '.' : 'No tienen ningún factor primo en común, por lo que su único divisor común es 1.',
       detail: 'Si un primo solo aparece en uno de los dos números, se descarta para el M.C.D.',
-      render: function() {
-        return '<div class="summary-callout">' +
-          '<div style="font-family:var(--math);font-size:1.25rem;margin-bottom:6px;">' + a + ' = ' + formatFactorizationHTML(dMapA, chosenGcd) + '</div>' +
-          '<div style="font-family:var(--math);font-size:1.25rem;">' + b + ' = ' + formatFactorizationHTML(dMapB, chosenGcd) + '</div>' +
-        '</div>';
-      }
+      render: function() { return '<div class="summary-callout"><div style="font-family:var(--math);font-size:1.25rem;margin-bottom:6px;">' + a + ' = ' + formatFactorizationHTML(dMapA, chosenGcd) + '</div><div style="font-family:var(--math);font-size:1.25rem;">' + b + ' = ' + formatFactorizationHTML(dMapB, chosenGcd) + '</div></div>'; }
     });
-
     steps.push({
-      text: commPrimes.length
-        ? 'Multiplicamos los factores comunes elegidos: M.C.D.(' + a + ', ' + b + ') = ' + gcdTerms.join(' · ') + ' = ' + ansMcd + '.'
-        : 'Por tanto, M.C.D.(' + a + ', ' + b + ') = 1 (son primos entre sí).',
+      text: commPrimes.length ? 'Multiplicamos los factores comunes elegidos: M.C.D.(' + a + ', ' + b + ') = ' + gcdTerms.join(' · ') + ' = ' + ansMcd + '.' : 'Por tanto, M.C.D.(' + a + ', ' + b + ') = 1 (son primos entre sí).',
       detail: 'Recuerda: comunes al menor exponente.',
-      render: function() {
-        var exprHtml = commPrimes.length ? (formatFactorizationHTML(chosenGcd) + ' = ' + ansMcd) : '1';
-        return '<div class="summary-callout">' +
-          'Factores comunes al menor exponente:' +
-          '<div class="math-big">M.C.D.(' + a + ', ' + b + ') = ' + exprHtml + '</div>' +
-        '</div>';
-      }
+      render: function() { var exprHtml = commPrimes.length ? (formatFactorizationHTML(chosenGcd) + ' = ' + ansMcd) : '1'; return '<div class="summary-callout">Factores comunes al menor exponente:<div class="math-big">M.C.D.(' + a + ', ' + b + ') = ' + exprHtml + '</div></div>'; }
     });
     return steps;
-  }
-
-  /* =========================================================
-     NORMALIZACIÓN Y COMPROBACIÓN DE RESPUESTAS
-     ========================================================= */
-  function normalizeFactorInput(str) {
-    var clean = str.toLowerCase()
-      .replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4').replace(/⁵/g, '^5').replace(/⁶/g, '^6')
-      .replace(/[·x×\*]/g, '*')
-      .replace(/\s+/g, '');
-    if (!clean) return null;
-    var parts = clean.split('*');
-    var map = {};
-    for (var i = 0; i < parts.length; i++) {
-      var m = parts[i].match(/^(\d+)(?:\^(\d+))?$/);
-      if (!m) return null;
-      var base = parseInt(m[1], 10);
-      var exp = m[2] ? parseInt(m[2], 10) : 1;
-      if (base < 2 || exp < 1) return null;
-      map[base] = (map[base] || 0) + exp;
-    }
-    return map;
-  }
-
-  function sameFactorMaps(m1, m2) {
-    if (!m1 || !m2) return false;
-    var k1 = Object.keys(m1), k2 = Object.keys(m2);
-    if (k1.length !== k2.length) return false;
-    for (var i = 0; i < k1.length; i++) {
-      if (m1[k1[i]] !== m2[k1[i]]) return false;
-    }
-    return true;
   }
 
   /* =========================================================
@@ -673,7 +963,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var rowsEl = $('rows'), dotsEl = $('dots'), sel = $('level');
   var level = 1, seed = 10001, prob, steps = [], si = 0, detail = false, trying = false, tries = 0, scored = false, right = 0, total = 0;
-  var currentMethod = 'lists'; // 'lists' | 'factors'
+  var currentMethod = 'lists';
+  var studyBuilder = null;
 
   LEVELS.forEach(function (t, i) {
     var o = document.createElement('option');
@@ -694,9 +985,7 @@ document.addEventListener('DOMContentLoaded', function() {
     level = l; seed = s; sel.value = l;
     prob = createProblem(level, seed);
 
-    if (!keepMethod) {
-      currentMethod = (level >= 4) ? 'factors' : 'lists';
-    }
+    if (!keepMethod) currentMethod = (level >= 4) ? 'factors' : 'lists';
     $('mLists').classList.toggle('active', currentMethod === 'lists');
     $('mFactors').classList.toggle('active', currentMethod === 'factors');
     $('methodBar').classList.toggle('hidden', prob.type === 'fact');
@@ -715,14 +1004,18 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     if (prob.type === 'fact') {
-      $('ansLabel').textContent = 'Escribe la descomposición de ' + prob.n + ' (ej.: 2^2 * 3 * 5):';
-      $('ans').placeholder = '2^2 * 3';
+      $('ansLabel').textContent = 'Ajusta el exponente de cada factor primo de ' + prob.n + ':';
+      $('numInputWrap').classList.add('hidden');
+      $('factorInputWrap').classList.remove('hidden');
+      studyBuilder = createFactorBuilder($('studyFactorBuilder'), $('studyFactorPreview'), prob.n);
     } else {
       $('ansLabel').textContent = '¿Cuánto da ' + (prob.type === 'mcm' ? 'm.c.m.' : 'M.C.D.') + '(' + prob.a + ', ' + prob.b + ')?';
-      $('ans').placeholder = '24';
+      $('numInputWrap').classList.remove('hidden');
+      $('factorInputWrap').classList.add('hidden');
+      $('ans').value = '';
     }
 
-    $('ans').value = ''; $('fb').textContent = ''; $('fb').className = 'fb';
+    $('fb').textContent = ''; $('fb').className = 'fb';
     updScore();
     show();
   }
@@ -733,7 +1026,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.25rem,2.6vw,1.8rem);">' + problemPromptText(prob) + '</span></div>';
     if (trying) {
-      rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz los cálculos en tu cuaderno y escribe abajo el resultado.</p>';
+      rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz la descomposición o los cálculos en tu cuaderno y marca abajo el resultado.</p>';
     } else {
       rowsEl.innerHTML = headerHtml + steps[si].render();
     }
@@ -742,7 +1035,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (trying) {
       no = 'Ahora te toca';
       txt = prob.type === 'fact'
-        ? 'Haz la rayita en tu cuaderno y escribe el producto de factores primos usando ^ para los exponentes (por ejemplo: 2^3 * 3).'
+        ? 'Haz la rayita en tu cuaderno y pulsa + en cada factor primo hasta formar su exponente.'
         : 'Calcula el resultado por cualquiera de los dos métodos (listas o factorizando) y escríbelo abajo.';
     } else {
       no = 'Paso ' + (si + 1) + ' de ' + n;
@@ -756,21 +1049,14 @@ document.addEventListener('DOMContentLoaded', function() {
     $('more').textContent = detail ? 'Ocultar el detalle' : 'Quiero más detalle';
 
     var dotBtns = dotsEl.children;
-    for (var k = 0; k < dotBtns.length; k++) {
-      dotBtns[k].className = (k === si) ? 'on' : (k < si ? 'done' : '');
-    }
+    for (var k = 0; k < dotBtns.length; k++) dotBtns[k].className = (k === si) ? 'on' : (k < si ? 'done' : '');
     $('bPrev').disabled = si === 0;
     $('bNext').disabled = si === n - 1;
     $('btnTry').textContent = trying ? 'Ver la resolución' : 'Ahora hazlo tú';
   }
 
-  $('mLists').addEventListener('click', function () {
-    if (currentMethod !== 'lists') { currentMethod = 'lists'; load(level, seed, true); }
-  });
-  $('mFactors').addEventListener('click', function () {
-    if (currentMethod !== 'factors') { currentMethod = 'factors'; load(level, seed, true); }
-  });
-
+  $('mLists').addEventListener('click', function () { if (currentMethod !== 'lists') { currentMethod = 'lists'; load(level, seed, true); } });
+  $('mFactors').addEventListener('click', function () { if (currentMethod !== 'factors') { currentMethod = 'factors'; load(level, seed, true); } });
   $('bNext').addEventListener('click', function () { if (si < steps.length - 1) si++; show(); });
   $('bPrev').addEventListener('click', function () { if (si > 0) si--; show(); });
   $('bReset').addEventListener('click', function () { si = 0; show(); });
@@ -781,10 +1067,13 @@ document.addEventListener('DOMContentLoaded', function() {
   function setTrying(on) {
     trying = on;
     document.body.classList.toggle('trying', on);
-    if (on) { si = 0; $('fb').textContent = ''; $('fb').className = 'fb'; $('ans').value = ''; }
+    if (on) {
+      si = 0; $('fb').textContent = ''; $('fb').className = 'fb'; $('ans').value = '';
+      if (studyBuilder) studyBuilder.reset();
+    }
     updScore();
     show();
-    if (on) $('ans').focus();
+    if (on && prob.type !== 'fact') $('ans').focus();
   }
   function updScore() {
     var s = $('score');
@@ -792,36 +1081,35 @@ document.addEventListener('DOMContentLoaded', function() {
     s.textContent = 'Acertados a la primera: ' + right + ' de ' + total;
   }
   $('btnTry').addEventListener('click', function () {
-    if (trying) {
-      trying = false; document.body.classList.remove('trying'); si = 0; updScore(); show();
-    } else { setTrying(true); }
+    if (trying) { trying = false; document.body.classList.remove('trying'); si = 0; updScore(); show(); }
+    else { setTrying(true); }
   });
   $('giveup').addEventListener('click', function () { $('btnTry').click(); });
+  $('giveupFactor').addEventListener('click', function () { $('btnTry').click(); });
 
-  function check() {
-    var raw = $('ans').value.trim();
+  function checkFactor() {
     var fb = $('fb');
-
-    if (prob.type === 'fact') {
-      var userMap = normalizeFactorInput(raw);
-      var expectedMap = primeMap(prob.n);
-      if (!userMap) {
-        fb.textContent = 'Escribe los factores primos separados por * (ejemplo: 2^2 * 3 * 5).';
-        fb.className = 'fb no';
-        return;
-      }
-      tries++;
-      if (sameFactorMaps(userMap, expectedMap)) {
-        if (!scored) { scored = true; total++; if (tries === 1) right++; updScore(); }
-        fb.textContent = '¡Exacto! ' + prob.n + ' = ' + formatFactorizationPlain(expectedMap) + (tries === 1 ? '. A la primera.' : '.');
-        fb.className = 'fb ok';
-      } else {
-        fb.textContent = 'Todavía no. Asegúrate de que todos los factores sean números primos (2, 3, 5, 7...) y revisa sus exponentes.';
-        fb.className = 'fb no';
-      }
+    var userMap = studyBuilder.getMap();
+    var expectedMap = primeMap(prob.n);
+    if (!Object.keys(userMap).length) {
+      fb.textContent = 'Pulsa el botón + en los factores primos que componen ' + prob.n + '.';
+      fb.className = 'fb no';
       return;
     }
+    tries++;
+    if (sameFactorMaps(userMap, expectedMap)) {
+      if (!scored) { scored = true; total++; if (tries === 1) right++; updScore(); }
+      fb.textContent = '¡Exacto! ' + prob.n + ' = ' + formatFactorizationPlain(expectedMap) + (tries === 1 ? '. A la primera.' : '.');
+      fb.className = 'fb ok';
+    } else {
+      fb.textContent = 'Todavía no. Revisa cuántas veces has dividido entre cada número primo en tu rayita.';
+      fb.className = 'fb no';
+    }
+  }
 
+  function checkNum() {
+    var raw = $('ans').value.trim();
+    var fb = $('fb');
     var expectedNum = prob.type === 'mcm' ? lcm(prob.a, prob.b) : gcd(prob.a, prob.b);
     var v = Number(raw);
     if (raw === '' || !Number.isInteger(v) || v <= 0) {
@@ -841,26 +1129,28 @@ document.addEventListener('DOMContentLoaded', function() {
       fb.className = 'fb no';
     }
   }
-  $('check').addEventListener('click', check);
-  $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+
+  $('check').addEventListener('click', checkNum);
+  $('checkFactor').addEventListener('click', checkFactor);
+  $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') checkNum(); });
 
   $('copy').addEventListener('click', function () {
     var url = location.href.split('#')[0].split('?')[0] + '?nivel=' + level + '&ej=' + seed;
     var c = $('copied');
-    try {
-      navigator.clipboard.writeText(url).then(function () { c.textContent = '¡Enlace copiado!'; }, function () { c.textContent = url; });
-    } catch (err) { c.textContent = url; }
+    try { navigator.clipboard.writeText(url).then(function () { c.textContent = '¡Enlace copiado!'; }, function () { c.textContent = url; }); }
+    catch (err) { c.textContent = url; }
     setTimeout(function () { c.textContent = ''; }, 5000);
   });
 
   /* =========================================================
-     MODO EXAMEN REAL (15 EJERCICIOS · DIVISIBILIDAD)
+     MODO EXAMEN REAL (14 PREGUNTAS: 6 TEST + 8 PRÁCTICOS)
      ========================================================= */
-  var EXAM_TOTAL = 15;
+  var EXAM_TOTAL = 14;
+  var LETTERS = ['A', 'B', 'C', 'D'];
   var exam = {
     active: false, student: '', course: '', questions: [], currentIndex: 0,
     records: [], incidents: 0, questionLeaves: 0, qSeconds: 0, totalSeconds: 0,
-    interval: null, startTimeStr: ''
+    interval: null, startTimeStr: '', selectedMcqIndex: null, examBuilder: null
   };
 
   function drawProtectedExpression(displayText, studentName, qNum) {
@@ -931,6 +1221,15 @@ document.addEventListener('DOMContentLoaded', function() {
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  function shuffleArray(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
   function startExam() {
     var name = $('studentName').value.trim();
     var groupLetter = $('studentGroup').value.trim().toUpperCase();
@@ -956,11 +1255,24 @@ document.addEventListener('DOMContentLoaded', function() {
     var now = new Date();
     exam.startTimeStr = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-    // 5 de factorización (nivel 1), 5 de m.c.m. (nivel 4), 5 de M.C.D. (nivel 5)
+    // 1) Seleccionar 6 preguntas tipo test aleatorias y mezclar el orden de sus opciones
+    var selectedMcqs = shuffleArray(MCQ_BANK).slice(0, 6);
+    selectedMcqs.forEach(function(item) {
+      var indexedOpts = item.opts.map(function(txt, idx) { return { text: txt, isCorrect: idx === item.ans }; });
+      var shuffledOpts = shuffleArray(indexedOpts);
+      exam.questions.push({
+        kind: 'mcq',
+        q: item.q,
+        opts: shuffledOpts
+      });
+    });
+
+    // 2) Generar 8 ejercicios prácticos: 2 factorizaciones, 3 m.c.m. y 3 M.C.D.
     var baseSeed = Date.now() % 100000;
-    for (var i = 0; i < EXAM_TOTAL; i++) {
-      var lvl = i < 5 ? 1 : (i < 10 ? 4 : 5);
-      var qProb = createProblem(lvl, baseSeed + i * 41);
+    for (var i = 0; i < 8; i++) {
+      var lvl = i < 2 ? 1 : (i < 5 ? 4 : 5);
+      var qProb = createProblem(lvl, baseSeed + i * 43);
+      qProb.kind = 'practice';
       exam.questions.push(qProb);
     }
 
@@ -985,51 +1297,96 @@ document.addEventListener('DOMContentLoaded', function() {
     var q = exam.questions[idx];
     exam.qSeconds = 0;
     exam.questionLeaves = 0;
+    exam.selectedMcqIndex = null;
 
     $('examCounter').textContent = 'Pregunta ' + (idx + 1) + ' de ' + EXAM_TOTAL;
     $('examProgressFill').style.width = (((idx + 1) / EXAM_TOTAL) * 100) + '%';
-    $('examAnswerInput').value = '';
     $('examInputError').textContent = '';
+
+    if (q.kind === 'mcq') {
+      $('examMcqWrap').classList.remove('hidden');
+      $('examPracticeWrap').classList.add('hidden');
+      $('mcqQuestionText').textContent = q.q;
+      var cont = $('mcqOptionsContainer');
+      cont.innerHTML = '';
+
+      q.opts.forEach(function(opt, oIdx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mcq-opt';
+        btn.innerHTML = '<span class="mcq-letter">' + LETTERS[oIdx] + '</span><span>' + opt.text + '</span>';
+        btn.addEventListener('click', function() {
+          exam.selectedMcqIndex = oIdx;
+          Array.from(cont.children).forEach(function(c, cIdx) {
+            c.classList.toggle('selected', cIdx === oIdx);
+          });
+          $('examInputError').textContent = '';
+        });
+        cont.appendChild(btn);
+      });
+      return;
+    }
+
+    // Pregunta práctica
+    $('examMcqWrap').classList.add('hidden');
+    $('examPracticeWrap').classList.remove('hidden');
 
     var label = q.type === 'fact'
       ? ('Factoriza en primos: ' + q.n)
       : (q.type === 'mcm' ? 'm.c.m.(' + q.a + ', ' + q.b + ')' : 'M.C.D.(' + q.a + ', ' + q.b + ')');
 
-    $('examFormatHint').textContent = q.type === 'fact'
-      ? 'Formato ejemplo: 2^2 * 3 * 5'
-      : 'Introduce el número entero resultante';
-
     drawProtectedExpression(label, exam.student + ' (' + exam.course + ')', idx + 1);
-    $('examAnswerInput').focus();
+
+    if (q.type === 'fact') {
+      $('examNumGroup').classList.add('hidden');
+      $('examFactorGroup').classList.remove('hidden');
+      exam.examBuilder = createFactorBuilder($('examFactorBuilder'), $('examFactorPreview'), q.n);
+    } else {
+      $('examNumGroup').classList.remove('hidden');
+      $('examFactorGroup').classList.add('hidden');
+      $('examAnswerInput').value = '';
+      $('examAnswerInput').focus();
+    }
   }
 
   function submitCurrentExamAnswer(forced, reasonTag) {
     var idx = exam.currentIndex;
     var q = exam.questions[idx];
-    var raw = $('examAnswerInput').value.trim();
 
-    var promptStr = q.type === 'fact'
-      ? ('Factorizar ' + q.n)
-      : (q.type === 'mcm' ? 'm.c.m.(' + q.a + ', ' + q.b + ')' : 'M.C.D.(' + q.a + ', ' + q.b + ')');
-
-    if (q.type === 'fact') {
+    if (q.kind === 'mcq') {
+      if (!forced && exam.selectedMcqIndex === null) {
+        $('examInputError').textContent = 'Selecciona una de las cuatro opciones antes de continuar.';
+        return;
+      }
+      var correctIdx = q.opts.findIndex(function(o) { return o.isCorrect; });
+      var isOkMcq = !forced && (exam.selectedMcqIndex === correctIdx);
+      exam.records.push({
+        num: idx + 1,
+        expr: 'Test: ' + q.q,
+        userAns: forced ? ('Anulada (' + reasonTag + ')') : (LETTERS[exam.selectedMcqIndex] + ') ' + q.opts[exam.selectedMcqIndex].text),
+        correctAns: LETTERS[correctIdx] + ') ' + q.opts[correctIdx].text,
+        timeSpent: formatDuration(exam.qSeconds),
+        ok: isOkMcq
+      });
+    } else if (q.type === 'fact') {
       var expectedMap = primeMap(q.n);
       var correctStr = formatFactorizationPlain(expectedMap);
-      var uMap = normalizeFactorInput(raw);
-      if (!forced && !uMap) {
-        $('examInputError').textContent = 'Escribe los factores primos (ej.: 2^2 * 3).';
+      var uMap = exam.examBuilder.getMap();
+      if (!forced && !Object.keys(uMap).length) {
+        $('examInputError').textContent = 'Pulsa + en los factores primos antes de continuar.';
         return;
       }
       var okFact = !forced && sameFactorMaps(uMap, expectedMap);
       exam.records.push({
         num: idx + 1,
-        expr: promptStr,
+        expr: 'Factorizar ' + q.n,
         userAns: forced ? ('Anulada (' + reasonTag + ')') : formatFactorizationPlain(uMap),
         correctAns: correctStr,
         timeSpent: formatDuration(exam.qSeconds),
         ok: okFact
       });
     } else {
+      var raw = $('examAnswerInput').value.trim();
       var expectedNum = q.type === 'mcm' ? lcm(q.a, q.b) : gcd(q.a, q.b);
       var numVal = Number(raw);
       if (!forced && (raw === '' || !Number.isInteger(numVal) || numVal <= 0)) {
@@ -1039,7 +1396,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var okNum = !forced && (numVal === expectedNum);
       exam.records.push({
         num: idx + 1,
-        expr: promptStr,
+        expr: (q.type === 'mcm' ? 'm.c.m.(' : 'M.C.D.(') + q.a + ', ' + q.b + ')',
         userAns: forced ? ('Anulada (' + reasonTag + ')') : String(numVal),
         correctAns: String(expectedNum),
         timeSpent: formatDuration(exam.qSeconds),
@@ -1048,18 +1405,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     exam.currentIndex++;
-    if (exam.currentIndex >= EXAM_TOTAL) {
-      finishExam();
-    } else {
-      renderExamQuestion();
-    }
+    if (exam.currentIndex >= EXAM_TOTAL) finishExam();
+    else renderExamQuestion();
   }
 
   $('btnStartExam').addEventListener('click', startExam);
+  $('btnSubmitMcq').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
   $('btnSubmitExamAnswer').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
-  $('examAnswerInput').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') submitCurrentExamAnswer(false, '');
-  });
+  $('btnSubmitExamFactor').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
+  $('examAnswerInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
 
   function registerCheatIncident(msg) {
     if (!exam.active) return;
@@ -1071,12 +1425,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (exam.questionLeaves >= 2) submitCurrentExamAnswer(true, 'Salida de ventana');
   }
 
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && exam.active) registerCheatIncident('Has cambiado de pestaña o minimizado el navegador');
-  });
-  window.addEventListener('blur', function () {
-    if (exam.active) registerCheatIncident('Has salido de la ventana del examen');
-  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && exam.active) registerCheatIncident('Has cambiado de pestaña o minimizado el navegador'); });
+  window.addEventListener('blur', function () { if (exam.active) registerCheatIncident('Has salido de la ventana del examen'); });
 
   function finishExam() {
     exam.active = false;

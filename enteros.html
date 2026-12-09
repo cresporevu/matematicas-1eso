@@ -20,7 +20,7 @@
   <div class="actions" id="topActions">
     <button class="pill" id="btnTheory" type="button">Teoría</button>
     <button class="pill" id="btnTry" type="button">Ahora hazlo tú</button>
-    <button class="pill exam-btn" id="btnExamMode" type="button">Modo Examen (15 ej.)</button>
+    <button class="pill exam-btn" id="btnExamMode" type="button">Modo Examen</button>
   </div>
 </header>
 
@@ -912,6 +912,7 @@ document.addEventListener('DOMContentLoaded', function() {
           fecha: exam.startTimeStr,
           alumno: exam.student,
           curso: exam.course,
+          tema: 'Números enteros',
           aciertos: hits + ' / ' + EXAM_TOTAL,
           nota: grade,
           tiempo: timeStr,

@@ -192,3 +192,25 @@ body:not(.trying) .try{display:none}
   .fact-box{flex:1;min-width:135px;padding:10px 12px}
   .num-chips{font-size:1.08rem}
 }
+
+
+/* =========================================================
+   CONSTRUCTOR VISUAL DE FACTORIZACIÓN Y PREGUNTAS TIPO TEST
+   ========================================================= */
+.factor-builder{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.prime-stepper{display:inline-flex;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:4px 8px;gap:6px}
+.prime-stepper.has-exp{border-color:var(--pri);background:rgba(23,105,90,.07)}
+.prime-stepper .p-base{font-family:var(--math);font-size:1.35rem;font-weight:700;min-width:1.4ch;text-align:center}
+.prime-stepper .p-exp{font-family:var(--math);font-size:.95rem;font-weight:800;color:var(--pri);vertical-align:super;margin-left:-3px;min-width:1ch}
+.prime-stepper button{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.prime-stepper button:hover{border-color:var(--pri);color:var(--pri)}
+.factor-preview{font-family:var(--math);font-size:1.35rem;font-weight:700;padding:8px 14px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+
+.mcq-box{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.mcq-question{font-family:var(--math);font-size:1.25rem;font-weight:700;margin:0 0 14px;line-height:1.4;color:var(--ink)}
+.mcq-options{display:flex;flex-direction:column;gap:10px}
+.mcq-opt{display:flex;align-items:flex-start;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 15px;cursor:pointer;font-size:1rem;line-height:1.4;transition:all .15s}
+.mcq-opt:hover{border-color:var(--pri);background:rgba(23,105,90,.05)}
+.mcq-opt.selected{border-color:var(--pri);background:rgba(23,105,90,.12);font-weight:700}
+.mcq-letter{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:.88rem;flex-shrink:0;color:var(--pri)}
+.mcq-opt.selected .mcq-letter{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
