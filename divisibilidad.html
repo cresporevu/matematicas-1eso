@@ -110,46 +110,97 @@
         <h3>2. Números primos y compuestos</h3>
         <ul>
           <li><strong>Número primo:</strong> solo tiene <strong>dos divisores</strong> distintos: el <strong>1</strong> y <strong>él mismo</strong>.<br>Primeros primos: <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29...</strong></li>
-          <li><strong>Número compuesto:</strong> tiene <strong>más de dos divisores</strong> (se puede descomponer como producto de primos).</li>
+          <li><strong>Número compuesto:</strong> tiene <strong>más de dos divisores</strong> (se puede expresar como producto de números primos).</li>
           <li><strong>Casos especiales:</strong> El <strong>1</strong> no es ni primo ni compuesto (solo tiene 1 divisor). El <strong>2</strong> es el único número primo que es par.</li>
         </ul>
         <div class="theory-ex">
           • 13 → divisores: 1 y 13 → <strong>Primo</strong>.<br>
-          • 12 → divisores: 1, 2, 3, 4, 6 y 12 → <strong>Compuesto</strong>.
+          • 12 → divisores: 1, 2, 3, 4, 6 y 12 → <strong>Compuesto</strong> (12 = 2² · 3).
         </div>
       </div>
 
       <div class="theory-box">
-        <h3>3. Descomposición factorial y criterios</h3>
+        <h3>3. Criterios de divisibilidad (2, 3, 5, 10 y 11)</h3>
         <ul>
-          <li><strong>Entre 2:</strong> acaba en cifra par (0, 2, 4, 6, 8).</li>
-          <li><strong>Entre 3:</strong> la suma de sus cifras es múltiplo de 3.</li>
-          <li><strong>Entre 5:</strong> acaba en 0 o en 5.</li>
-          <li><strong>Entre 11:</strong> diferencia entre cifras en lugar par e impar es 0 o múltiplo de 11.</li>
+          <li><strong>Divisible por 2:</strong> acaba en cifra par (<strong>0, 2, 4, 6 u 8</strong>).</li>
+          <li><strong>Divisible por 3:</strong> la suma de todas sus cifras es múltiplo de 3.</li>
+          <li><strong>Divisible por 5:</strong> su última cifra es <strong>0 o 5</strong>.</li>
+          <li><strong>Divisible por 10:</strong> su última cifra es <strong>0</strong> (es divisible por 2 y por 5 a la vez).</li>
+          <li><strong>Divisible por 11:</strong> la diferencia entre la suma de las cifras en lugar par y la suma de las cifras en lugar impar es <strong>0 o múltiplo de 11</strong>.</li>
         </ul>
         <div class="theory-ex">
-          60 | 2<br>
-          30 | 2<br>
-          15 | 3 &nbsp;&nbsp;→&nbsp;&nbsp; <strong>60 = 2² · 3 · 5</strong><br>
-          &nbsp;5 | 5<br>
-          &nbsp;1 |
+          • <strong>234:</strong> acaba en 4 (par → por 2) y 2+3+4 = 9 (múltiplo de 3 → por 3).<br>
+          • <strong>616:</strong> impares 6+6 = 12, par 1 → 12 − 1 = 11 (divisible por 11).
         </div>
       </div>
 
       <div class="theory-box">
-        <h3>4. Cálculo de m.c.m. y M.C.D.</h3>
-        <p><strong>m.c.m.(a, b) — Mínimo Común Múltiplo:</strong></p>
+        <h3>4. Descomposición en factores primos (Rayita y Árbol)</h3>
+        <p>Factorizar un número compuesto consiste en escribirlo como producto de <strong>números primos</strong>. Se puede hacer de dos formas:</p>
         <ul>
-          <li><em>Por listas:</em> escribimos los primeros múltiplos y elegimos el <strong>menor común</strong> (distinto de 0).</li>
-          <li><em>Factorizando:</em> factores <strong>comunes y no comunes al mayor exponente</strong>.</li>
+          <li><strong>Método de la rayita:</strong> dividimos el número sucesivamente entre los primos más pequeños (2, 3, 5, 7, 11...) hasta llegar a 1. <strong>¡Muy importante!</strong> A la derecha de la rayita <strong>nunca se pueden poner números compuestos</strong> (como 4, 6, 8 o 9), porque todo número compuesto siempre se puede seguir factorizando en números primos.</li>
+          <li><strong>Diagrama de árbol:</strong> abrimos ramas descomponiendo el número en dos factores cualesquiera y seguimos abriendo cada rama compuesta hasta que en las puntas queden <strong>solo números primos</strong>.</li>
         </ul>
-        <p style="margin-top:8px;"><strong>M.C.D.(a, b) — Máximo Común Divisor:</strong></p>
-        <ul>
-          <li><em>Por listas:</em> escribimos todos los divisores y elegimos el <strong>mayor común</strong>.</li>
-          <li><em>Factorizando:</em> solo factores <strong>comunes al menor exponente</strong> (si no hay ninguno, es 1).</li>
-        </ul>
+        <div class="theory-ex" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-around;">
+          <div>
+            <div style="font-size:.82rem;font-weight:800;color:var(--mut);text-transform:uppercase;margin-bottom:4px;">Con rayita (solo primos a la derecha)</div>
+            <table class="fact-table" style="font-size:1.15rem;">
+              <tr><td class="left">60</td><td class="right">2</td></tr>
+              <tr><td class="left">30</td><td class="right">2</td></tr>
+              <tr><td class="left">15</td><td class="right">3</td></tr>
+              <tr><td class="left">5</td><td class="right">5</td></tr>
+              <tr><td class="left">1</td><td class="right"></td></tr>
+            </table>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:.82rem;font-weight:800;color:var(--mut);text-transform:uppercase;margin-bottom:4px;">Diagrama de árbol</div>
+            <svg viewBox="0 0 210 148" style="width:205px;height:auto;display:block;margin:0 auto;" aria-label="Árbol de factores primos de 60">
+              <line x1="105" y1="24" x2="62" y2="54" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+              <line x1="105" y1="24" x2="148" y2="54" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+              <line x1="62" y1="74" x2="36" y2="106" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+              <line x1="62" y1="74" x2="88" y2="106" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+              <line x1="148" y1="74" x2="124" y2="106" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+              <line x1="148" y1="74" x2="174" y2="106" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+              <rect x="85" y="4" width="40" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <text x="105" y="21" text-anchor="middle" font-weight="bold" font-size="14" fill="currentColor">60</text>
+              <rect x="44" y="52" width="36" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <text x="62" y="69" text-anchor="middle" font-size="13" fill="currentColor">6</text>
+              <rect x="130" y="52" width="36" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <text x="148" y="69" text-anchor="middle" font-size="13" fill="currentColor">10</text>
+              <circle cx="36" cy="118" r="14" fill="var(--pri)"/>
+              <text x="36" y="123" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--pri-ink)">2</text>
+              <circle cx="88" cy="118" r="14" fill="var(--pri)"/>
+              <text x="88" y="123" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--pri-ink)">3</text>
+              <circle cx="124" cy="118" r="14" fill="var(--pri)"/>
+              <text x="124" y="123" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--pri-ink)">2</text>
+              <circle cx="174" cy="118" r="14" fill="var(--pri)"/>
+              <text x="174" y="123" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--pri-ink)">5</text>
+            </svg>
+            <div style="font-size:.78rem;color:var(--mut);margin-top:2px;">Los círculos verdes son primos: <strong>60 = 2² · 3 · 5</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theory-box" style="grid-column:1 / -1;">
+        <h3>5. Cálculo de m.c.m. y M.C.D.</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+          <div>
+            <p><strong>m.c.m.(a, b) — Mínimo Común Múltiplo:</strong></p>
+            <ul>
+              <li><em>Por listas:</em> escribimos los primeros múltiplos y elegimos el <strong>menor común</strong> (distinto de 0).</li>
+              <li><em>Factorizando:</em> factores <strong>comunes y no comunes al mayor exponente</strong>.</li>
+            </ul>
+          </div>
+          <div>
+            <p><strong>M.C.D.(a, b) — Máximo Común Divisor:</strong></p>
+            <ul>
+              <li><em>Por listas:</em> escribimos todos los divisores y elegimos el <strong>mayor común</strong>.</li>
+              <li><em>Factorizando:</em> solo factores <strong>comunes al menor exponente</strong> (si no hay ninguno, es 1).</li>
+            </ul>
+          </div>
+        </div>
         <div class="theory-ex">
-          12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3²<br>
+          12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3² &nbsp;&nbsp;→&nbsp;&nbsp;
           m.c.m.(12, 18) = 2² · 3² = <strong>36</strong> &nbsp;|&nbsp; M.C.D.(12, 18) = 2 · 3 = <strong>6</strong>
         </div>
       </div>
