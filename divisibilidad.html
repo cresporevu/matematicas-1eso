@@ -743,6 +743,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         var label = document.createElement('span');
+        label.className = 'p-term';
         label.innerHTML = '<span class="p-base">' + p + '</span>' + (exp > 0 ? '<span class="p-exp">' + exp + '</span>' : '<span class="p-exp" style="opacity:.35">0</span>');
 
         var btnPlus = document.createElement('button');
