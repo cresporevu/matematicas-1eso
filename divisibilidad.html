@@ -181,27 +181,33 @@
         </div>
       </div>
 
-      <div class="theory-box" style="grid-column:1 / -1;">
-        <h3>5. Cálculo de m.c.m. y M.C.D.</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-          <div>
-            <p><strong>m.c.m.(a, b) — Mínimo Común Múltiplo:</strong></p>
-            <ul>
-              <li><em>Por listas:</em> escribimos los primeros múltiplos y elegimos el <strong>menor común</strong> (distinto de 0).</li>
-              <li><em>Factorizando:</em> factores <strong>comunes y no comunes al mayor exponente</strong>.</li>
-            </ul>
-          </div>
-          <div>
-            <p><strong>M.C.D.(a, b) — Máximo Común Divisor:</strong></p>
-            <ul>
-              <li><em>Por listas:</em> escribimos todos los divisores y elegimos el <strong>mayor común</strong>.</li>
-              <li><em>Factorizando:</em> solo factores <strong>comunes al menor exponente</strong> (si no hay ninguno, es 1).</li>
-            </ul>
-          </div>
+      <div class="theory-box">
+        <h3>5. Mínimo Común Múltiplo: m.c.m.(a, b)</h3>
+        <p><strong>Método 1 (Listas de múltiplos):</strong> Escribimos los primeros múltiplos de cada número, rodeamos los comunes y elegimos el <strong>menor</strong> (distinto de 0).</p>
+        <div class="theory-ex" style="margin-bottom:10px;">
+          Múltiplos de 12: 12, 24, <strong>36</strong>, 48, 60, <strong>72</strong>…<br>
+          Múltiplos de 18: 18, <strong>36</strong>, 54, <strong>72</strong>, 90…<br>
+          Menor común → m.c.m.(12, 18) = <strong>36</strong>
         </div>
+        <p><strong>Método 2 (Factorizando):</strong> Descomponemos ambos números y multiplicamos los <strong>factores comunes y no comunes elevados al mayor exponente</strong>.</p>
         <div class="theory-ex">
-          12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3² &nbsp;&nbsp;→&nbsp;&nbsp;
-          m.c.m.(12, 18) = 2² · 3² = <strong>36</strong> &nbsp;|&nbsp; M.C.D.(12, 18) = 2 · 3 = <strong>6</strong>
+          12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3²<br>
+          m.c.m.(12, 18) = 2² · 3² = 4 · 9 = <strong>36</strong>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h3>6. Máximo Común Divisor: M.C.D.(a, b)</h3>
+        <p><strong>Método 1 (Listas de divisores):</strong> Escribimos todos los divisores de cada número, rodeamos los comunes y elegimos el <strong>mayor</strong>.</p>
+        <div class="theory-ex" style="margin-bottom:10px;">
+          Divisores de 12: <strong>1, 2, 3</strong>, 4, <strong>6</strong>, 12<br>
+          Divisores de 18: <strong>1, 2, 3, 6</strong>, 9, 18<br>
+          Mayor común → M.C.D.(12, 18) = <strong>6</strong>
+        </div>
+        <p><strong>Método 2 (Factorizando):</strong> Descomponemos ambos números y multiplicamos <strong>solo los factores comunes elevados al menor exponente</strong> (si no hay ninguno, es 1).</p>
+        <div class="theory-ex">
+          12 = 2² · 3 &nbsp;|&nbsp; 18 = 2 · 3²<br>
+          M.C.D.(12, 18) = 2 · 3 = <strong>6</strong>
         </div>
       </div>
     </div>
