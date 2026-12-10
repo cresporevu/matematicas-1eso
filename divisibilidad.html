@@ -853,23 +853,19 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   var POOL_FACT = [12, 18, 20, 24, 28, 30, 36, 40, 42, 44, 45, 48, 50, 52, 54, 56, 60, 63, 66, 70, 72, 75, 78, 80, 84, 90, 96, 98, 100, 108, 110, 120, 126, 132, 140, 150, 180];
-  var PAIRS_SMALL = [
+  var PAIRS_ALL = [
     [4, 6], [6, 8], [6, 9], [8, 12], [9, 12], [10, 15], [12, 15], [12, 16],
-    [12, 18], [14, 21], [15, 20], [16, 24], [18, 24], [20, 30], [24, 36], [18, 30], [15, 25], [24, 30]
-  ];
-  var PAIRS_MED = [
-    [12, 18], [15, 20], [18, 24], [20, 30], [24, 36], [28, 42], [30, 45],
-    [36, 48], [40, 60], [24, 40], [32, 48], [36, 54], [45, 60], [42, 70], [48, 72]
+    [12, 18], [14, 21], [15, 20], [16, 24], [18, 24], [20, 30], [24, 36],
+    [18, 30], [15, 25], [24, 30], [28, 42], [30, 45], [36, 48], [40, 60],
+    [24, 40], [32, 48], [36, 54], [45, 60], [42, 70], [48, 72]
   ];
 
   function createProblem(level, seed) {
     var r = mulberry(seed * 13 + level * 7);
     function pick(arr) { return arr[Math.floor(r() * arr.length)]; }
     if (level === 1) return { type: 'fact', n: pick(POOL_FACT) };
-    if (level === 2) { var p1 = pick(PAIRS_SMALL); return { type: 'mcm', a: p1[0], b: p1[1] }; }
-    if (level === 3) { var p2 = pick(PAIRS_SMALL); return { type: 'mcd', a: p2[0], b: p2[1] }; }
-    if (level === 4) { var p3 = pick(PAIRS_MED); return { type: 'mcm', a: p3[0], b: p3[1] }; }
-    var p4 = pick(PAIRS_MED); return { type: 'mcd', a: p4[0], b: p4[1] };
+    if (level === 2) { var p1 = pick(PAIRS_ALL); return { type: 'mcm', a: p1[0], b: p1[1] }; }
+    var p2 = pick(PAIRS_ALL); return { type: 'mcd', a: p2[0], b: p2[1] };
   }
 
   /* =========================================================
@@ -885,9 +881,14 @@ document.addEventListener('DOMContentLoaded', function() {
         render: function() { return '<div class="fact-wrap">' + renderRayitaBox(n, 0, 0, false) + '</div>'; }
       });
       pSteps.forEach(function(st, idx) {
+        var isLastPrime = (st.next === 1);
         steps.push({
-          text: 'Dividimos ' + st.left + ' entre ' + st.prime + ': ' + st.left + ' : ' + st.prime + ' = ' + st.next + '. Escribimos ' + st.prime + ' a la derecha y ' + st.next + ' debajo.',
-          detail: ruleExplanation(st.left, st.prime),
+          text: isLastPrime
+            ? 'El ' + st.left + ' ya es un número primo: por definición solo se puede dividir entre sí mismo y la unidad. Lo dividimos entre sí mismo (' + st.left + ' : ' + st.prime + ' = 1), escribimos ' + st.prime + ' a la derecha y 1 debajo.'
+            : 'Dividimos ' + st.left + ' entre ' + st.prime + ': ' + st.left + ' : ' + st.prime + ' = ' + st.next + '. Escribimos ' + st.prime + ' a la derecha y ' + st.next + ' debajo.',
+          detail: isLastPrime
+            ? ('Como ' + st.left + ' es primo (sus únicos divisores son 1 y ' + st.left + '), solo admite división exacta entre ' + st.left + '.')
+            : ruleExplanation(st.left, st.prime),
           render: function() { return '<div class="fact-wrap">' + renderRayitaBox(n, idx + 1, idx, false) + '</div>'; }
         });
       });
@@ -903,8 +904,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (prob.type === 'mcm') {
       var ansMcm = lcm(a, b);
       if (method === 'lists') {
-        var countA = Math.max(8, Math.round(ansMcm / a) + 2);
-        var countB = Math.max(8, Math.round(ansMcm / b) + 2);
+        var secondCommon = ansMcm * 2;
+        var countA = Math.max(8, Math.round(secondCommon / a) + 1);
+        var countB = Math.max(8, Math.round(secondCommon / b) + 1);
         var multA = [], multB = [];
         for (var i = 1; i <= countA; i++) multA.push(a * i);
         for (var j = 1; j <= countB; j++) multB.push(b * j);
@@ -1013,10 +1015,8 @@ document.addEventListener('DOMContentLoaded', function() {
      ========================================================= */
   var LEVELS = [
     'Descomposición en factores primos (con rayita)',
-    'm.c.m. (números pequeños)',
-    'M.C.D. (números pequeños)',
-    'm.c.m. (números medianos)',
-    'M.C.D. (números medianos)'
+    'm.c.m. (mínimo común múltiplo)',
+    'M.C.D. (máximo común divisor)'
   ];
 
   var rowsEl = $('rows'), dotsEl = $('dots'), sel = $('level');
@@ -1043,7 +1043,7 @@ document.addEventListener('DOMContentLoaded', function() {
     level = l; seed = s; sel.value = l;
     prob = createProblem(level, seed);
 
-    if (!keepMethod) currentMethod = (level >= 4) ? 'factors' : 'lists';
+    if (!keepMethod) currentMethod = 'lists';
     $('mLists').classList.toggle('active', currentMethod === 'lists');
     $('mFactors').classList.toggle('active', currentMethod === 'factors');
     $('methodBar').classList.toggle('hidden', prob.type === 'fact');
@@ -1328,7 +1328,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 2) Generar 8 ejercicios prácticos: 2 factorizaciones, 3 m.c.m. y 3 M.C.D.
     var baseSeed = Date.now() % 100000;
     for (var i = 0; i < 8; i++) {
-      var lvl = i < 2 ? 1 : (i < 5 ? 4 : 5);
+      var lvl = i < 2 ? 1 : (i < 5 ? 2 : 3);
       var qProb = createProblem(lvl, baseSeed + i * 43);
       qProb.kind = 'practice';
       exam.questions.push(qProb);
@@ -1552,7 +1552,7 @@ document.addEventListener('DOMContentLoaded', function() {
   try {
     var q = new URLSearchParams(location.search);
     var ql = parseInt(q.get('nivel'), 10), qs = parseInt(q.get('ej'), 10);
-    if (ql >= 1 && ql <= 5) l0 = ql;
+    if (ql >= 1 && ql <= 3) l0 = ql;
     if (qs > 0) s0 = qs;
   } catch (err) {}
   load(l0, s0, false);
