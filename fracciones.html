@@ -55,6 +55,40 @@
   line-height: 1.45;
 }
 
+/* Tarjetas explicativas para el paso de común denominador (Nivel 5 - Opción B) */
+.mcm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.mcm-card {
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--pri);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.mcm-card-head {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pri);
+  margin-bottom: 5px;
+}
+.mcm-step-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--math);
+  font-size: 0.98rem;
+}
+
 /* Barras fraccionarias visuales con divisiones bien nítidas */
 .bar-group {
   display: flex;
@@ -1070,11 +1104,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* =========================================================
-     ENUNCIADO Y PASOS GUIADOS ACUMULATIVOS (COMO EN ENTEROS)
+     ENUNCIADO Y PASOS GUIADOS ACUMULATIVOS
      CON FRACCIONES VERTICALES EN TODAS LAS DESCRIPCIONES
      ========================================================= */
   function problemHeaderHTML(p) {
-    if (p.type === 'simp') return 'Reduce hasta la fracción irreducible: ' + vfracForce(p.num, p.den);
+    if (p.type === 'simp') return 'Calcula la fracción irreducible de: ' + vfracForce(p.num, p.den);
     if (p.type === 'qty') return 'Calcula ' + vfracForce(p.num, p.den) + ' de ' + p.total;
     if (p.type === 'mix') return 'Escribe ' + vfracForce(p.num, p.den) + ' como suma de entero más fracción propia';
     if (p.type === 'equiv') {
@@ -1091,7 +1125,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function buildSteps(p) {
     var steps = [];
 
-    // NIVEL 1: Reducción paso a paso (dejando cada línea debajo de la anterior)
+    // NIVEL 1: Reducción paso a paso + comprobación con M.C.D. de los términos originales
     if (p.type === 'simp') {
       var g = gcd(p.num, p.den);
       var factors = primeFactors(g);
@@ -1099,7 +1133,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var historyRows = ['<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(curN, curD) + '</span></div>'];
 
       steps.push({
-        text: 'Observamos el numerador (' + curN + ') y el denominador (' + curD + ') para buscar un divisor común distinto de 1.',
+        text: 'Queremos calcular la fracción irreducible de ' + vfracForce(curN, curD, 'sm') + '. Observamos el numerador (' + curN + ') y el denominador (' + curD + ') para buscar un divisor común distinto de 1.',
         detail: 'Criterios de divisibilidad: entre 2 si acaban en cifra par, entre 3 si la suma de sus cifras es múltiplo de 3, entre 5 si acaban en 0 o 5.',
         render: (function(rowsSnap) { return function() { return rowsSnap.join(''); }; })(historyRows.slice())
       });
@@ -1128,9 +1162,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       });
 
+      var mcdCheckText;
+      if (factors.length > 1) {
+        mcdCheckText = 'Comprobamos que hemos simplificado al máximo calculando el M.C.D. del numerador y denominador originales: <strong>M.C.D.(' + p.num + ', ' + p.den + ') = ' + g + '</strong>, que coincide exactamente con el producto de todos los divisores que hemos usado (<strong>' + factors.join(' · ') + ' = ' + g + '</strong>). Por tanto, ' + vfracSmart(curN, curD, 'sm') + ' es la fracción irreducible.';
+      } else {
+        mcdCheckText = 'Comprobamos que hemos simplificado al máximo calculando el M.C.D. del numerador y denominador originales: <strong>M.C.D.(' + p.num + ', ' + p.den + ') = ' + g + '</strong>, que coincide exactamente con el divisor <strong>' + g + '</strong> entre el que hemos dividido. Por tanto, ' + vfracSmart(curN, curD, 'sm') + ' es la fracción irreducible.';
+      }
+
       steps.push({
-        text: 'Como ' + curN + ' y ' + curD + ' ya no tienen divisores comunes (M.C.D. = 1), ' + vfracSmart(curN, curD, 'sm') + ' es la fracción irreducible.',
-        detail: 'Dividir sucesivamente entre ' + factors.join(' y ') + ' equivale a dividir directamente entre M.C.D.(' + p.num + ', ' + p.den + ') = ' + g + '.',
+        text: mcdCheckText,
+        detail: 'Dividir paso a paso entre todos los factores primos comunes equivale a dividir de una sola vez entre M.C.D.(' + p.num + ', ' + p.den + ') = ' + g + '.',
         render: (function(rowsSnap, finalN, finalD) {
           return function() {
             return rowsSnap.join('') + renderEquivBarsVisual(p.num, p.den, finalN, finalD);
@@ -1140,7 +1181,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 2: Fracción de una cantidad (con formato de fracción en la descripción)
+    // NIVEL 2: Fracción de una cantidad
     if (p.type === 'qty') {
       var unit = p.total / p.den;
       var ans = unit * p.num;
@@ -1189,11 +1230,11 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 4: Fracciones equivalentes (paso a paso acumulativo)
+    // NIVEL 4: Fracciones equivalentes (paso a paso acumulativo y redacción natural)
     if (p.type === 'equiv') {
       var ansEq = p.unknown === 'n2' ? p.n2 : p.d2;
-      var opWord = p.dir === 'amp' ? ('multiplicando por ' + p.k) : ('dividiendo entre ' + p.k);
       var sym = p.dir === 'amp' ? '·' : ':';
+      var verbWord = p.dir === 'amp' ? 'multiplicamos por' : 'dividimos entre';
       var rightTop = p.unknown === 'n2' ? '<span class="hi">?</span>' : p.n2;
       var rightBot = p.unknown === 'd2' ? '<span class="hi">?</span>' : p.d2;
 
@@ -1201,18 +1242,29 @@ document.addEventListener('DOMContentLoaded', function() {
       var r1 = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracForce(p.n1 + ' ' + sym + ' ' + p.k, p.d1 + ' ' + sym + ' ' + p.k) + '</span></div>';
       var r2 = '<div class="row last"><span class="eq">=</span><span class="expr">' + vfracForce(p.n1, p.d1) + ' = <span class="res">' + vfracForce(p.n2, p.d2) + '</span> (falta el <span class="res">' + ansEq + '</span>)</span></div>';
 
+      var step1Txt, step2Txt;
+      if (p.unknown === 'n2') {
+        // Conocemos los dos denominadores (d1 y d2) y falta el numerador
+        step1Txt = 'Fíjate en los dos denominadores de ' + vfracForce(p.n1, p.d1, 'sm') + ' y ' + vfracForce('?', p.d2, 'sm') + ': para pasar de <strong>' + p.d1 + '</strong> a <strong>' + p.d2 + '</strong> ' + verbWord + ' <strong>' + p.k + '</strong> (' + p.d1 + ' ' + sym + ' ' + p.k + ' = ' + p.d2 + ').';
+        step2Txt = 'Como en una fracción equivalente hay que hacer la misma operación arriba y abajo, ' + verbWord + ' <strong>' + p.k + '</strong> también el numerador: <strong>' + p.n1 + ' ' + sym + ' ' + p.k + ' = ' + p.n2 + '</strong>.';
+      } else {
+        // Conocemos los dos numeradores (n1 y n2) y falta el denominador
+        step1Txt = 'Fíjate en los dos numeradores de ' + vfracForce(p.n1, p.d1, 'sm') + ' y ' + vfracForce(p.n2, '?', 'sm') + ': para pasar de <strong>' + p.n1 + '</strong> a <strong>' + p.n2 + '</strong> ' + verbWord + ' <strong>' + p.k + '</strong> (' + p.n1 + ' ' + sym + ' ' + p.k + ' = ' + p.n2 + ').';
+        step2Txt = 'Como en una fracción equivalente hay que hacer la misma operación arriba y abajo, ' + verbWord + ' <strong>' + p.k + '</strong> también el denominador: <strong>' + p.d1 + ' ' + sym + ' ' + p.k + ' = ' + p.d2 + '</strong>.';
+      }
+
       steps.push({
-        text: 'Comparamos los dos términos conocidos (los dos numeradores o los dos denominadores) de ' + vfracForce(p.n1, p.d1, 'sm') + ' y ' + vfracForce(p.unknown === 'n2' ? '?' : p.n2, p.unknown === 'd2' ? '?' : p.d2, 'sm') + ' para averiguar por qué número pasamos de una fracción a la otra.',
+        text: step1Txt,
         detail: 'También puedes plantear los productos cruzados: ' + p.n1 + ' · ' + (p.unknown === 'd2' ? '?' : p.d2) + ' = ' + p.d1 + ' · ' + (p.unknown === 'n2' ? '?' : p.n2) + '.',
         render: function() { return r0; }
       });
       steps.push({
-        text: 'Para pasar de la primera fracción a la segunda vamos ' + opWord + ' arriba y abajo, así que aplicamos la misma operación al otro término: ' + vfracForce(p.n1 + ' ' + sym + ' ' + p.k, p.d1 + ' ' + sym + ' ' + p.k, 'sm') + '.',
-        detail: p.n1 + ' ' + sym + ' ' + p.k + ' = ' + p.n2 + '  y  ' + p.d1 + ' ' + sym + ' ' + p.k + ' = ' + p.d2 + '.',
+        text: step2Txt,
+        detail: vfracForce(p.n1 + ' ' + sym + ' ' + p.k, p.d1 + ' ' + sym + ' ' + p.k, 'sm') + ' = ' + vfracForce(p.n2, p.d2, 'sm') + '.',
         render: function() { return r0 + r1; }
       });
       steps.push({
-        text: 'El término que falta vale <strong>' + ansEq + '</strong>: ' + vfracForce(p.n1, p.d1, 'sm') + ' = ' + vfracForce(p.n2, p.d2, 'sm') + '. Comprobamos los productos cruzados: ' + p.n1 + ' · ' + p.d2 + ' = ' + (p.n1 * p.d2) + ' y ' + p.d1 + ' · ' + p.n2 + ' = ' + (p.d1 * p.n2) + '.',
+        text: 'El número que falta es <strong>' + ansEq + '</strong>: ' + vfracForce(p.n1, p.d1, 'sm') + ' = ' + vfracForce(p.n2, p.d2, 'sm') + '. Comprobamos los productos cruzados: ' + p.n1 + ' · ' + p.d2 + ' = ' + (p.n1 * p.d2) + ' y ' + p.d1 + ' · ' + p.n2 + ' = ' + (p.d1 * p.n2) + '.',
         detail: 'Al dar lo mismo sus productos cruzados y ocupar la misma porción en el dibujo, confirmamos que son equivalentes.',
         render: function() {
           return r0 + r1 + r2 + renderEquivBarsVisual(p.n1, p.d1, p.n2, p.d2);
@@ -1221,7 +1273,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 5: Suma y resta (paso a paso acumulativo como en enteros y SIN apoyo visual)
+    // NIVEL 5: Suma y resta (paso a paso acumulativo + Opción B: tarjetas explicativas del m.c.m.)
     if (p.type === 'addsub') {
       var M = lcm(p.b, p.d);
       var f1 = M / p.b, f2 = M / p.d;
@@ -1231,19 +1283,44 @@ document.addEventListener('DOMContentLoaded', function() {
       var canSimp = (simp.d !== M);
 
       var s0 = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d) + '</span></div>';
-      var s1 = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracForce(p.a + ' · ' + f1, M) + ' ' + p.op + ' ' + vfracForce(p.c + ' · ' + f2, M) + ' = ' + vfracForce(n1, M) + ' ' + p.op + ' ' + vfracForce(n2, M) + '</span></div>';
+      var s1 = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracForce(n1, M) + ' ' + p.op + ' ' + vfracForce(n2, M) + '</span></div>';
       var s2 = '<div class="row' + (canSimp ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + (canSimp ? vfracForce(rawN, M) : ('<span class="res">' + vfrac(simp.n, simp.d) + '</span>')) + '</span></div>';
       var s3 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(simp.n, simp.d) + '</span></span></div>';
 
+      // Tarjetas explicativas (Opción B) para el cálculo de cada nuevo numerador
+      var mcmCardsHtml =
+        '<div class="mcm-cards">' +
+          '<div class="mcm-card">' +
+            '<div class="mcm-card-head">1.ª fracción: ' + vfracForce(p.a, p.b, 'sm') + ' → denominador ' + M + '</div>' +
+            '<div class="mcm-step-line">' +
+              '<span>' + M + ' : ' + p.b + ' = <strong>' + f1 + '</strong></span>' +
+              '<span>→</span>' +
+              '<span>' + f1 + ' · ' + p.a + ' = <strong>' + n1 + '</strong></span>' +
+              '<span>⇒</span>' +
+              vfracForce(n1, M, 'sm') +
+            '</div>' +
+          '</div>' +
+          '<div class="mcm-card">' +
+            '<div class="mcm-card-head">2.ª fracción: ' + vfracForce(p.c, p.d, 'sm') + ' → denominador ' + M + '</div>' +
+            '<div class="mcm-step-line">' +
+              '<span>' + M + ' : ' + p.d + ' = <strong>' + f2 + '</strong></span>' +
+              '<span>→</span>' +
+              '<span>' + f2 + ' · ' + p.c + ' = <strong>' + n2 + '</strong></span>' +
+              '<span>⇒</span>' +
+              vfracForce(n2, M, 'sm') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
       steps.push({
-        text: 'Como ' + vfracForce(p.a, p.b, 'sm') + ' y ' + vfracForce(p.c, p.d, 'sm') + ' tienen distinto denominador (' + p.b + ' y ' + p.d + '), calculamos primero el mínimo común múltiplo: m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '.',
+        text: 'Como ' + vfracForce(p.a, p.b, 'sm') + ' y ' + vfracForce(p.c, p.d, 'sm') + ' tienen distinto denominador (' + p.b + ' y ' + p.d + '), calculamos primero el mínimo común múltiplo de los denominadores: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong>.',
         detail: 'Ese será el denominador común de ambas fracciones.',
         render: function() { return s0; }
       });
       steps.push({
-        text: 'Reducimos a común denominador dividiendo ' + M + ' entre cada denominador antiguo y multiplicando por su numerador: ' + vfracForce(n1, M, 'sm') + ' ' + p.op + ' ' + vfracForce(n2, M, 'sm') + '.',
-        detail: '(' + M + ' : ' + p.b + ') · ' + p.a + ' = ' + n1 + '  y  (' + M + ' : ' + p.d + ') · ' + p.c + ' = ' + n2 + '.',
-        render: function() { return s0 + s1; }
+        text: 'Reducimos a común denominador (' + M + '): dividimos <strong>' + M + '</strong> entre cada denominador antiguo y multiplicamos el resultado por su numerador, obteniendo ' + vfracForce(n1, M, 'sm') + ' ' + p.op + ' ' + vfracForce(n2, M, 'sm') + '.',
+        detail: 'En los recuadros de abajo ves cada paso: denominador nuevo dividido entre denominador antiguo, y multiplicado por el numerador.',
+        render: function() { return s0 + s1 + mcmCardsHtml; }
       });
       steps.push({
         text: (p.op === '+')
@@ -1325,7 +1402,7 @@ document.addEventListener('DOMContentLoaded', function() {
         render: function() { return c0 + c1; }
       });
       steps.push({
-        text: 'Ahora resolvemos ' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op1 + ' ' + vfracSmart(ps.n, ps.d, 'sm') + ' reduciendo a común denominador (m.c.m. = ' + M7 + '): ' + vfracForce(lN, M7, 'sm') + ' ' + p.op1 + ' ' + vfracForce(rN, M7, 'sm') + ' = ' + vfracForce(totN, M7, 'sm') + '.',
+        text: 'Ahora resolvemos ' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op1 + ' ' + vfracSmart(ps.n, ps.d, 'sm') + ' reduciendo a común denominador (m.c.m. de los denominadores = ' + M7 + '): ' + vfracForce(lN, M7, 'sm') + ' ' + p.op1 + ' ' + vfracForce(rN, M7, 'sm') + ' = ' + vfracForce(totN, M7, 'sm') + '.',
         detail: 'Operamos los numeradores: ' + lN + ' ' + p.op1 + ' ' + rN + ' = ' + totN + '.',
         render: function() { return c0 + c1 + c2; }
       });
@@ -1354,7 +1431,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       steps.push({
         text: 'Por la jerarquía de operaciones, empezamos resolviendo el interior del paréntesis: ' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op1 + ' ' + vfracForce(p.c, p.d, 'sm') + '.',
-        detail: 'Reduciremos las fracciones del paréntesis a común denominador (m.c.m. = ' + Mp + ').',
+        detail: 'Reduciremos las fracciones del paréntesis a común denominador (m.c.m. de los denominadores = ' + Mp + ').',
         render: function() { return p0; }
       });
       steps.push({
@@ -1459,8 +1536,6 @@ document.addEventListener('DOMContentLoaded', function() {
       var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">' + problemHeaderHTML(prob) + '</span></div>';
       rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz los cálculos en tu cuaderno y escribe abajo el resultado simplificado.</p>';
     } else {
-      // En niveles 2 y 3 (visuales) mostramos el enunciado encima del diagrama;
-      // en niveles 1, 4, 5, 6 y 7 la propia cadena acumulativa ya empieza con → [operación]
       if (prob.type === 'qty' || prob.type === 'mix') {
         var topQ = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">' + problemHeaderHTML(prob) + '</span></div>';
         rowsEl.innerHTML = topQ + steps[si].render();
