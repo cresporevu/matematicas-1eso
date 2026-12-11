@@ -73,12 +73,27 @@
   color: var(--ink);
 }
 .mcm-card-head {
-  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.82rem;
   font-weight: 800;
+  color: var(--pri);
+  margin-bottom: 8px;
+}
+.mcm-card-head .lbl {
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--pri);
-  margin-bottom: 5px;
+}
+.num-placeholder-box {
+  display: inline-block;
+  min-width: 22px;
+  height: 17px;
+  border: 2px dashed var(--acc);
+  background: rgba(180, 83, 9, 0.10);
+  border-radius: 4px;
+  vertical-align: middle;
 }
 .mcm-step-line {
   display: flex;
@@ -1244,11 +1259,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
       var step1Txt, step2Txt;
       if (p.unknown === 'n2') {
-        // Conocemos los dos denominadores (d1 y d2) y falta el numerador
         step1Txt = 'Fíjate en los dos denominadores de ' + vfracForce(p.n1, p.d1, 'sm') + ' y ' + vfracForce('?', p.d2, 'sm') + ': para pasar de <strong>' + p.d1 + '</strong> a <strong>' + p.d2 + '</strong> ' + verbWord + ' <strong>' + p.k + '</strong> (' + p.d1 + ' ' + sym + ' ' + p.k + ' = ' + p.d2 + ').';
         step2Txt = 'Como en una fracción equivalente hay que hacer la misma operación arriba y abajo, ' + verbWord + ' <strong>' + p.k + '</strong> también el numerador: <strong>' + p.n1 + ' ' + sym + ' ' + p.k + ' = ' + p.n2 + '</strong>.';
       } else {
-        // Conocemos los dos numeradores (n1 y n2) y falta el denominador
         step1Txt = 'Fíjate en los dos numeradores de ' + vfracForce(p.n1, p.d1, 'sm') + ' y ' + vfracForce(p.n2, '?', 'sm') + ': para pasar de <strong>' + p.n1 + '</strong> a <strong>' + p.n2 + '</strong> ' + verbWord + ' <strong>' + p.k + '</strong> (' + p.n1 + ' ' + sym + ' ' + p.k + ' = ' + p.n2 + ').';
         step2Txt = 'Como en una fracción equivalente hay que hacer la misma operación arriba y abajo, ' + verbWord + ' <strong>' + p.k + '</strong> también el denominador: <strong>' + p.d1 + ' ' + sym + ' ' + p.k + ' = ' + p.d2 + '</strong>.';
       }
@@ -1273,7 +1286,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 5: Suma y resta (paso a paso acumulativo + Opción B: tarjetas explicativas del m.c.m.)
+    // NIVEL 5: Suma y resta (paso a paso acumulativo + tarjetas con fracción -> cajita/nuevo den)
     if (p.type === 'addsub') {
       var M = lcm(p.b, p.d);
       var f1 = M / p.b, f2 = M / p.d;
@@ -1287,11 +1300,16 @@ document.addEventListener('DOMContentLoaded', function() {
       var s2 = '<div class="row' + (canSimp ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + (canSimp ? vfracForce(rawN, M) : ('<span class="res">' + vfrac(simp.n, simp.d) + '</span>')) + '</span></div>';
       var s3 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(simp.n, simp.d) + '</span></span></div>';
 
-      // Tarjetas explicativas (Opción B) para el cálculo de cada nuevo numerador
+      var numBox = '<span class="num-placeholder-box" title="Nuevo numerador"></span>';
       var mcmCardsHtml =
         '<div class="mcm-cards">' +
           '<div class="mcm-card">' +
-            '<div class="mcm-card-head">1.ª fracción: ' + vfracForce(p.a, p.b, 'sm') + ' → denominador ' + M + '</div>' +
+            '<div class="mcm-card-head">' +
+              '<span class="lbl">1.ª fracción:</span> ' +
+              vfracForce(p.a, p.b, 'sm') +
+              ' <span>→</span> ' +
+              vfracForce(numBox, M, 'sm') +
+            '</div>' +
             '<div class="mcm-step-line">' +
               '<span>' + M + ' : ' + p.b + ' = <strong>' + f1 + '</strong></span>' +
               '<span>→</span>' +
@@ -1301,7 +1319,12 @@ document.addEventListener('DOMContentLoaded', function() {
             '</div>' +
           '</div>' +
           '<div class="mcm-card">' +
-            '<div class="mcm-card-head">2.ª fracción: ' + vfracForce(p.c, p.d, 'sm') + ' → denominador ' + M + '</div>' +
+            '<div class="mcm-card-head">' +
+              '<span class="lbl">2.ª fracción:</span> ' +
+              vfracForce(p.c, p.d, 'sm') +
+              ' <span>→</span> ' +
+              vfracForce(numBox, M, 'sm') +
+            '</div>' +
             '<div class="mcm-step-line">' +
               '<span>' + M + ' : ' + p.d + ' = <strong>' + f2 + '</strong></span>' +
               '<span>→</span>' +
