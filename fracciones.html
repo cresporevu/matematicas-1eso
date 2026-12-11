@@ -88,20 +88,22 @@
 }
 .num-placeholder-box {
   display: inline-block;
-  min-width: 22px;
-  height: 17px;
-  border: 2px dashed var(--acc);
-  background: rgba(180, 83, 9, 0.10);
+  min-width: 24px;
+  height: 19px;
+  border: 2px solid var(--acc);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.15);
   border-radius: 4px;
   vertical-align: middle;
+  margin-bottom: 1px;
 }
-.mcm-step-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+.mcm-step-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.mcm-step-text strong {
   font-family: var(--math);
-  font-size: 0.98rem;
 }
 
 /* Barras fraccionarias visuales con divisiones bien nítidas */
@@ -1310,11 +1312,8 @@ document.addEventListener('DOMContentLoaded', function() {
               ' <span>→</span> ' +
               vfracForce(numBox, M, 'sm') +
             '</div>' +
-            '<div class="mcm-step-line">' +
-              '<span>' + M + ' : ' + p.b + ' = <strong>' + f1 + '</strong></span>' +
-              '<span>→</span>' +
-              '<span>' + f1 + ' · ' + p.a + ' = <strong>' + n1 + '</strong></span>' +
-              '<span>⇒</span>' +
+            '<div class="mcm-step-text">' +
+              'Dividimos el denominador nuevo entre el antiguo: <strong>' + M + ' : ' + p.b + ' = ' + f1 + '</strong>, y multiplicamos el resultado por el numerador antiguo para sacar el nuevo: <strong>' + f1 + ' · ' + p.a + ' = ' + n1 + '</strong> ⇒ ' +
               vfracForce(n1, M, 'sm') +
             '</div>' +
           '</div>' +
@@ -1325,11 +1324,8 @@ document.addEventListener('DOMContentLoaded', function() {
               ' <span>→</span> ' +
               vfracForce(numBox, M, 'sm') +
             '</div>' +
-            '<div class="mcm-step-line">' +
-              '<span>' + M + ' : ' + p.d + ' = <strong>' + f2 + '</strong></span>' +
-              '<span>→</span>' +
-              '<span>' + f2 + ' · ' + p.c + ' = <strong>' + n2 + '</strong></span>' +
-              '<span>⇒</span>' +
+            '<div class="mcm-step-text">' +
+              'Dividimos el denominador nuevo entre el antiguo: <strong>' + M + ' : ' + p.d + ' = ' + f2 + '</strong>, y multiplicamos el resultado por el numerador antiguo para sacar el nuevo: <strong>' + f2 + ' · ' + p.c + ' = ' + n2 + '</strong> ⇒ ' +
               vfracForce(n2, M, 'sm') +
             '</div>' +
           '</div>' +
