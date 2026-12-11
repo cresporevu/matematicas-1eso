@@ -97,13 +97,20 @@
   vertical-align: middle;
   margin-bottom: 1px;
 }
-.mcm-step-text {
+.mcm-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--ink);
 }
-.mcm-step-text strong {
+.mcm-step-row .op-line {
+  display: block;
+  margin-top: 2px;
   font-family: var(--math);
+  font-weight: 700;
+  color: var(--pri);
 }
 
 /* Barras fraccionarias visuales con divisiones bien nítidas */
@@ -1312,9 +1319,15 @@ document.addEventListener('DOMContentLoaded', function() {
               ' <span>→</span> ' +
               vfracForce(numBox, M, 'sm') +
             '</div>' +
-            '<div class="mcm-step-text">' +
-              'Dividimos el denominador nuevo entre el antiguo: <strong>' + M + ' : ' + p.b + ' = ' + f1 + '</strong>, y multiplicamos el resultado por el numerador antiguo para sacar el nuevo: <strong>' + f1 + ' · ' + p.a + ' = ' + n1 + '</strong> ⇒ ' +
-              vfracForce(n1, M, 'sm') +
+            '<div class="mcm-step-list">' +
+              '<div class="mcm-step-row">' +
+                '1. Dividimos el denominador nuevo entre el antiguo:' +
+                '<span class="op-line">' + M + ' : ' + p.b + ' = ' + f1 + '</span>' +
+              '</div>' +
+              '<div class="mcm-step-row">' +
+                '2. Multiplicamos el resultado por el numerador antiguo:' +
+                '<span class="op-line">' + f1 + ' · ' + p.a + ' = ' + n1 + ' ⇒ ' + vfracForce(n1, M, 'sm') + '</span>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<div class="mcm-card">' +
@@ -1324,9 +1337,15 @@ document.addEventListener('DOMContentLoaded', function() {
               ' <span>→</span> ' +
               vfracForce(numBox, M, 'sm') +
             '</div>' +
-            '<div class="mcm-step-text">' +
-              'Dividimos el denominador nuevo entre el antiguo: <strong>' + M + ' : ' + p.d + ' = ' + f2 + '</strong>, y multiplicamos el resultado por el numerador antiguo para sacar el nuevo: <strong>' + f2 + ' · ' + p.c + ' = ' + n2 + '</strong> ⇒ ' +
-              vfracForce(n2, M, 'sm') +
+            '<div class="mcm-step-list">' +
+              '<div class="mcm-step-row">' +
+                '1. Dividimos el denominador nuevo entre el antiguo:' +
+                '<span class="op-line">' + M + ' : ' + p.d + ' = ' + f2 + '</span>' +
+              '</div>' +
+              '<div class="mcm-step-row">' +
+                '2. Multiplicamos el resultado por el numerador antiguo:' +
+                '<span class="op-line">' + f2 + ' · ' + p.c + ' = ' + n2 + ' ⇒ ' + vfracForce(n2, M, 'sm') + '</span>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>';
