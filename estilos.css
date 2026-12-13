@@ -163,24 +163,6 @@ body:not(.trying) .try{display:none}
   .home-link{padding:4px 10px;font-size:.82rem}
 }
 
-/* PORTADA ACTUALIZADA (container, header-box, grid, card) */
-.container{max-width:1120px;margin:0 auto;padding:28px clamp(14px,3vw,32px) 52px}
-.header-box{background:var(--card);border:2px solid var(--pri);border-radius:20px;padding:clamp(20px,3vw,30px);margin-bottom:24px}
-.header-box h1{margin:0 0 6px;font-family:var(--math);font-size:clamp(1.6rem,3.2vw,2.2rem);color:var(--ink)}
-.header-box p{margin:0;color:var(--mut);font-size:1.04rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-.grid .card{height:auto;overflow:visible;justify-content:space-between;gap:10px;padding:20px 22px;border-radius:18px;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.grid a.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.09)}
-.grid .card.disabled{border-color:var(--line);opacity:.68;cursor:default}
-.card-badge{align-self:flex-start;font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--res);color:#0F4C3A}
-@media (prefers-color-scheme:dark){.card-badge{color:#C9EDD6}}
-.card-badge.soon{background:var(--line);color:var(--mut)}
-.card-icon{font-family:var(--math);font-size:1.85rem;font-weight:700;color:var(--pri);line-height:1.1;margin-top:2px}
-.grid .card h2{margin:2px 0 4px;font-family:var(--math);font-size:1.28rem;color:var(--ink)}
-.grid .card p{margin:0;font-size:.93rem;color:var(--mut);line-height:1.45;flex-grow:1}
-.card-cta{margin-top:6px;font-weight:800;font-size:.94rem;color:var(--pri);display:inline-flex;align-items:center;gap:6px}
-@media (max-width:860px){.grid{grid-template-columns:1fr;gap:14px}}
-
 
 /* =========================================================
    TEMA 2: DIVISIBILIDAD (divisibilidad.html)
