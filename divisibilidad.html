@@ -99,19 +99,22 @@
 
     <div class="theory-grid">
       <div class="theory-box">
-        <h3>1. Relación entre divisible, múltiplo y divisor</h3>
-        <p>Cuando al dividir un número natural <strong>a</strong> entre otro número natural <strong>b</strong> la división es <strong>exacta</strong> (resto 0), decimos tres cosas equivalentes:</p>
+        <h3>1. Definición de múltiplo y definición de divisor</h3>
         <ul>
+          <li><strong>Múltiplo de un número:</strong> un número natural <strong>a</strong> es <strong>múltiplo</strong> de otro número natural <strong>b</strong> cuando se obtiene al multiplicar <em>b</em> por cualquier número natural (<em>a = b · n</em>). Los múltiplos de un número son <strong>infinitos</strong>.</li>
+          <li><strong>Divisor de un número:</strong> un número natural <strong>b</strong> es <strong>divisor</strong> de otro número natural <strong>a</strong> cuando al dividir <em>a</em> entre <em>b</em> la división es <strong>exacta</strong> (tiene resto 0). Los divisores de un número mayor que 0 son <strong>finitos</strong>.</li>
+        </ul>
+        <p style="margin-top:8px;">Cuando la división <em>a : b</em> es exacta, se cumplen a la vez estas tres expresiones equivalentes:</p>
+        <ul>
+          <li><strong>a es múltiplo de b</strong>.</li>
+          <li><strong>b es divisor de a</strong>.</li>
           <li><strong>a es divisible por b</strong> (o entre b).</li>
-          <li><strong>a es múltiplo de b</strong> (se obtiene multiplicando <em>b</em> por un número natural).</li>
-          <li><strong>b es divisor de a</strong> (divide exactamente a <em>a</em>).</li>
         </ul>
         <div class="theory-ex">
-          Como 20 : 4 = 5 (resto 0):<br>
-          • 20 es <strong>divisible</strong> por 4.<br>
-          • 20 es <strong>múltiplo</strong> de 4.<br>
+          <strong>Ejemplo:</strong> Como 20 = 4 · 5 (y 20 : 4 = 5 con resto 0):<br>
+          • 20 es <strong>múltiplo</strong> de 4 (y también es <strong>divisible</strong> por 4).<br>
           • 4 es <strong>divisor</strong> de 20.<br>
-          <em>Recuerda: el 1 es divisor de todos los números; los múltiplos son infinitos y los divisores son finitos.</em>
+          <em>Recuerda: el 1 es divisor de todos los números naturales, y el 0 es múltiplo de todos los números naturales (pero no es divisor de ninguno).</em>
         </div>
       </div>
 
@@ -733,138 +736,402 @@ document.addEventListener('DOMContentLoaded', function() {
      BANCO PARALELO DE PREGUNTAS TIPO TEST PARA NIVEL 4 (ESTUDIO)
      12 preguntas distintas a las del examen, con explicación instantánea
      ========================================================= */
-  var STUDY_MCQ_BANK = [
+    var STUDY_MCQ_BANK = [
     {
-      q: "Si al dividir 45 entre 9 el resto es 0, ¿cuál de estas frases es correcta?",
+      q: "Sobre la divisibilidad y el número 1, ¿cuál de estas afirmaciones es verdadera?",
       opts: [
-        "45 es múltiplo de 9 y 9 es divisor de 45.",
-        "9 es múltiplo de 45 y 45 es divisor de 9.",
-        "9 es divisible por 45.",
-        "45 es un número primo."
+        "El número 1 es el primer número primo de la lista de números naturales.",
+        "El número 1 es divisor de cualquier número natural.",
+        "El número 1 es múltiplo de todos los números naturales.",
+        "El número 1 tiene infinitos divisores distintos."
       ],
-      ans: 0,
-      exp: "Como 45 : 9 = 5 (exacta), el número mayor (45) es múltiplo y divisible por 9, mientras que el menor (9) es divisor de 45."
+      ans: 1,
+      exp: "Cualquier número natural N dividido entre 1 da cociente N y resto 0, por lo que el 1 es divisor de todos los números."
     },
     {
-      q: "¿Por qué decimos que el número 23 es un número primo?",
+      q: "Sobre los múltiplos y divisores de un número natural, marca la correcta:",
       opts: [
-        "Porque únicamente tiene dos divisores positivos: el 1 y el 23.",
-        "Porque termina en la cifra 3, que es impar.",
-        "Porque no tiene ningún divisor.",
-        "Porque es mayor que 10."
+        "El número 0 es divisor de todos los números naturales.",
+        "Todo número natural tiene un número finito de múltiplos.",
+        "El número 1 es divisor de cualquier número natural.",
+        "Si un número es múltiplo de 8, no puede ser múltiplo de 4."
       ],
-      ans: 0,
-      exp: "Un número primo es aquel que solo se puede dividir de forma exacta entre 1 y entre sí mismo (2 divisores)."
+      ans: 2,
+      exp: "El 1 divide de forma exacta a cualquier número natural (el 0 nunca puede ser divisor y los múltiplos son infinitos)."
     },
     {
-      q: "¿Cuál de los siguientes números es primo?",
+      q: "Sobre el número 1, ¿a qué grupo pertenece?",
       opts: [
+        "Es un número primo, porque solo es divisible entre 1.",
+        "Es un número compuesto, porque es impar.",
+        "Es el único número primo que es divisor de 2.",
+        "No es ni primo ni compuesto, porque solo tiene un divisor."
+      ],
+      ans: 3,
+      exp: "Los primos tienen 2 divisores y los compuestos más de 2; como el 1 solo tiene un divisor (él mismo), no es ni primo ni compuesto."
+    },
+    {
+      q: "Sobre las relaciones entre múltiplos y divisores, indica la respuesta correcta:",
+      opts: [
+        "El número de múltiplos que tiene un número positivo es finito.",
+        "Si m es divisor de n, entonces se cumple que n es múltiplo de m.",
+        "Si un número es múltiplo de 12, no puede ser divisible por 3 ni por 4.",
+        "Un número siempre es menor que cualquiera de sus divisores positivos."
+      ],
+      ans: 1,
+      exp: "Que m sea divisor de n significa que n : m es exacta, lo que equivale exactamente a decir que n es múltiplo de m."
+    },
+    {
+      q: "Si sabemos que 18 es múltiplo de 6, ¿qué relación equivalente se cumple?",
+      opts: [
+        "6 es divisible por 18 y 18 es divisor de 6.",
+        "6 es múltiplo de 18.",
+        "18 es divisible por 6 y 6 es divisor de 18.",
+        "6 es divisible por 18."
+      ],
+      ans: 2,
+      exp: "Como 18 = 6 · 3, el número mayor (18) es múltiplo y divisible por 6, y el menor (6) es divisor de 18."
+    },
+    {
+      q: "Sobre la cantidad de múltiplos y divisores de un número natural mayor que 1:",
+      opts: [
+        "Tanto los múltiplos como los divisores de un número son infinitos.",
+        "El número 24 tiene infinitos divisores.",
+        "Todos los números compuestos terminan en cifra par.",
+        "Los múltiplos de cualquier número positivo son infinitos, mientras que sus divisores son finitos."
+      ],
+      ans: 3,
+      exp: "Podemos multiplicar un número por infinitos naturales (múltiplos infinitos), pero sus divisores están entre 1 y el propio número (finitos)."
+    },
+    {
+      q: "Sobre los divisores de un número natural K (con K > 1), ¿qué afirmación es siempre cierta?",
+      opts: [
+        "El menor divisor positivo de K es 1 y el mayor divisor positivo de K es el propio K.",
+        "Todos los divisores de K son mayores que K.",
+        "El 0 es siempre el menor divisor de K.",
+        "K tiene exactamente dos divisores siempre que sea impar."
+      ],
+      ans: 0,
+      exp: "Todo número K > 1 tiene al menos dos divisores positivos: el más pequeño es el 1 y el más grande es el propio K."
+    },
+    {
+      q: "Si un número es múltiplo de 12, ¿de qué otros números es necesariamente múltiplo?",
+      opts: [
+        "De 24 y de 36.",
+        "De 1, 2, 3, 4 y 6.",
+        "De 5 y de 10.",
+        "Solo de 3 y de 12."
+      ],
+      ans: 1,
+      exp: "Cualquier múltiplo de 12 es también múltiplo de todos los divisores de 12: 1, 2, 3, 4 y 6."
+    },
+    {
+      q: "Respecto a los números primos y compuestos, señala la opción correcta:",
+      opts: [
+        "Todos los números impares son necesariamente números primos.",
+        "Un número compuesto se caracteriza por tener solo dos divisores.",
+        "El único número par que es un número primo es el 2.",
+        "Todos los números primos terminan siempre en cifra impar."
+      ],
+      ans: 2,
+      exp: "El 2 solo tiene como divisores 1 y 2 (es primo); cualquier otro número par es divisible por 2 y por tanto es compuesto."
+    },
+    {
+      q: "¿Cuántos divisores distintos tiene exactamente cualquier número primo?",
+      opts: [
+        "Solo 1 divisor: él mismo.",
+        "Infinitos divisores.",
+        "Al menos 3 divisores distintos.",
+        "Exactamente 2 divisores: el 1 y él mismo."
+      ],
+      ans: 3,
+      exp: "Por definición, un número primo es aquel que posee exactamente dos divisores positivos: el 1 y el propio número."
+    },
+    {
+      q: "¿Cuál de los siguientes números es un número compuesto?",
+      opts: [
+        "57",
         "31",
-        "27",
-        "39",
-        "49"
+        "43",
+        "1"
       ],
       ans: 0,
-      exp: "31 solo es divisible entre 1 y 31. En cambio, 27 = 3³, 39 = 3 · 13 y 49 = 7² son compuestos."
+      exp: "57 = 3 · 19 (5 + 7 = 12, divisible por 3), por lo que tiene más de dos divisores y es compuesto. 31 y 43 son primos, y el 1 no es ni primo ni compuesto."
     },
     {
-      q: "Al hacer la rayita vertical para factorizar el número 48, ¿por qué NO debemos escribir un 4 o un 6 a la derecha?",
+      q: "¿Cuántos números primos hay menores que 15?",
       opts: [
-        "Porque a la derecha de la rayita solo se escriben números primos, y 4 o 6 son compuestos.",
-        "Porque 48 no se puede dividir entre 4 ni entre 6.",
-        "Porque a la derecha solo se ponen números impares.",
-        "Porque 4 y 6 son mayores que 2."
+        "7 números primos: 1, 2, 3, 5, 7, 11 y 13.",
+        "6 números primos: 2, 3, 5, 7, 11 y 13.",
+        "5 números primos: 3, 5, 7, 11 y 13.",
+        "8 números primos: 1, 2, 3, 5, 7, 9, 11 y 13."
+      ],
+      ans: 1,
+      exp: "Los números primos menores que 15 son 2, 3, 5, 7, 11 y 13 (en total 6; ni el 1 ni el 9 son primos)."
+    },
+    {
+      q: "Aplicando los criterios de divisibilidad usuales, ¿cuál es verdadera?",
+      opts: [
+        "Un número es divisible por 3 si su última cifra es un 3 o un 6.",
+        "Si un número es divisible por 5, sus dos últimas cifras tienen que ser cero.",
+        "Si la suma de las cifras de un número es 21, dicho número es divisible por 3.",
+        "Cualquier número terminado en cifra impar es divisible entre 2."
+      ],
+      ans: 2,
+      exp: "Un número es divisible por 3 cuando la suma de todas sus cifras es múltiplo de 3, y 21 = 3 · 7 lo es."
+    },
+    {
+      q: "¿Cuál de los siguientes números es divisible por 3?",
+      opts: [
+        "235",
+        "412",
+        "526",
+        "582"
+      ],
+      ans: 3,
+      exp: "En 582 la suma de sus cifras es 5 + 8 + 2 = 15, que es múltiplo de 3."
+    },
+    {
+      q: "Un número natural es divisible por 5 cuando:",
+      opts: [
+        "Su última cifra es 0 o 5.",
+        "La suma de sus cifras es 5 o múltiplo de 5.",
+        "Sus dos últimas cifras son 50.",
+        "Es un número impar."
       ],
       ans: 0,
-      exp: "La descomposición factorial exige expresar el número como producto de factores PRIMOS; los compuestos como 4 o 6 deben seguir dividiéndose."
+      exp: "El criterio de divisibilidad del 5 establece que un número es divisible por 5 si y solo si termina en 0 o en 5."
     },
     {
-      q: "Un número de cuatro cifras es 5.28_, ¿qué cifra debes colocar al final para que sea divisible por 5 y por 2 a la vez?",
+      q: "Si un número natural termina en cifra par y la suma de sus cifras es múltiplo de 3, entonces:",
       opts: [
+        "Es divisible por 5 y por 10.",
+        "Es divisible por 2 y por 3, y por tanto también es divisible por 6.",
+        "Es necesariamente un número primo.",
+        "Su único divisor común con 6 es el 1."
+      ],
+      ans: 1,
+      exp: "Al cumplir a la vez los criterios del 2 (acabar en cifra par) y del 3 (suma de cifras múltiplo de 3), es divisible por 2 · 3 = 6."
+    },
+    {
+      q: "Si un número es divisible a la vez por 2 y por 3, entonces podemos asegurar que:",
+      opts: [
+        "Es divisible por 5.",
+        "Es un número primo.",
+        "Es divisible por 6.",
+        "Acaba obligatoriamente en 6."
+      ],
+      ans: 2,
+      exp: "Como 2 y 3 no tienen factores comunes, todo múltiplo común de 2 y de 3 es divisible por su producto, que es 6."
+    },
+    {
+      q: "¿Qué cifra debemos poner en el hueco de 52_ para que el número de tres cifras sea divisible por 2 y por 3 a la vez?",
+      opts: [
+        "La cifra 5",
+        "La cifra 4",
+        "La cifra 0",
+        "La cifra 2"
+      ],
+      ans: 3,
+      exp: "Con la cifra 2 obtenemos 522, que acaba en par (divisible por 2) y cuyas cifras suman 5 + 2 + 2 = 9 (divisible por 3)."
+    },
+    {
+      q: "Si un número natural es divisible por 10, ¿qué podemos afirmar con seguridad?",
+      opts: [
+        "Que es divisible por 2 y por 5 a la vez, y su última cifra es 0.",
+        "Que sus dos últimas cifras tienen que ser 00.",
+        "Que es divisible por 100.",
+        "Que es siempre un número primo."
+      ],
+      ans: 0,
+      exp: "Todo número terminado en 0 es múltiplo de 10 y, como 10 = 2 · 5, es divisible por 2 y por 5 simultáneamente."
+    },
+    {
+      q: "Un número natural es divisible por 10 cuando:",
+      opts: [
+        "La suma de todas sus cifras es igual a 10.",
+        "Su última cifra es 0.",
+        "Su última cifra es 0 o 5.",
+        "Es un número par mayor que 10."
+      ],
+      ans: 1,
+      exp: "Un número es divisible por 10 únicamente cuando su última cifra (unidades) es 0."
+    },
+    {
+      q: "¿Cuándo decimos que un número natural es divisible por 11?",
+      opts: [
+        "Cuando sus dos últimas cifras forman un número terminado en 1.",
+        "Cuando la suma de todas sus cifras es igual a 11.",
+        "Cuando la diferencia entre la suma de las cifras de lugar par y la suma de las de lugar impar es 0 o múltiplo de 11.",
+        "Cuando es un número impar mayor que 10."
+      ],
+      ans: 2,
+      exp: "El criterio del 11 compara la suma de cifras en posición impar y en posición par: si su diferencia es 0 o múltiplo de 11, el número es divisible por 11."
+    },
+    {
+      q: "¿Cuál de los siguientes números es divisible por 11?",
+      opts: [
+        "234",
+        "415",
+        "621",
+        "726"
+      ],
+      ans: 3,
+      exp: "En 726, las cifras de lugar impar suman 7 + 6 = 13 y la de lugar par es 2; como 13 − 2 = 11, es divisible por 11."
+    },
+    {
+      q: "¿Cuál de las siguientes descomposiciones en factores primos está escrita correctamente?",
+      opts: [
+        "72 = 2³ · 3²",
+        "72 = 8 · 9",
+        "72 = 2 · 4 · 9",
+        "72 = 1 · 2³ · 3²"
+      ],
+      ans: 0,
+      exp: "En una descomposición factorial solo pueden aparecer números primos (ni 8, ni 9, ni 4, ni el 1 son primos): 72 = 8 · 9 = 2³ · 3²."
+    },
+    {
+      q: "Para calcular el M.C.D. de dos números mediante su descomposición factorial:",
+      opts: [
+        "Elegimos todos los factores comunes y no comunes elevados al mayor exponente.",
+        "Elegimos solo los factores primos comunes elevados al menor exponente.",
+        "Elegimos solo los factores no comunes elevados al mayor exponente.",
+        "Sumamos todos los exponentes de los factores primos."
+      ],
+      ans: 1,
+      exp: "El máximo común divisor se obtiene multiplicando únicamente los factores primos comunes elevados al menor exponente."
+    },
+    {
+      q: "Para calcular el m.c.m. de dos números mediante su descomposición factorial:",
+      opts: [
+        "Elegimos solo los factores primos comunes elevados al menor exponente.",
+        "Multiplicamos los dos números y dividimos entre 2.",
+        "Elegimos los factores primos comunes y no comunes elevados al mayor exponente.",
+        "Elegimos solo los factores comunes con el mayor exponente."
+      ],
+      ans: 2,
+      exp: "El mínimo común múltiplo se obtiene multiplicando todos los factores primos, comunes y no comunes, elevados al mayor exponente."
+    },
+    {
+      q: "En relación con el M.C.D. y el m.c.m., ¿qué afirmación es verdadera?",
+      opts: [
+        "El M.C.D. de dos números sin divisores comunes distintos de 1 siempre da como resultado 0.",
+        "Para calcular el m.c.m. tomamos solo los factores comunes con el menor exponente.",
+        "La suma de dos números primos cualesquiera siempre vuelve a ser otro número primo.",
+        "El m.c.m. de dos números siempre es mayor o igual que cualquiera de ellos."
+      ],
+      ans: 3,
+      exp: "Al ser un múltiplo positivo de ambos números, el m.c.m. nunca puede ser menor que ninguno de los dos."
+    },
+    {
+      q: "¿Qué condición cumple siempre el M.C.D. de dos números naturales?",
+      opts: [
+        "Es menor o igual que el más pequeño de los dos números.",
+        "Es siempre mayor que los dos números.",
+        "Es siempre mayor o igual que su m.c.m.",
+        "Es siempre un número primo."
+      ],
+      ans: 0,
+      exp: "Como el M.C.D. divide a ambos números, no puede superar al menor de ellos."
+    },
+    {
+      q: "Si el número M es múltiplo del número N (con N > 0), ¿cuánto vale su M.C.D.(M, N)?",
+      opts: [
+        "Vale M",
+        "Vale N",
+        "Vale siempre 1",
+        "Vale M · N"
+      ],
+      ans: 1,
+      exp: "Si M es múltiplo de N, entonces N es divisor de M, por lo que el mayor divisor común de ambos es el propio N."
+    },
+    {
+      q: "Si el número M es múltiplo del número N (con N > 0), ¿cuánto vale su m.c.m.(M, N)?",
+      opts: [
+        "Vale N",
+        "Vale siempre 1",
+        "Vale M",
+        "Vale M + N"
+      ],
+      ans: 2,
+      exp: "Como M ya es múltiplo de N y también es múltiplo de sí mismo, el menor múltiplo común de ambos es el propio M."
+    },
+    {
+      q: "¿Cuál de estas parejas de números no comparte ningún divisor distinto de 1 (es decir, M.C.D. = 1)?",
+      opts: [
+        "10 y 15",
+        "12 y 21",
+        "16 y 24",
+        "9 y 14"
+      ],
+      ans: 3,
+      exp: "9 = 3² y 14 = 2 · 7 no tienen ningún factor primo común, por lo que son primos entre sí y M.C.D.(9, 14) = 1."
+    },
+    {
+      q: "Si dos números P y Q no tienen ningún divisor común distinto de 1, ¿cuánto vale su m.c.m.(P, Q)?",
+      opts: [
+        "Vale P · Q",
+        "Vale siempre 1",
+        "Vale P + Q",
+        "Vale 0"
+      ],
+      ans: 0,
+      exp: "Al no compartir factores primos, en el m.c.m. entran todos los factores de P y todos los de Q, es decir, su producto P · Q."
+    },
+    {
+      q: "Si el M.C.D.(x, y) = 1, ¿qué podemos asegurar sobre x e y?",
+      opts: [
+        "Que alguno de los dos números vale 0.",
+        "Que no tienen ningún factor primo en común en su descomposición.",
+        "Que ambos números son pares.",
+        "Que uno es el triple del otro."
+      ],
+      ans: 1,
+      exp: "Que su máximo común divisor sea 1 significa que son primos entre sí y no comparten ningún factor primo."
+    },
+    {
+      q: "Sabiendo que A = 2⁴ · 3 · 5² y B = 2² · 3³ · 7, ¿cuál es su M.C.D.?",
+      opts: [
+        "2⁴ · 3³ · 5² · 7",
+        "2 · 3",
+        "2² · 3",
+        "2⁶ · 3⁴ · 5² · 7"
+      ],
+      ans: 2,
+      exp: "Tomamos solo los factores primos comunes (2 y 3) con su menor exponente: 2² · 3."
+    },
+    {
+      q: "Sabiendo que A = 2³ · 3 · 11 y B = 2 · 3² · 5, ¿cuál es su m.c.m.?",
+      opts: [
+        "2 · 3",
+        "2⁴ · 3³ · 5 · 11",
+        "2³ · 3²",
+        "2³ · 3² · 5 · 11"
+      ],
+      ans: 3,
+      exp: "Tomamos todos los factores primos comunes y no comunes (2, 3, 5 y 11) elevados al mayor exponente: 2³ · 3² · 5 · 11."
+    },
+    {
+      q: "Si la descomposición factorial de dos números es A = 2² · 7² y B = 3³ · 5, ¿cuánto vale su M.C.D.?",
+      opts: [
+        "1",
         "0",
-        "5",
-        "2",
-        "8"
+        "2² · 3³ · 5 · 7²",
+        "2 · 3 · 5 · 7"
       ],
       ans: 0,
-      exp: "Para ser divisible por 2 debe acabar en cifra par, y para serlo por 5 debe acabar en 0 o 5. La única cifra que cumple ambas es el 0 (divisible por 10)."
+      exp: "Como A y B no tienen ningún factor primo en común, su único divisor común es el 1, luego M.C.D.(A, B) = 1."
     },
     {
-      q: "¿Cuál de estos números es divisible por 3 pero NO es divisible por 2?",
+      q: "Sabiendo que A = 2³ · 5² · 7 y B = 2² · 5, ¿cuál es su m.c.m.?",
       opts: [
-        "135",
-        "132",
-        "140",
-        "214"
+        "2² · 5",
+        "2³ · 5² · 7",
+        "2⁵ · 5³ · 7",
+        "2² · 5 · 7"
       ],
-      ans: 0,
-      exp: "En 135 la suma de cifras es 1 + 3 + 5 = 9 (múltiplo de 3), pero acaba en 5 (impar, no divisible por 2)."
-    },
-    {
-      q: "Queremos saber si 825 es divisible por 11. Aplicando su criterio:",
-      opts: [
-        "Sí, porque (8 + 5) − 2 = 13 − 2 = 11, que es múltiplo de 11.",
-        "No, porque acaba en 5.",
-        "Sí, porque 8 + 2 + 5 = 15.",
-        "No, porque tiene tres cifras."
-      ],
-      ans: 0,
-      exp: "Sumamos cifras de lugar impar (8 + 5 = 13) y restamos la de lugar par (2): 13 − 2 = 11, luego 825 es divisible por 11."
-    },
-    {
-      q: "¿Qué ocurre cuando calculamos el m.c.m. de dos números primos distintos, por ejemplo m.c.m.(5, 7)?",
-      opts: [
-        "Es igual a su producto: 5 · 7 = 35.",
-        "Es igual a 1.",
-        "Es igual a su suma: 5 + 7 = 12.",
-        "Es el mayor de los dos: 7."
-      ],
-      ans: 0,
-      exp: "Al no compartir factores primos, tomamos todos los factores no comunes (5 y 7), así que m.c.m.(5, 7) = 5 · 7 = 35."
-    },
-    {
-      q: "Si A = 2 · 3³ y B = 2³ · 3², ¿cuál es su M.C.D.(A, B)?",
-      opts: [
-        "2 · 3²",
-        "2³ · 3³",
-        "2⁴ · 3⁵",
-        "2 · 3"
-      ],
-      ans: 0,
-      exp: "Para el M.C.D. tomamos solo los factores comunes (2 y 3) con su MENOR exponente: 2¹ · 3² = 2 · 3²."
-    },
-    {
-      q: "Si A = 2 · 3³ y B = 2³ · 3², ¿cuál es su m.c.m.(A, B)?",
-      opts: [
-        "2³ · 3³",
-        "2 · 3²",
-        "2⁴ · 3⁵",
-        "6"
-      ],
-      ans: 0,
-      exp: "Para el m.c.m. tomamos los factores comunes y no comunes con su MAYOR exponente: 2³ · 3³."
-    },
-    {
-      q: "Tenemos dos listones de madera de 18 cm y 24 cm y queremos cortarlos en trozos iguales lo más largos posible sin que sobre nada. ¿Qué debemos calcular?",
-      opts: [
-        "El M.C.D.(18, 24) = 6 cm.",
-        "El m.c.m.(18, 24) = 72 cm.",
-        "La suma 18 + 24 = 42 cm.",
-        "El producto 18 · 24."
-      ],
-      ans: 0,
-      exp: "Dividir dos cantidades en partes iguales del mayor tamaño posible corresponde al Máximo Común Divisor: M.C.D.(18, 24) = 6 cm."
-    },
-    {
-      q: "Un autobús pasa por una parada cada 12 minutos y otro cada 15 minutos. Si coinciden a las 10:00, ¿qué herramienta nos dice cuándo volverán a coincidir?",
-      opts: [
-        "El m.c.m.(12, 15) = 60 minutos (volverán a coincidir a las 11:00).",
-        "El M.C.D.(12, 15) = 3 minutos.",
-        "La resta 15 − 12 = 3 minutos.",
-        "Dividir 15 entre 12."
-      ],
-      ans: 0,
-      exp: "Buscar el primer instante futuro en el que vuelven a coincidir dos ciclos periódicos es un problema de mínimo común múltiplo: m.c.m.(12, 15) = 60 min."
+      ans: 1,
+      exp: "Como A es múltiplo de B, el m.c.m. recoge los mayores exponentes de todos los factores: 2³ · 5² · 7."
     }
   ];
 
@@ -1056,10 +1323,6 @@ document.addEventListener('DOMContentLoaded', function() {
       var idx = Math.floor(r() * STUDY_MCQ_BANK.length);
       var item = STUDY_MCQ_BANK[idx];
       var indexed = item.opts.map(function(txt, i) { return { text: txt, isCorrect: i === item.ans }; });
-      for (var k = indexed.length - 1; k > 0; k--) {
-        var j = Math.floor(r() * (k + 1));
-        var tmp = indexed[k]; indexed[k] = indexed[j]; indexed[j] = tmp;
-      }
       return { type: 'mcq', qIdx: idx, q: item.q, opts: indexed, exp: item.exp };
     }
     if (level === 1) return { type: 'fact', n: pick(POOL_FACT) };
@@ -1247,7 +1510,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Descomposición en factores primos (con rayita)',
     'm.c.m. (mínimo común múltiplo)',
     'M.C.D. (máximo común divisor)',
-    'Teoría y conceptos clave (Tipo test · 12 preguntas)'
+    'Teoría y conceptos clave (Tipo test · 36 preguntas)'
   ];
 
   var rowsEl = $('rows'), dotsEl = $('dots'), sel = $('level');

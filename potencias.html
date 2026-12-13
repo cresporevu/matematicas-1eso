@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Potencias y Raíces paso a paso y Examen · 1.º ESO</title>
+<title>Tema 1: Potencias y Raíces paso a paso y Examen · 1.º ESO</title>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -12,8 +12,8 @@
   <div class="brand-row">
     <a href="index.html" class="home-link" title="Volver al índice de temas">← Inicio</a>
     <div class="brand">
-      <h1>Potencias y raíces paso a paso</h1>
-      <p>Concepto, propiedades, raíces hasta √225 y jerarquía · 1.º ESO</p>
+      <h1>Tema 1: Potencias y raíces</h1>
+      <p>Propiedades, operaciones combinadas con potencias y raíces cuadradas · 1.º ESO</p>
     </div>
   </div>
   <div class="actions" id="topActions">
@@ -55,17 +55,7 @@
         <button class="link" id="giveup" type="button">Ver la resolución</button>
       </div>
 
-      <!-- Entrada de potencia: base ^ exponente -->
-      <div class="line hidden" id="powInputLine">
-        <span class="pow-input-wrap">
-          <input id="ansBase" class="base-in" type="text" inputmode="numeric" autocomplete="off" placeholder="base" aria-label="Base">
-          <input id="ansExp" class="exp-in" type="text" inputmode="numeric" autocomplete="off" placeholder="exp" aria-label="Exponente">
-        </span>
-        <button class="btn" id="checkPow" type="button">Comprobar</button>
-        <button class="link" id="giveupPow" type="button">Ver la resolución</button>
-      </div>
-
-      <!-- Entrada de raíz cuadrada entera: entre X e Y -->
+      <!-- Entrada de raíz cuadrada no exacta: entre X e Y -->
       <div class="line hidden" id="approxInputLine">
         <span class="dual-input">
           <span>Entre</span>
@@ -87,53 +77,62 @@
 <section class="exam-container hidden" id="theoryView">
   <div class="exam-card">
     <div class="exam-header">
-      <span class="exam-badge">TEORÍA · POTENCIAS Y RAÍCES (1.º ESO)</span>
+      <span class="exam-badge">TEORÍA · TEMA 1: POTENCIAS Y RAÍCES (1.º ESO)</span>
       <button class="link" id="btnCloseTheory" type="button">← Volver a los ejercicios</button>
     </div>
-    <h2 style="margin:0 0 6px;font-family:var(--math);">Potencias, propiedades, raíz cuadrada y jerarquía</h2>
-    <p style="color:var(--mut);margin:0;">Consulta las reglas clave y la tabla de cuadrados perfectos hasta 15² = 225.</p>
+    <h2 style="margin:0 0 6px;font-family:var(--math);">Potencias, propiedades y raíz cuadrada</h2>
+    <p style="color:var(--mut);margin:0;">Consulta las propiedades de las potencias con sus ejemplos y cómo calcular raíces cuadradas exactas y no exactas.</p>
 
     <div class="theory-grid">
       <div class="theory-box">
-        <h3>1. Concepto de potencia y exponentes 0 y 1</h3>
-        <p>Una <strong>potencia</strong> es una multiplicación de factores iguales: <strong>a<sup>n</sup> = a · a · … · a</strong> (<em>n</em> veces).</p>
+        <h3>1. Concepto de potencia</h3>
+        <p>Una <strong>potencia</strong> es una forma abreviada de escribir una multiplicación de factores iguales: <strong>a<sup>n</sup> = a · a · … · a</strong> (<em>n</em> veces).</p>
         <ul>
           <li><strong>Base (a):</strong> es el factor que se repite.</li>
           <li><strong>Exponente (n):</strong> indica cuántas veces se multiplica la base por sí misma.</li>
-          <li><strong>Exponente 1:</strong> todo número elevado a 1 es él mismo → <strong>a<sup>1</sup> = a</strong>.</li>
-          <li><strong>Exponente 0:</strong> todo número distinto de 0 elevado a 0 vale 1 → <strong>a<sup>0</sup> = 1</strong>.</li>
         </ul>
         <div class="theory-ex">
-          2<sup>4</sup> = 2 · 2 · 2 · 2 = <strong>16</strong> &nbsp;(se lee «2 elevado a la cuarta»)<br>
-          7<sup>1</sup> = <strong>7</strong> &nbsp;&nbsp;|&nbsp;&nbsp; 9<sup>0</sup> = <strong>1</strong>
+          2<sup>4</sup> = 2 · 2 · 2 · 2 = <strong>16</strong> &nbsp;(se lee «2 elevado a la cuarta»)
         </div>
       </div>
 
       <div class="theory-box">
-        <h3>2. Propiedades de potencias de la misma base</h3>
+        <h3>2. Propiedades de las potencias</h3>
         <ul>
-          <li><strong>Producto de potencias de la misma base:</strong> se deja la misma base y se <strong>suman</strong> los exponentes:<br><strong>a<sup>m</sup> · a<sup>n</sup> = a<sup>m + n</sup></strong></li>
-          <li><strong>Cociente de potencias de la misma base:</strong> se deja la misma base y se <strong>restan</strong> los exponentes:<br><strong>a<sup>m</sup> : a<sup>n</sup> = a<sup>m − n</sup></strong></li>
-          <li><strong>Potencia de una potencia:</strong> se deja la misma base y se <strong>multiplican</strong> los exponentes:<br><strong>(a<sup>m</sup>)<sup>n</sup> = a<sup>m · n</sup></strong></li>
+          <li>
+            <strong>Exponente 1:</strong> todo número elevado a 1 es igual a la propia base → <strong>a<sup>1</sup> = a</strong>
+            <div class="theory-ex">Ejemplo: 7<sup>1</sup> = <strong>7</strong></div>
+          </li>
+          <li style="margin-top:8px;">
+            <strong>Exponente 0:</strong> todo número distinto de 0 elevado a 0 vale 1 → <strong>a<sup>0</sup> = 1</strong>
+            <div class="theory-ex">Ejemplo: 9<sup>0</sup> = <strong>1</strong></div>
+          </li>
+          <li style="margin-top:8px;">
+            <strong>Producto de potencias de la misma base:</strong> se deja la misma base y se <strong>suman</strong> los exponentes → <strong>a<sup>m</sup> · a<sup>n</sup> = a<sup>m + n</sup></strong>
+            <div class="theory-ex">Ejemplo: 3<sup>2</sup> · 3<sup>4</sup> = 3<sup>2 + 4</sup> = <strong>3<sup>6</sup></strong></div>
+          </li>
+          <li style="margin-top:8px;">
+            <strong>Cociente de potencias de la misma base:</strong> se deja la misma base y se <strong>restan</strong> los exponentes → <strong>a<sup>m</sup> : a<sup>n</sup> = a<sup>m − n</sup></strong>
+            <div class="theory-ex">Ejemplo: 5<sup>7</sup> : 5<sup>4</sup> = 5<sup>7 − 4</sup> = <strong>5<sup>3</sup></strong></div>
+          </li>
+          <li style="margin-top:8px;">
+            <strong>Potencia de una potencia:</strong> se deja la misma base y se <strong>multiplican</strong> los exponentes → <strong>(a<sup>m</sup>)<sup>n</sup> = a<sup>m · n</sup></strong>
+            <div class="theory-ex">Ejemplo: (2<sup>3</sup>)<sup>4</sup> = 2<sup>3 · 4</sup> = <strong>2<sup>12</sup></strong></div>
+          </li>
         </ul>
-        <div class="theory-ex">
-          3<sup>2</sup> · 3<sup>4</sup> = 3<sup>2+4</sup> = <strong>3<sup>6</sup></strong> &nbsp;|&nbsp; 5<sup>7</sup> : 5<sup>4</sup> = 5<sup>7−4</sup> = <strong>5<sup>3</sup></strong> &nbsp;|&nbsp; (2<sup>3</sup>)<sup>4</sup> = <strong>2<sup>12</sup></strong>
-        </div>
         <div class="theory-warn">
-          <strong>¡Cuidado!</strong> Para sumar o restar potencias (como 2<sup>3</sup> + 2<sup>2</sup>) NO se suman exponentes: se calcula cada potencia por separado (8 + 4 = 12).
+          <strong>¡Cuidado!</strong> Para sumar o restar potencias (como 2<sup>3</sup> + 2<sup>2</sup>) NO se suman los exponentes: se calcula cada potencia por separado (8 + 4 = 12).
         </div>
       </div>
 
       <div class="theory-box">
-        <h3>3. Raíz cuadrada exacta y raíz cuadrada entera</h3>
-        <ul>
-          <li><strong>Raíz cuadrada exacta:</strong> <span class="sqrt-box">√<span class="sqrt-rad">a</span></span> = b significa que <strong>b<sup>2</sup> = a</strong> (con b ≥ 0).</li>
-          <li><strong>Raíz cuadrada entera:</strong> cuando <em>a</em> no es un cuadrado perfecto, buscamos entre qué <strong>dos cuadrados consecutivos</strong> se encuentra.</li>
-        </ul>
+        <h3>3. Raíz cuadrada exacta</h3>
+        <p>La <strong>raíz cuadrada exacta</strong> de un número <em>a</em> (<span class="sqrt-box">√<span class="sqrt-rad">a</span></span> = b) consiste en buscar un número <em>b</em> que, <strong>al multiplicarlo por sí mismo, nos dé el número que hay dentro de la raíz</strong> (<strong>b · b = b<sup>2</sup> = a</strong>).</p>
         <div class="theory-ex">
-          • Exacta: <span class="sqrt-box">√<span class="sqrt-rad">144</span></span> = <strong>12</strong> porque 12<sup>2</sup> = 144.<br>
-          • Entera: <span class="sqrt-box">√<span class="sqrt-rad">40</span></span> → Como 6<sup>2</sup> = 36 y 7<sup>2</sup> = 49 (36 &lt; 40 &lt; 49), está <strong>entre 6 y 7</strong> (raíz entera 6 y resto 40 − 36 = 4).
+          • Ejemplo 1: <span class="sqrt-box">√<span class="sqrt-rad">36</span></span> = <strong>6</strong>, porque 6 · 6 = 6<sup>2</sup> = 36.<br>
+          • Ejemplo 2: <span class="sqrt-box">√<span class="sqrt-rad">144</span></span> = <strong>12</strong>, porque 12 · 12 = 12<sup>2</sup> = 144.
         </div>
+        <p style="margin-top:10px;"><strong>Tabla de cuadrados perfectos (hasta 15<sup>2</sup> = 225):</strong></p>
         <div style="overflow-x:auto;">
           <table class="squares-table" aria-label="Tabla de cuadrados hasta 15 al cuadrado">
             <tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
@@ -143,33 +142,30 @@
       </div>
 
       <div class="theory-box">
-        <h3>4. Jerarquía de las operaciones</h3>
-        <p>Al resolver operaciones combinadas con potencias y raíces cuadradas seguimos siempre este orden:</p>
-        <ul>
-          <li><strong>1.º Paréntesis</strong> (de dentro hacia fuera).</li>
-          <li><strong>2.º Potencias y raíces cuadradas</strong> (de izquierda a derecha).</li>
-          <li><strong>3.º Multiplicaciones y divisiones</strong> (de izquierda a derecha).</li>
-          <li><strong>4.º Sumas y restas</strong> (de izquierda a derecha).</li>
-        </ul>
+        <h3>4. Raíz cuadrada que no es exacta</h3>
+        <p>Cuando el número de dentro de la raíz no aparece en la tabla de cuadrados perfectos, su raíz <strong>no es exacta</strong>.</p>
+        <p>Para calcularla, buscamos en la tabla <strong>entre qué dos cuadrados perfectos consecutivos</strong> se encuentra el número, y así sabemos <strong>entre qué dos números naturales consecutivos</strong> está su raíz (aproximación por defecto y por exceso).</p>
         <div class="theory-ex">
-          4 + 3 · (2<sup>3</sup> − <span class="sqrt-box">√<span class="sqrt-rad">9</span></span>) = 4 + 3 · (8 − 3) = 4 + 3 · 5 = 4 + 15 = <strong>19</strong>
+          • Ejemplo: <span class="sqrt-box">√<span class="sqrt-rad">40</span></span><br>
+          Miramos los cuadrados cercanos a 40: <strong>6<sup>2</sup> = 36</strong> y <strong>7<sup>2</sup> = 49</strong>.<br>
+          Como 36 &lt; 40 &lt; 49, entonces <span class="sqrt-box">√<span class="sqrt-rad">40</span></span> está <strong>entre 6 y 7</strong> (su raíz entera es 6 y el resto es 40 − 36 = 4).
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- VISTA 2: MODO EXAMEN REAL (10 PREGUNTAS · ANTI-TRAMPAS) -->
+<!-- VISTA 2: MODO EXAMEN REAL (15 PREGUNTAS · ANTI-TRAMPAS) -->
 <section class="exam-container hidden" id="examView">
   <div class="exam-card" id="examSetup">
     <div class="exam-header">
       <span class="exam-badge">EVALUACIÓN · 1.º ESO</span>
       <button class="link" id="btnBackToStudy" type="button">← Volver al modo estudio</button>
     </div>
-    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen de Potencias y Raíces (10 ejercicios)</h2>
+    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Operaciones combinadas con potencias (15 ejercicios)</h2>
     <p style="color:var(--mut);margin:0 0 16px;">Lee atentamente las condiciones antes de comenzar:</p>
     <ul class="rules-list">
-      <li>Consta de <strong>10 preguntas</strong>: cálculo de potencias, propiedades de la misma base, raíces cuadradas exactas y enteras (entre qué dos números naturales consecutivos están) y operaciones combinadas hasta √225.</li>
+      <li>Consta de <strong>15 operaciones combinadas con potencias</strong> en las que se aplican las propiedades de las potencias (producto, cociente, potencia de potencia, exponentes 0 y 1) junto con sumas, restas, multiplicaciones y paréntesis.</li>
       <li><strong>No se puede volver atrás</strong> ni repetir una pregunta una vez enviada.</li>
       <li><strong>Control de seguridad activo:</strong> Si cambias de pestaña, minimizas la ventana o intentas hacer captura de pantalla, <strong>quedará registrado en el informe final</strong> (y si sales 2 veces en la misma pregunta, se anulará).</li>
     </ul>
@@ -186,13 +182,13 @@
         </div>
       </div>
     </div>
-    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 10 preguntas</button>
+    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 15 preguntas</button>
     <p class="fb no" id="setupError"></p>
   </div>
 
   <div class="exam-card hidden" id="examRunning">
     <div class="exam-header">
-      <span class="exam-badge" id="examCounter">Pregunta 1 de 10</span>
+      <span class="exam-badge" id="examCounter">Pregunta 1 de 15</span>
       <div class="exam-stats">
         <span id="examStudentTag" style="color:var(--mut);"></span>
         <span class="timer-pill" id="examElapsed" title="Tiempo transcurrido">⏱ 00:00</span>
@@ -200,7 +196,7 @@
     </div>
 
     <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="examProgressFill" style="width:10%;"></div>
+      <div class="progress-bar-fill" id="examProgressFill" style="width:6.67%;"></div>
     </div>
 
     <div class="anti-cheat-banner" id="cheatBanner"></div>
@@ -213,23 +209,6 @@
       <span style="font-family:var(--math);font-size:1.8rem;font-weight:700;">=</span>
       <input type="text" id="examAnswerInput" placeholder="Resultado" autocomplete="off" spellcheck="false">
       <button class="btn" id="btnSubmitExamAnswer" type="button">Siguiente pregunta →</button>
-    </div>
-
-    <div id="examPowArea" class="exam-input-group hidden">
-      <span style="font-family:var(--math);font-size:1.5rem;font-weight:700;">Potencia:</span>
-      <span class="pow-input-wrap">
-        <input type="text" id="examBaseInput" class="base-in" placeholder="base" autocomplete="off">
-        <input type="text" id="examExpInput" class="exp-in" placeholder="exp" autocomplete="off">
-      </span>
-      <button class="btn" id="btnSubmitExamPow" type="button">Siguiente pregunta →</button>
-    </div>
-
-    <div id="examApproxArea" class="exam-input-group hidden">
-      <span style="font-family:var(--math);font-size:1.35rem;font-weight:700;">Está entre</span>
-      <input type="text" id="examLowInput" style="width:6ch;" placeholder="menor" autocomplete="off">
-      <span style="font-family:var(--math);font-size:1.35rem;font-weight:700;">y</span>
-      <input type="text" id="examHighInput" style="width:6ch;" placeholder="mayor" autocomplete="off">
-      <button class="btn" id="btnSubmitExamApprox" type="button">Siguiente pregunta →</button>
     </div>
 
     <p class="fb no" id="examInputError" style="text-align:center;"></p>
@@ -247,7 +226,7 @@
       <div class="report-grid">
         <div class="stat-tile">
           <div class="lbl">Aciertos</div>
-          <div class="val" id="repScore">0 / 10</div>
+          <div class="val" id="repScore">0 / 15</div>
         </div>
         <div class="stat-tile">
           <div class="lbl">Calificación</div>
@@ -268,7 +247,7 @@
       </div>
     </div>
 
-    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 10 preguntas</h3>
+    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 15 preguntas</h3>
     <div style="overflow-x:auto;">
       <table class="review-table">
         <thead>
@@ -289,7 +268,6 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  var MINUS = '−';
   var SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
   function toSup(n) { return String(n).split('').map(function(c){ return SUP[c] || c; }).join(''); }
   function $(id) { return document.getElementById(id); }
@@ -308,7 +286,9 @@ document.addEventListener('DOMContentLoaded', function() {
   function powHtml(b, e) { return b + '<sup>' + e + '</sup>'; }
 
   /* =========================================================
-     GENERADORES DE EJERCICIOS POR NIVEL Y SEMILLA
+     GENERADORES DE EJERCICIOS (2 NIVELES)
+     Nivel 1: Operaciones combinadas con potencias (mezclando propiedades)
+     Nivel 2: Raíces cuadradas exactas y no exactas
      ========================================================= */
   function buildExercise(level, seed) {
     var r = mulberry(seed * 17 + level * 31);
@@ -316,235 +296,333 @@ document.addEventListener('DOMContentLoaded', function() {
     function pk(arr) { return arr[Math.floor(r() * arr.length)]; }
 
     if (level === 1) {
-      var mode = pk(['calc', 'exp01', 'toPow']);
-      if (mode === 'calc') {
-        var pairs = [[2,3],[2,4],[2,5],[2,6],[3,2],[3,3],[3,4],[4,2],[4,3],[5,2],[5,3],[6,2],[7,2],[8,2],[9,2],[10,3],[10,4]];
-        var pr = pk(pairs), b = pr[0], e = pr[1];
-        var factors = Array(e).fill(b).join(' · ');
-        var val = Math.pow(b, e);
+      // Operaciones combinadas con potencias mezclando todas las propiedades
+      var tpl = ri(1, 5);
+
+      if (tpl === 1) {
+        // (b^e1 * b^e2) : b^e3 + k * c^0
+        var b = pk([2, 3, 4, 5]);
+        var maxPow = b === 2 ? 5 : (b === 3 ? 4 : 3);
+        var resExp = ri(2, maxPow);
+        var e3 = ri(2, 5);
+        var e1 = ri(1, resExp + e3 - 1);
+        var e2 = resExp + e3 - e1;
+        var sumExp = e1 + e2;
+        var powVal = Math.pow(b, resExp);
+        var k = ri(2, 7);
+        var c0 = ri(4, 19);
+        var total = powVal + k;
+
+        var exprPlain = '(' + b + toSup(e1) + ' · ' + b + toSup(e2) + ') : ' + b + toSup(e3) + ' + ' + k + ' · ' + c0 + '⁰';
         return {
-          canvasText: 'Calcula:  ' + b + toSup(e),
-          plainExpr: 'Calcula ' + b + toSup(e),
+          canvasText: exprPlain,
+          plainExpr: exprPlain,
           ansType: 'single',
-          expected: String(val),
-          expectedDisplay: String(val),
+          expected: String(total),
+          expectedDisplay: String(total),
           steps: [
-            { html: powHtml(b, e), text: 'Identificamos base = ' + b + ' y exponente = ' + e + '. Multiplicamos ' + b + ' por sí mismo ' + e + ' veces.', detail: 'El exponente indica cuántas veces aparece la base multiplicándose.' },
-            { html: '<span class="hl">' + factors + '</span>', text: 'Desarrollamos el producto de ' + e + ' factores iguales a ' + b + '.', detail: 'Calculamos paso a paso el producto.' },
-            { html: '<span class="res">' + val + '</span>', text: 'Resultado final: ' + b + toSup(e) + ' = ' + val + '.', detail: '¡Ojo! No confundas ' + b + toSup(e) + ' con multiplicar ' + b + ' · ' + e + '.' }
-          ]
-        };
-      } else if (mode === 'exp01') {
-        var b0 = ri(3, 25), e0 = pk([0, 1]);
-        var val0 = e0 === 0 ? 1 : b0;
-        return {
-          canvasText: 'Calcula:  ' + b0 + toSup(e0),
-          plainExpr: 'Calcula ' + b0 + toSup(e0),
-          ansType: 'single',
-          expected: String(val0),
-          expectedDisplay: String(val0),
-          steps: [
-            { html: powHtml(b0, e0), text: 'Observamos el exponente especial (' + e0 + ').', detail: e0 === 0 ? 'Todo número distinto de 0 elevado a 0 vale siempre 1.' : 'Todo número elevado a 1 es igual a la propia base.' },
-            { html: '<span class="res">' + val0 + '</span>', text: 'Aplicando la propiedad: ' + b0 + toSup(e0) + ' = ' + val0 + '.', detail: 'Propiedad fundamental de exponentes 0 y 1.' }
-          ]
-        };
-      } else {
-        var bp = ri(2, 9), ep = ri(3, 6);
-        var prodStr = Array(ep).fill(bp).join(' · ');
-        return {
-          canvasText: 'Expresa en potencia:  ' + prodStr,
-          plainExpr: prodStr + ' (en potencia)',
-          ansType: 'pow',
-          expectedBase: bp,
-          expectedExp: ep,
-          expectedDisplay: bp + toSup(ep),
-          steps: [
-            { html: prodStr, text: 'Contamos cuántas veces aparece repetido el factor ' + bp + '.', detail: 'Una potencia es una forma abreviada de escribir un producto de factores iguales.' },
-            { html: '<span class="res">' + powHtml(bp, ep) + '</span>', text: 'Como el ' + bp + ' se repite ' + ep + ' veces, la base es ' + bp + ' y el exponente es ' + ep + '.', detail: 'Se escribe ' + bp + toSup(ep) + '.' }
+            {
+              prefix: '',
+              html: '(' + powHtml(b, e1) + ' · ' + powHtml(b, e2) + ') : ' + powHtml(b, e3) + ' + ' + k + ' · ' + powHtml(c0, 0),
+              text: '1.º Aplicamos la propiedad del producto de potencias de la misma base dentro del paréntesis (sumamos exponentes) y la propiedad del exponente 0 (' + c0 + '⁰ = 1).',
+              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y a⁰ = 1.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(b, sumExp) + '</span> : ' + powHtml(b, e3) + ' + ' + k + ' · <span class="hl">1</span>',
+              text: '2.º Aplicamos el cociente de potencias de la misma base: dejamos base ' + b + ' y restamos ' + sumExp + ' − ' + e3 + ' = ' + resExp + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(b, resExp) + '</span> + ' + k + ' · 1',
+              text: '3.º Calculamos la potencia ' + b + toSup(resExp) + ' = ' + powVal + ' y el producto ' + k + ' · 1 = ' + k + '.',
+              detail: 'Calculamos el valor numérico de la potencia antes de sumar.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powVal + ' + ' + k + '</span>',
+              text: '4.º Sumamos los resultados obtenidos: ' + powVal + ' + ' + k + ' = ' + total + '.',
+              detail: 'Último paso.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + total + '</span>',
+              text: 'Resultado final: ' + total + '.',
+              detail: 'Ejercicio completado.'
+            }
           ]
         };
       }
-    }
 
-    if (level === 2) {
-      var b2 = ri(2, 9);
-      var kind = pk(['prod', 'quot', 'powpow', 'combo']);
-      if (kind === 'prod') {
-        var e1 = ri(2, 6), e2 = ri(2, 6), resE = e1 + e2;
-        return {
-          canvasText: 'Reduce a potencia:  ' + b2 + toSup(e1) + ' · ' + b2 + toSup(e2),
-          plainExpr: b2 + toSup(e1) + ' · ' + b2 + toSup(e2),
-          ansType: 'pow',
-          expectedBase: b2,
-          expectedExp: resE,
-          expectedDisplay: b2 + toSup(resE),
-          steps: [
-            { html: powHtml(b2, e1) + ' · ' + powHtml(b2, e2), text: 'Producto de potencias con la misma base (' + b2 + ').', detail: 'Para multiplicar potencias de la misma base, se deja la base y se suman los exponentes.' },
-            { html: '<span class="hl">' + b2 + '<sup>' + e1 + ' + ' + e2 + '</sup></span>', text: 'Dejamos la base ' + b2 + ' y sumamos los exponentes: ' + e1 + ' + ' + e2 + '.', detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ' },
-            { html: '<span class="res">' + powHtml(b2, resE) + '</span>', text: 'Resultado reducido: ' + b2 + toSup(resE) + '.', detail: 'Base ' + b2 + ', exponente ' + resE + '.' }
-          ]
-        };
-      } else if (kind === 'quot') {
-        var q2 = ri(2, 5), q1 = q2 + ri(1, 6), resQ = q1 - q2;
-        return {
-          canvasText: 'Reduce a potencia:  ' + b2 + toSup(q1) + ' : ' + b2 + toSup(q2),
-          plainExpr: b2 + toSup(q1) + ' : ' + b2 + toSup(q2),
-          ansType: 'pow',
-          expectedBase: b2,
-          expectedExp: resQ,
-          expectedDisplay: b2 + toSup(resQ),
-          steps: [
-            { html: powHtml(b2, q1) + ' : ' + powHtml(b2, q2), text: 'Cociente de potencias con la misma base (' + b2 + ').', detail: 'Para dividir potencias de la misma base, se deja la base y se restan los exponentes.' },
-            { html: '<span class="hl">' + b2 + '<sup>' + q1 + ' − ' + q2 + '</sup></span>', text: 'Dejamos la base ' + b2 + ' y restamos los exponentes: ' + q1 + ' − ' + q2 + '.', detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ' },
-            { html: '<span class="res">' + powHtml(b2, resQ) + '</span>', text: 'Resultado reducido: ' + b2 + toSup(resQ) + '.', detail: 'Base ' + b2 + ', exponente ' + resQ + '.' }
-          ]
-        };
-      } else if (kind === 'powpow') {
-        var p1 = ri(2, 5), p2 = ri(2, 4), resP = p1 * p2;
-        return {
-          canvasText: 'Reduce a potencia:  (' + b2 + toSup(p1) + ')' + toSup(p2),
-          plainExpr: '(' + b2 + toSup(p1) + ')' + toSup(p2),
-          ansType: 'pow',
-          expectedBase: b2,
-          expectedExp: resP,
-          expectedDisplay: b2 + toSup(resP),
-          steps: [
-            { html: '(' + powHtml(b2, p1) + ')<sup>' + p2 + '</sup>', text: 'Potencia de una potencia de base ' + b2 + '.', detail: 'Para elevar una potencia a otra potencia, se deja la base y se multiplican los exponentes.' },
-            { html: '<span class="hl">' + b2 + '<sup>' + p1 + ' · ' + p2 + '</sup></span>', text: 'Dejamos la base ' + b2 + ' y multiplicamos los exponentes: ' + p1 + ' · ' + p2 + '.', detail: '(aᵐ)ⁿ = aᵐ·ⁿ' },
-            { html: '<span class="res">' + powHtml(b2, resP) + '</span>', text: 'Resultado reducido: ' + b2 + toSup(resP) + '.', detail: 'Base ' + b2 + ', exponente ' + resP + '.' }
-          ]
-        };
-      } else {
-        var c1 = ri(3, 6), c2 = ri(2, 5), c3 = ri(1, 4), sumC = c1 + c2, resC = sumC - c3;
-        return {
-          canvasText: 'Reduce:  (' + b2 + toSup(c1) + ' · ' + b2 + toSup(c2) + ') : ' + b2 + toSup(c3),
-          plainExpr: '(' + b2 + toSup(c1) + ' · ' + b2 + toSup(c2) + ') : ' + b2 + toSup(c3),
-          ansType: 'pow',
-          expectedBase: b2,
-          expectedExp: resC,
-          expectedDisplay: b2 + toSup(resC),
-          steps: [
-            { html: '(' + powHtml(b2, c1) + ' · ' + powHtml(b2, c2) + ') : ' + powHtml(b2, c3), text: 'Resolvemos primero el producto dentro del paréntesis.', detail: 'En el producto de misma base sumamos exponentes.' },
-            { html: '<span class="hl">' + powHtml(b2, sumC) + '</span> : ' + powHtml(b2, c3), text: 'Sumamos exponentes: ' + c1 + ' + ' + c2 + ' = ' + sumC + '. Ahora dividimos.', detail: 'En el cociente de misma base restamos exponentes.' },
-            { html: '<span class="res">' + powHtml(b2, resC) + '</span>', text: 'Restamos exponentes: ' + sumC + ' − ' + c3 + ' = ' + resC + '.', detail: 'Resultado: ' + b2 + toSup(resC) + '.' }
-          ]
-        };
-      }
-    }
+      if (tpl === 2) {
+        // (b^p1)^p2 : b^e3 - d^1
+        var b2 = pk([2, 3, 5]);
+        var p1 = ri(2, 3), p2 = ri(2, 3), prodP = p1 * p2;
+        var targetExp = b2 === 2 ? ri(2, 4) : (b2 === 3 ? ri(2, 3) : 2);
+        if (prodP <= targetExp) { p1 = 3; p2 = 2; prodP = 6; }
+        var e3_2 = prodP - targetExp;
+        var valPow2 = Math.pow(b2, targetExp);
+        var d1 = ri(1, valPow2 - 1);
+        var total2 = valPow2 - d1;
 
-    if (level === 3) {
-      var isExact = r() < 0.5;
-      if (isExact) {
-        var root = ri(1, 15), sq = root * root;
+        var exprPlain2 = '(' + b2 + toSup(p1) + ')' + toSup(p2) + ' : ' + b2 + toSup(e3_2) + ' − ' + d1 + '¹';
         return {
-          canvasText: 'Raíz exacta:  √' + sq,
-          plainExpr: '√' + sq,
+          canvasText: exprPlain2,
+          plainExpr: exprPlain2,
           ansType: 'single',
-          expected: String(root),
-          expectedDisplay: String(root),
+          expected: String(total2),
+          expectedDisplay: String(total2),
           steps: [
-            { html: sqHtml(sq), text: 'Buscamos un número natural cuyo cuadrado sea ' + sq + '.', detail: 'Consulta la tabla de cuadrados perfectos hasta 15² = 225.' },
-            { html: '<span class="hl">' + powHtml(root, 2) + ' = ' + sq + '</span>', text: 'Comprobamos que ' + root + ' · ' + root + ' = ' + sq + '.', detail: 'Es un cuadrado perfecto.' },
-            { html: '<span class="res">' + root + '</span>', text: 'Por tanto, √' + sq + ' = ' + root + '.', detail: 'La raíz cuadrada exacta de ' + sq + ' es ' + root + '.' }
-          ]
-        };
-      } else {
-        var low = ri(2, 14), high = low + 1;
-        var numInt = ri(low * low + 1, high * high - 1);
-        var rem = numInt - low * low;
-        return {
-          canvasText: '¿Entre qué dos números está √' + numInt + '?',
-          plainExpr: 'Raíz entera de √' + numInt,
-          ansType: 'approx',
-          expectedLow: low,
-          expectedHigh: high,
-          expectedDisplay: 'Entre ' + low + ' y ' + high,
-          steps: [
-            { html: sqHtml(numInt), text: numInt + ' no es un cuadrado perfecto. Buscamos entre qué dos cuadrados consecutivos está.', detail: 'Probamos cuadrados perfectos cercanos a ' + numInt + '.' },
-            { html: '<span class="hl">' + powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2) + '</span>', text: 'Como ' + (low*low) + ' < ' + numInt + ' < ' + (high*high) + ', su raíz está entre ' + low + ' y ' + high + '.', detail: 'El cuadrado anterior es ' + (low*low) + ' (' + low + '²) y el siguiente es ' + (high*high) + ' (' + high + '²).' },
-            { html: '<span class="res">Entre ' + low + ' y ' + high + '</span> <span style="font-size:.65em;color:var(--mut);">(raíz entera ' + low + ', resto ' + rem + ')</span>', text: '√' + numInt + ' está entre ' + low + ' y ' + high + ' (raíz entera ' + low + ' y resto ' + numInt + ' − ' + (low*low) + ' = ' + rem + ').', detail: 'Siempre queda comprendida entre dos números naturales consecutivos.' }
+            {
+              prefix: '',
+              html: '(' + powHtml(b2, p1) + ')<sup>' + p2 + '</sup> : ' + powHtml(b2, e3_2) + ' − ' + powHtml(d1, 1),
+              text: '1.º Aplicamos potencia de una potencia (multiplicamos exponentes: ' + p1 + ' · ' + p2 + ' = ' + prodP + ') y la propiedad del exponente 1 (' + d1 + '¹ = ' + d1 + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ y a¹ = a.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(b2, prodP) + '</span> : ' + powHtml(b2, e3_2) + ' − <span class="hl">' + d1 + '</span>',
+              text: '2.º Dividimos potencias de la misma base: dejamos base ' + b2 + ' y restamos ' + prodP + ' − ' + e3_2 + ' = ' + targetExp + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(b2, targetExp) + '</span> − ' + d1,
+              text: '3.º Calculamos ' + b2 + toSup(targetExp) + ' = ' + valPow2 + ' y restamos ' + d1 + '.',
+              detail: 'Calculamos el valor de la potencia.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + valPow2 + ' − ' + d1 + '</span>',
+              text: '4.º Operamos: ' + valPow2 + ' − ' + d1 + ' = ' + total2 + '.',
+              detail: 'Último paso.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + total2 + '</span>',
+              text: 'Resultado final: ' + total2 + '.',
+              detail: 'Ejercicio completado.'
+            }
           ]
         };
       }
-    }
 
-    // Nivel 4: Operaciones combinadas con potencias y raíces hasta √225
-    var tpl = ri(1, 3);
-    if (tpl === 1) {
-      // a + b * (c^2 - sqrt(d^2))
-      var c = ri(2, 6), d = ri(2, 12), sqD = d * d;
-      if (c * c <= d) c = d + 1;
-      var a = ri(2, 15), b = ri(2, 5);
-      var pVal = c * c, inside = pVal - d, multVal = b * inside, total = a + multVal;
+      if (tpl === 3) {
+        // a + k * (c^2 - d^2)  [atención: aquí dentro del paréntesis se restan potencias, no se aplican propiedades]
+        var c3 = ri(4, 7), d3 = ri(2, c3 - 1);
+        var sqC3 = c3 * c3, sqD3 = d3 * d3, diff3 = sqC3 - sqD3;
+        var k3 = ri(2, 4), a3 = ri(1, 12);
+        var mult3 = k3 * diff3, total3 = a3 + mult3;
+
+        var exprPlain3 = a3 + ' + ' + k3 + ' · (' + c3 + '² − ' + d3 + '²)';
+        return {
+          canvasText: exprPlain3,
+          plainExpr: exprPlain3,
+          ansType: 'single',
+          expected: String(total3),
+          expectedDisplay: String(total3),
+          steps: [
+            {
+              prefix: '',
+              html: a3 + ' + ' + k3 + ' · (' + powHtml(c3, 2) + ' − ' + powHtml(d3, 2) + ')',
+              text: '1.º Dentro del paréntesis hay una resta de potencias (NO se restan exponentes): calculamos ' + c3 + '² = ' + sqC3 + ' y ' + d3 + '² = ' + sqD3 + '.',
+              detail: 'Para sumar o restar potencias se calcula cada una por separado.'
+            },
+            {
+              prefix: '=',
+              html: a3 + ' + ' + k3 + ' · (<span class="hl">' + sqC3 + ' − ' + sqD3 + '</span>)',
+              text: '2.º Resolvemos el interior del paréntesis: ' + sqC3 + ' − ' + sqD3 + ' = ' + diff3 + '.',
+              detail: 'Terminamos el paréntesis.'
+            },
+            {
+              prefix: '=',
+              html: a3 + ' + <span class="hl">' + k3 + ' · ' + diff3 + '</span>',
+              text: '3.º Multiplicamos antes de sumar: ' + k3 + ' · ' + diff3 + ' = ' + mult3 + '.',
+              detail: 'La multiplicación tiene prioridad sobre la suma.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + a3 + ' + ' + mult3 + '</span>',
+              text: '4.º Sumamos: ' + a3 + ' + ' + mult3 + ' = ' + total3 + '.',
+              detail: 'Último paso.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + total3 + '</span>',
+              text: 'Resultado final: ' + total3 + '.',
+              detail: 'Ejercicio completado.'
+            }
+          ]
+        };
+      }
+
+      if (tpl === 4) {
+        // (b^e1 * b^e2) : (b^e3)^e4 + m^2
+        var b4 = pk([2, 3]);
+        var pA = ri(2, 3), pB = 2, prodB = pA * pB;
+        var resE4 = ri(1, 3);
+        var sumA = prodB + resE4;
+        var e1_4 = ri(2, sumA - 2), e2_4 = sumA - e1_4;
+        var valB4 = Math.pow(b4, resE4);
+        var m4 = ri(2, 6), sqM4 = m4 * m4;
+        var total4 = valB4 + sqM4;
+
+        var exprPlain4 = '(' + b4 + toSup(e1_4) + ' · ' + b4 + toSup(e2_4) + ') : (' + b4 + toSup(pA) + ')' + toSup(pB) + ' + ' + m4 + '²';
+        return {
+          canvasText: exprPlain4,
+          plainExpr: exprPlain4,
+          ansType: 'single',
+          expected: String(total4),
+          expectedDisplay: String(total4),
+          steps: [
+            {
+              prefix: '',
+              html: '(' + powHtml(b4, e1_4) + ' · ' + powHtml(b4, e2_4) + ') : (' + powHtml(b4, pA) + ')<sup>' + pB + '</sup> + ' + powHtml(m4, 2),
+              text: '1.º Aplicamos producto de misma base en el primer paréntesis (' + e1_4 + ' + ' + e2_4 + ' = ' + sumA + ') y potencia de potencia en el segundo (' + pA + ' · ' + pB + ' = ' + prodB + ').',
+              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y (aᵐ)ⁿ = aᵐ·ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(b4, sumA) + '</span> : <span class="hl">' + powHtml(b4, prodB) + '</span> + ' + powHtml(m4, 2),
+              text: '2.º Aplicamos cociente de potencias de la misma base (' + sumA + ' − ' + prodB + ' = ' + resE4 + ') y calculamos ' + m4 + '² = ' + sqM4 + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(b4, resE4) + '</span> + <span class="hl">' + sqM4 + '</span>',
+              text: '3.º Calculamos ' + b4 + toSup(resE4) + ' = ' + valB4 + ' y sumamos ' + sqM4 + '.',
+              detail: 'Obtenemos el valor de cada término.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + valB4 + ' + ' + sqM4 + '</span>',
+              text: '4.º Sumamos: ' + valB4 + ' + ' + sqM4 + ' = ' + total4 + '.',
+              detail: 'Último paso.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + total4 + '</span>',
+              text: 'Resultado final: ' + total4 + '.',
+              detail: 'Ejercicio completado.'
+            }
+          ]
+        };
+      }
+
+      // tpl === 5: (a + b)^2 - c^3 : c + d^0
+      var a5 = ri(2, 5), b5 = ri(1, 4), sum5 = a5 + b5, sq5 = sum5 * sum5;
+      var c5 = pk([2, 3, 4]), exp5 = 3, resC5 = c5 * c5;
+      var d5 = ri(2, 15);
+      var total5 = sq5 - resC5 + 1;
+      var exprPlain5 = '(' + a5 + ' + ' + b5 + ')² − ' + c5 + '³ : ' + c5 + ' + ' + d5 + '⁰';
       return {
-        canvasText: a + ' + ' + b + ' · (' + c + '² − √' + sqD + ')',
-        plainExpr: a + ' + ' + b + ' · (' + c + '² − √' + sqD + ')',
+        canvasText: exprPlain5,
+        plainExpr: exprPlain5,
         ansType: 'single',
-        expected: String(total),
-        expectedDisplay: String(total),
+        expected: String(total5),
+        expectedDisplay: String(total5),
         steps: [
-          { html: a + ' + ' + b + ' · (<span class="hl">' + powHtml(c, 2) + ' − ' + sqHtml(sqD) + '</span>)', text: '1.º Paréntesis: calculamos dentro la potencia ' + c + '² = ' + pVal + ' y la raíz √' + sqD + ' = ' + d + '.', detail: 'Dentro del paréntesis resolvemos primero potencias y raíces.' },
-          { html: a + ' + ' + b + ' · (<span class="hl">' + pVal + ' − ' + d + '</span>)', text: 'Terminamos el paréntesis: ' + pVal + ' − ' + d + ' = ' + inside + '.', detail: 'Restamos los dos resultados obtenidos.' },
-          { html: a + ' + <span class="hl">' + b + ' · ' + inside + '</span>', text: '2.º Multiplicación (antes que la suma): ' + b + ' · ' + inside + ' = ' + multVal + '.', detail: 'La multiplicación tiene prioridad sobre la suma.' },
-          { html: '<span class="hl">' + a + ' + ' + multVal + '</span>', text: '3.º Suma final: ' + a + ' + ' + multVal + ' = ' + total + '.', detail: 'Operamos de izquierda a derecha.' },
-          { html: '<span class="res">' + total + '</span>', text: 'Resultado final: ' + total + '.', detail: 'Ejercicio completado siguiendo la jerarquía.' }
+          {
+            prefix: '',
+            html: '(' + a5 + ' + ' + b5 + ')<sup>2</sup> − ' + powHtml(c5, 3) + ' : ' + c5 + ' + ' + powHtml(d5, 0),
+            text: '1.º Resolvemos el paréntesis (' + a5 + ' + ' + b5 + ' = ' + sum5 + '), aplicamos cociente de misma base en ' + c5 + '³ : ' + c5 + '¹ = ' + c5 + '² y exponente 0 (' + d5 + '⁰ = 1).',
+            detail: 'Recuerda que ' + c5 + ' equivale a ' + c5 + '¹.'
+          },
+          {
+            prefix: '=',
+            html: '<span class="hl">' + powHtml(sum5, 2) + '</span> − <span class="hl">' + powHtml(c5, 2) + '</span> + <span class="hl">1</span>',
+            text: '2.º Calculamos las potencias: ' + sum5 + '² = ' + sq5 + ' y ' + c5 + '² = ' + resC5 + '.',
+            detail: 'Calculamos cada potencia por separado.'
+          },
+          {
+            prefix: '=',
+            html: '<span class="hl">' + sq5 + ' − ' + resC5 + '</span> + 1',
+            text: '3.º Operamos sumas y restas de izquierda a derecha: ' + sq5 + ' − ' + resC5 + ' + 1 = ' + total5 + '.',
+            detail: 'De izquierda a derecha.'
+          },
+          {
+            prefix: '=',
+            html: '<span class="res">' + total5 + '</span>',
+            text: 'Resultado final: ' + total5 + '.',
+            detail: 'Ejercicio completado.'
+          }
         ]
       };
-    } else if (tpl === 2) {
-      // sqrt(sqA) + b^3 : c - d
-      var rA = ri(4, 15), sqA = rA * rA;
-      var baseB = pk([2, 3, 4]), expB = baseB === 2 ? pk([3, 4]) : 2;
-      var powB = Math.pow(baseB, expB);
-      var divs = [];
-      for (var k = 2; k <= powB; k++) if (powB % k === 0) divs.push(k);
-      var divC = pk(divs);
-      var quotVal = powB / divC;
-      var subD = ri(1, rA + quotVal - 1);
-      var res2 = rA + quotVal - subD;
+    }
+
+    // Nivel 2: Calcular raíces cuadradas, exactas y no exactas (sin cadenas de iguales falsas)
+    var isExact = r() < 0.5;
+    if (isExact) {
+      var root = ri(1, 15), sq = root * root;
       return {
-        canvasText: '√' + sqA + ' + ' + baseB + toSup(expB) + ' : ' + divC + ' − ' + subD,
-        plainExpr: '√' + sqA + ' + ' + baseB + toSup(expB) + ' : ' + divC + ' − ' + subD,
+        canvasText: 'Raíz exacta:  √' + sq,
+        plainExpr: '√' + sq,
         ansType: 'single',
-        expected: String(res2),
-        expectedDisplay: String(res2),
+        expected: String(root),
+        expectedDisplay: String(root),
         steps: [
-          { html: '<span class="hl">' + sqHtml(sqA) + '</span> + <span class="hl">' + powHtml(baseB, expB) + '</span> : ' + divC + ' − ' + subD, text: '1.º Potencias y raíces: √' + sqA + ' = ' + rA + ' y ' + baseB + toSup(expB) + ' = ' + powB + '.', detail: 'No hay paréntesis, así que empezamos por potencias y raíces.' },
-          { html: rA + ' + <span class="hl">' + powB + ' : ' + divC + '</span> − ' + subD, text: '2.º División: ' + powB + ' : ' + divC + ' = ' + quotVal + '.', detail: 'La división va antes que las sumas y restas.' },
-          { html: '<span class="hl">' + rA + ' + ' + quotVal + '</span> − ' + subD, text: '3.º Sumas y restas de izquierda a derecha: ' + rA + ' + ' + quotVal + ' = ' + (rA + quotVal) + '.', detail: 'Operamos de izquierda a derecha.' },
-          { html: '<span class="hl">' + (rA + quotVal) + ' − ' + subD + '</span>', text: 'Restamos ' + subD + ': ' + (rA + quotVal) + ' − ' + subD + ' = ' + res2 + '.', detail: 'Último paso.' },
-          { html: '<span class="res">' + res2 + '</span>', text: 'Resultado final: ' + res2 + '.', detail: 'Ejercicio completado.' }
+          {
+            prefix: '',
+            html: sqHtml(sq),
+            text: 'Buscamos un número natural que, al multiplicarlo por sí mismo, nos dé ' + sq + '.',
+            detail: 'Consulta la tabla de cuadrados perfectos hasta 15² = 225.'
+          },
+          {
+            prefix: '→',
+            html: '<span class="hl">Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq + '</span>',
+            text: 'Comprobamos que ' + root + ' · ' + root + ' = ' + root + '² = ' + sq + '.',
+            detail: 'No escribimos "=" entre √' + sq + ' y ' + sq + ', porque √' + sq + ' vale ' + root + ', no ' + sq + '.'
+          },
+          {
+            prefix: '=',
+            html: '<span class="res">' + root + '</span>',
+            text: 'Por tanto, √' + sq + ' = ' + root + '.',
+            detail: 'La raíz cuadrada exacta de ' + sq + ' es ' + root + '.'
+          }
         ]
       };
     } else {
-      // (a + b)^2 - sqrt(sqC) * d
-      var a3 = ri(1, 5), b3 = ri(2, 5), sum3 = a3 + b3, sqSum = sum3 * sum3;
-      var rC = ri(2, 9), sqC = rC * rC, d3 = ri(2, Math.max(2, Math.floor((sqSum - 1) / rC)));
-      var prod3 = rC * d3, res3 = sqSum - prod3;
+      var low = ri(2, 14), high = low + 1;
+      var numInt = ri(low * low + 1, high * high - 1);
+      var rem = numInt - low * low;
       return {
-        canvasText: '(' + a3 + ' + ' + b3 + ')² − √' + sqC + ' · ' + d3,
-        plainExpr: '(' + a3 + ' + ' + b3 + ')² − √' + sqC + ' · ' + d3,
-        ansType: 'single',
-        expected: String(res3),
-        expectedDisplay: String(res3),
+        canvasText: '¿Entre qué dos números está √' + numInt + '?',
+        plainExpr: 'Raíz no exacta: √' + numInt,
+        ansType: 'approx',
+        expectedLow: low,
+        expectedHigh: high,
+        expectedDisplay: 'Entre ' + low + ' y ' + high,
         steps: [
-          { html: '(<span class="hl">' + a3 + ' + ' + b3 + '</span>)<sup>2</sup> − ' + sqHtml(sqC) + ' · ' + d3, text: '1.º Paréntesis: sumamos ' + a3 + ' + ' + b3 + ' = ' + sum3 + '.', detail: 'Primero resolvemos el interior del paréntesis.' },
-          { html: '<span class="hl">' + powHtml(sum3, 2) + '</span> − <span class="hl">' + sqHtml(sqC) + '</span> · ' + d3, text: '2.º Potencias y raíces: ' + sum3 + '² = ' + sqSum + ' y √' + sqC + ' = ' + rC + '.', detail: 'Calculamos la potencia y la raíz cuadrada.' },
-          { html: sqSum + ' − <span class="hl">' + rC + ' · ' + d3 + '</span>', text: '3.º Multiplicación: ' + rC + ' · ' + d3 + ' = ' + prod3 + '.', detail: 'La multiplicación va antes que la resta.' },
-          { html: '<span class="hl">' + sqSum + ' − ' + prod3 + '</span>', text: '4.º Resta final: ' + sqSum + ' − ' + prod3 + ' = ' + res3 + '.', detail: 'Calculamos la diferencia.' },
-          { html: '<span class="res">' + res3 + '</span>', text: 'Resultado final: ' + res3 + '.', detail: 'Ejercicio completado.' }
+          {
+            prefix: '',
+            html: sqHtml(numInt),
+            text: numInt + ' no es un cuadrado perfecto. Buscamos en la tabla entre qué dos cuadrados consecutivos está.',
+            detail: 'Probamos cuadrados perfectos cercanos a ' + numInt + '.'
+          },
+          {
+            prefix: '→',
+            html: '<span class="hl">' + powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2) + '</span>',
+            text: 'Como ' + (low*low) + ' < ' + numInt + ' < ' + (high*high) + ', su raíz está entre ' + low + ' y ' + high + '.',
+            detail: 'El cuadrado anterior es ' + (low*low) + ' (' + low + '²) y el siguiente es ' + (high*high) + ' (' + high + '²).'
+          },
+          {
+            prefix: '⇒',
+            html: '<span class="res">Entre ' + low + ' y ' + high + '</span> <span style="font-size:.65em;color:var(--mut);">(raíz entera ' + low + ', resto ' + rem + ')</span>',
+            text: '√' + numInt + ' está entre ' + low + ' y ' + high + ' (raíz entera ' + low + ' y resto ' + numInt + ' − ' + (low*low) + ' = ' + rem + ').',
+            detail: 'Queda comprendida entre dos números naturales consecutivos.'
+          }
         ]
       };
     }
   }
 
   /* =========================================================
-     NAVEGACIÓN DE VISTAS Y MODO ESTUDIO
+     NAVEGACIÓN DE VISTAS Y MODO ESTUDIO (2 NIVELES)
      ========================================================= */
   var LEVELS = [
-    'Nivel 1 · Concepto de potencia (base, exp. 0 y 1)',
-    'Nivel 2 · Propiedades (producto, cociente, pot. de potencia)',
-    'Nivel 3 · Raíz cuadrada exacta y entera (hasta √225)',
-    'Nivel 4 · Operaciones combinadas con potencias y raíces'
+    'Nivel 1 · Operaciones combinadas con potencias',
+    'Nivel 2 · Raíces cuadradas exactas y no exactas'
   ];
 
   var sel = $('level');
@@ -582,25 +660,21 @@ document.addEventListener('DOMContentLoaded', function() {
       var st = ex.steps[j];
       var d = document.createElement('div');
       d.className = 'row' + (j < state.idx ? ' old' : '') + (j === last && state.idx === last ? ' final' : '');
-      d.innerHTML = '<span class="eq">' + (j === 0 ? '' : '=') + '</span><span class="expr">' + st.html + '</span>';
+      var pref = st.prefix !== undefined ? st.prefix : (j === 0 ? '' : '=');
+      d.innerHTML = '<span class="eq">' + pref + '</span><span class="expr">' + st.html + '</span>';
       rows.appendChild(d);
     }
   }
 
   function configureTryInputs(ex) {
     $('singleInputLine').classList.toggle('hidden', ex.ansType !== 'single');
-    $('powInputLine').classList.toggle('hidden', ex.ansType !== 'pow');
     $('approxInputLine').classList.toggle('hidden', ex.ansType !== 'approx');
 
     if (ex.ansType === 'single') {
       $('tryLabel').textContent = '¿Cuánto da? Escribe el resultado:';
       $('ans').value = '';
-    } else if (ex.ansType === 'pow') {
-      $('tryLabel').textContent = 'Escribe la potencia (base y exponente):';
-      $('ansBase').value = '';
-      $('ansExp').value = '';
     } else {
-      $('tryLabel').textContent = 'Indica entre qué dos números naturales consecutivos está:';
+      $('tryLabel').textContent = 'No es exacta. Indica entre qué dos números naturales consecutivos está:';
       $('ansLow').value = '';
       $('ansHigh').value = '';
     }
@@ -632,7 +706,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (document.body.classList.contains('trying')) {
       setTimeout(function() {
         if (state.ex.ansType === 'single') $('ans').focus();
-        else if (state.ex.ansType === 'pow') $('ansBase').focus();
         else $('ansLow').focus();
       }, 30);
     }
@@ -648,7 +721,6 @@ document.addEventListener('DOMContentLoaded', function() {
       configureTryInputs(state.ex);
       setTimeout(function() {
         if (state.ex.ansType === 'single') $('ans').focus();
-        else if (state.ex.ansType === 'pow') $('ansBase').focus();
         else $('ansLow').focus();
       }, 30);
     }
@@ -677,15 +749,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var val = $('ans').value.trim();
     if (!val || isNaN(Number(val))) { $('fb').className = 'fb no'; $('fb').textContent = 'Escribe un número entero.'; return; }
     if (String(Number(val)) === state.ex.expected) handleCorrectStudy();
-    else handleWrongStudy('No es ' + val + '. Revisa la jerarquía o vuelve a intentarlo.');
-  });
-
-  $('checkPow').addEventListener('click', function() {
-    var b = parseInt($('ansBase').value.trim(), 10);
-    var e = parseInt($('ansExp').value.trim(), 10);
-    if (isNaN(b) || isNaN(e)) { $('fb').className = 'fb no'; $('fb').textContent = 'Escribe la base y el exponente.'; return; }
-    if (b === state.ex.expectedBase && e === state.ex.expectedExp) handleCorrectStudy();
-    else handleWrongStudy('No es ' + b + toSup(e) + '. Recuerda aplicar la propiedad de la misma base.');
+    else handleWrongStudy('No es ' + val + '. Revisa las propiedades o vuelve a intentarlo.');
   });
 
   $('checkApprox').addEventListener('click', function() {
@@ -702,11 +766,9 @@ document.addEventListener('DOMContentLoaded', function() {
     renderStudy();
   }
   $('giveup').addEventListener('click', revealSolution);
-  $('giveupPow').addEventListener('click', revealSolution);
   $('giveupApprox').addEventListener('click', revealSolution);
 
   $('ans').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('check').click(); });
-  $('ansExp').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('checkPow').click(); });
   $('ansHigh').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('checkApprox').click(); });
 
   $('bReset').addEventListener('click', function() { state.idx = 0; renderStudy(); });
@@ -742,9 +804,9 @@ document.addEventListener('DOMContentLoaded', function() {
   $('btnCloseTheory').addEventListener('click', function() { showView('study'); });
 
   /* =========================================================
-     MODO EXAMEN (10 PREGUNTAS · CANVAS · ANTI-TRAMPAS)
+     MODO EXAMEN (15 OPERACIONES COMBINADAS CON POTENCIAS · CANVAS)
      ========================================================= */
-  var EXAM_TOTAL = 10;
+  var EXAM_TOTAL = 15;
   var exam = {
     active: false, student: '', course: '', questions: [], currentIndex: 0,
     records: [], totalSeconds: 0, qStartSec: 0, timerId: null,
@@ -777,7 +839,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ctx.fillStyle = isDark ? '#E8EEF0' : '#1E2A32';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    var fontSize = 32;
+    var fontSize = 31;
     ctx.font = '600 ' + fontSize + 'px Georgia, "Cambria Math", serif';
     while (ctx.measureText(text).width > w - 40 && fontSize > 18) {
       fontSize -= 2;
@@ -807,18 +869,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function generateExamQuestions() {
     var qs = [];
-    // 2 de Nivel 1, 3 de Nivel 2, 3 de Nivel 3 (incluyendo exactas y enteras), 2 de Nivel 4
-    var plan = [1, 1, 2, 2, 2, 3, 3, 3, 4, 4];
-    for (var i = 0; i < plan.length; i++) {
-      var ex = buildExercise(plan[i], randSeed() + i * 97);
-      // Asegurar al menos una raíz exacta y una entera en los 3 de nivel 3
-      if (i === 5) {
-        while (ex.ansType !== 'single') ex = buildExercise(3, randSeed() + i * 131);
+    var used = {};
+    while (qs.length < EXAM_TOTAL) {
+      var ex = buildExercise(1, randSeed() + qs.length * 137);
+      if (!used[ex.plainExpr]) {
+        used[ex.plainExpr] = true;
+        qs.push(ex);
       }
-      if (i === 6) {
-        while (ex.ansType !== 'approx') ex = buildExercise(3, randSeed() + i * 173);
-      }
-      qs.push(ex);
     }
     return qs;
   }
@@ -832,24 +889,9 @@ document.addEventListener('DOMContentLoaded', function() {
     $('examCounter').textContent = 'Pregunta ' + (exam.currentIndex + 1) + ' de ' + EXAM_TOTAL;
     $('examProgressFill').style.width = (((exam.currentIndex + 1) / EXAM_TOTAL) * 100) + '%';
 
-    $('examSingleArea').classList.toggle('hidden', q.ansType !== 'single');
-    $('examPowArea').classList.toggle('hidden', q.ansType !== 'pow');
-    $('examApproxArea').classList.toggle('hidden', q.ansType !== 'approx');
-
     drawProtectedQuestion(q.canvasText);
-
-    if (q.ansType === 'single') {
-      $('examAnswerInput').value = '';
-      $('examAnswerInput').focus();
-    } else if (q.ansType === 'pow') {
-      $('examBaseInput').value = '';
-      $('examExpInput').value = '';
-      $('examBaseInput').focus();
-    } else {
-      $('examLowInput').value = '';
-      $('examHighInput').value = '';
-      $('examLowInput').focus();
-    }
+    $('examAnswerInput').value = '';
+    $('examAnswerInput').focus();
   }
 
   function recordAnswerAndAdvance(userStr, isOk) {
@@ -955,32 +997,14 @@ document.addEventListener('DOMContentLoaded', function() {
     recordAnswerAndAdvance(String(Number(val)), String(Number(val)) === q.expected);
   });
 
-  $('btnSubmitExamPow').addEventListener('click', function() {
-    var q = exam.questions[exam.currentIndex];
-    var b = parseInt($('examBaseInput').value.trim(), 10);
-    var e = parseInt($('examExpInput').value.trim(), 10);
-    if (isNaN(b) || isNaN(e)) { $('examInputError').textContent = 'Introduce base y exponente.'; return; }
-    recordAnswerAndAdvance(b + toSup(e), b === q.expectedBase && e === q.expectedExp);
-  });
-
-  $('btnSubmitExamApprox').addEventListener('click', function() {
-    var q = exam.questions[exam.currentIndex];
-    var lo = parseInt($('examLowInput').value.trim(), 10);
-    var hi = parseInt($('examHighInput').value.trim(), 10);
-    if (isNaN(lo) || isNaN(hi)) { $('examInputError').textContent = 'Introduce los dos números consecutivos.'; return; }
-    recordAnswerAndAdvance('Entre ' + lo + ' y ' + hi, lo === q.expectedLow && hi === q.expectedHigh);
-  });
-
   $('examAnswerInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('btnSubmitExamAnswer').click(); });
-  $('examExpInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('btnSubmitExamPow').click(); });
-  $('examHighInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('btnSubmitExamApprox').click(); });
 
   /* Inicializar */
   var l0 = 1, s0 = randSeed();
   try {
     var q = new URLSearchParams(location.search);
     var ql = parseInt(q.get('nivel'), 10), qs = parseInt(q.get('ej'), 10);
-    if (ql >= 1 && ql <= 4) l0 = ql;
+    if (ql >= 1 && ql <= 2) l0 = ql;
     if (qs > 0) s0 = qs;
   } catch (err) {}
   load(l0, s0);
