@@ -1,119 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matemáticas 1.º ESO · Práctica y Exámenes</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas 1.º ESO · Entrenador Interactivo</title>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-
-<header class="top">
-  <div class="brand">
-    <h1>Matemáticas · 1.º ESO</h1>
-    <p>Portal de estudio paso a paso, práctica y evaluación</p>
+<div class="container">
+  <div class="header-box">
+    <h1>Matemáticas 1.º ESO</h1>
+    <p>Entrenador interactivo paso a paso, teoría visual y autoevaluación</p>
   </div>
-</header>
 
-<main class="portal-wrap">
-  <section class="portal-hero">
-    <h2>Elige un tema para empezar</h2>
-    <p>Selecciona la unidad que estés trabajando en clase para consultar la teoría, resolver ejercicios paso a paso o realizar el examen.</p>
-  </section>
-
-  <section class="topics-grid" aria-label="Temas de 1.º ESO">
-    <div class="topic-card upcoming">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 1</span>
-          <span class="topic-badge soon">Próximamente</span>
-        </div>
-        <h3>Números naturales</h3>
-        <p>Operaciones combinadas, potencias de base natural y jerarquía de cálculo.</p>
-      </div>
-    </div>
-
-    <a href="divisibilidad.html" class="topic-card available">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 2</span>
-          <span class="topic-badge">Disponible</span>
-        </div>
-        <h3>Divisibilidad</h3>
-        <p>Descomposición en factores primos (con rayita), m.c.m. y M.C.D. por listas y por factorización.</p>
-      </div>
-      <span class="topic-cta">Entrar al tema →</span>
+  <div class="grid">
+    <a href="potencias.html" class="card">
+      <div class="card-badge">Tema 1 · Disponible</div>
+      <div class="card-icon">xⁿ</div>
+      <h2>Potencias y raíces</h2>
+      <p>Concepto de potencia, propiedades (producto, cociente, potencia de potencia, exponentes 0 y 1), raíces exactas y enteras y operaciones combinadas.</p>
+      <div class="card-cta">Entrar al tema <span>→</span></div>
     </a>
 
-    <a href="enteros.html" class="topic-card available">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 3</span>
-          <span class="topic-badge">Disponible</span>
-        </div>
-        <h3>Números enteros</h3>
-        <p>Suma, resta, multiplicación, división, regla de los signos y operaciones combinadas con paréntesis.</p>
-      </div>
-      <span class="topic-cta">Entrar al tema →</span>
+    <a href="divisibilidad.html" class="card">
+      <div class="card-badge">Tema 1 · Disponible</div>
+      <div class="card-icon">÷</div>
+      <h2>Divisibilidad</h2>
+      <p>Descomposición en factores primos, m.c.m., M.C.D., teoría tipo test y examen final con resolución detallada.</p>
+      <div class="card-cta">Entrar al tema <span>→</span></div>
     </a>
 
-    <a href="fracciones.html" class="topic-card available">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 4</span>
-          <span class="topic-badge">Disponible</span>
-        </div>
-        <h3>Fracciones</h3>
-        <p>Fracciones equivalentes, reducción a común denominador, número mixto y operaciones combinadas con fracciones.</p>
-      </div>
-      <span class="topic-cta">Entrar al tema →</span>
+    <a href="enteros.html" class="card">
+      <div class="card-badge">Tema 2 · Disponible</div>
+      <div class="card-icon">±</div>
+      <h2>Números enteros</h2>
+      <p>Conjunto ℤ, recta numérica interactiva, valor absoluto y opuesto, operaciones, potencias/raíces de enteros y combinadas.</p>
+      <div class="card-cta">Entrar al tema <span>→</span></div>
     </a>
 
-    <div class="topic-card upcoming">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 5</span>
-          <span class="topic-badge soon">Próximamente</span>
-        </div>
-        <h3>Números decimales</h3>
-        <p>Aproximaciones, operaciones con decimales y relación entre fracción y número decimal.</p>
-      </div>
+    <a href="fracciones.html" class="card">
+      <div class="card-badge">Tema 3 · Disponible</div>
+      <div class="card-icon">¾</div>
+      <h2>Fracciones</h2>
+      <p>Fracciones equivalentes, común denominador, suma, resta, producto, cociente, fracción de un número y operaciones combinadas.</p>
+      <div class="card-cta">Entrar al tema <span>→</span></div>
+    </a>
+
+    <div class="card disabled">
+      <div class="card-badge soon">Tema 4 · Próximamente</div>
+      <div class="card-icon">0,5</div>
+      <h2>Números decimales</h2>
+      <p>Lectura, aproximación, operaciones con decimales y relación con las fracciones.</p>
     </div>
 
-    <div class="topic-card upcoming">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 6</span>
-          <span class="topic-badge soon">Próximamente</span>
-        </div>
-        <h3>Álgebra y ecuaciones</h3>
-        <p>Lenguaje algebraico, valor numérico, monomios y ecuaciones de primer grado.</p>
-      </div>
+    <div class="card disabled">
+      <div class="card-badge soon">Tema 5 · Próximamente</div>
+      <div class="card-icon">x+1</div>
+      <h2>Álgebra y ecuaciones</h2>
+      <p>Lenguaje algebraico, valor numérico, monomios y ecuaciones de primer grado.</p>
     </div>
 
-    <div class="topic-card upcoming">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 7</span>
-          <span class="topic-badge soon">Próximamente</span>
-        </div>
-        <h3>Proporcionalidad y porcentajes</h3>
-        <p>Magnitudes directamente proporcionales, regla de tres, porcentajes y problemas de aumentos y descuentos.</p>
-      </div>
+    <div class="card disabled">
+      <div class="card-badge soon">Tema 6 · Próximamente</div>
+      <div class="card-icon">%</div>
+      <h2>Proporcionalidad y porcentajes</h2>
+      <p>Magnitudes directamente proporcionales, regla de tres y cálculo de porcentajes.</p>
     </div>
 
-    <div class="topic-card upcoming">
-      <div>
-        <div class="topic-top">
-          <span class="topic-num">Tema 8</span>
-          <span class="topic-badge soon">Próximamente</span>
-        </div>
-        <h3>Geometría y medida</h3>
-        <p>Perímetros y áreas de figuras planas, teorema de Pitágoras y circunferencia.</p>
-      </div>
+    <div class="card disabled">
+      <div class="card-badge soon">Tema 7 · Próximamente</div>
+      <div class="card-icon">△</div>
+      <h2>Geometría y medida</h2>
+      <p>Rectas, ángulos, polígonos, circunferencia, perímetros y áreas de figuras planas.</p>
     </div>
-  </section>
-</main>
 
+    <div class="card disabled">
+      <div class="card-badge soon">Tema 8 · Próximamente</div>
+      <div class="card-icon">📊</div>
+      <h2>Estadística y probabilidad</h2>
+      <p>Tablas de frecuencias, gráficos, media, mediana, moda y probabilidad básica.</p>
+    </div>
+  </div>
+</div>
 </body>
 </html>
