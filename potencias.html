@@ -350,19 +350,25 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
               prefix: '=',
-              html: '(<span class="hl">' + powHtml(b, sumIn) + '</span>)<sup>' + p + '</sup> : ' + factorHtml(b, e3),
+              prevHlHtml: '(<span class="hl">' + factorHtml(b, e1) + ' · ' + factorHtml(b, e2) + '</span>)<sup>' + p + '</sup> : ' + factorHtml(b, e3),
+              resHtml: '(<span class="res">' + powHtml(b, sumIn) + '</span>)<sup>' + p + '</sup> : ' + factorHtml(b, e3),
+              html: '(' + powHtml(b, sumIn) + ')<sup>' + p + '</sup> : ' + factorHtml(b, e3),
               text: 'Resolvemos primero el interior del paréntesis: multiplicamos potencias de la misma base sumando exponentes (' + e1 + ' + ' + e2 + ' = ' + sumIn + ').',
               detail: e1 === 1 ? 'Recuerda que ' + b + ' tiene exponente 1 (' + b + '¹). aᵐ · aⁿ = aᵐ⁺ⁿ.' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(b, prodIn) + '</span> : ' + factorHtml(b, e3),
+              prevHlHtml: '<span class="hl">(' + powHtml(b, sumIn) + ')<sup>' + p + '</sup></span> : ' + factorHtml(b, e3),
+              resHtml: '<span class="res">' + powHtml(b, prodIn) + '</span> : ' + factorHtml(b, e3),
+              html: powHtml(b, prodIn) + ' : ' + factorHtml(b, e3),
               text: 'Aplicamos potencia de una potencia: dejamos la base ' + b + ' y multiplicamos los exponentes (' + sumIn + ' · ' + p + ' = ' + prodIn + ').',
               detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="res">' + powHtml(b, resE) + '</span>',
+              prevHlHtml: '<span class="hl">' + powHtml(b, prodIn) + ' : ' + factorHtml(b, e3) + '</span>',
+              resHtml: '<span class="res">' + powHtml(b, resE) + '</span>',
+              html: powHtml(b, resE),
               text: 'Dividimos potencias de la misma base restando los exponentes (' + prodIn + ' − ' + e3 + ' = ' + resE + '). Resultado final: ' + b + toSup(resE) + '.',
               detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
@@ -393,19 +399,25 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
               prefix: '=',
-              html: '(<span class="hl">' + powHtml(b, diffIn) + '</span>)<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
+              prevHlHtml: '(<span class="hl">' + factorHtml(b, e1_2) + ' : ' + factorHtml(b, e2_2) + '</span>)<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
+              resHtml: '(<span class="res">' + powHtml(b, diffIn) + '</span>)<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
+              html: '(' + powHtml(b, diffIn) + ')<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
               text: 'Dentro del paréntesis dividimos potencias de la misma base: restamos exponentes (' + e1_2 + ' − ' + e2_2 + ' = ' + diffIn + ').',
               detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(b, prodIn2) + '</span> · ' + factorHtml(b, e3_2),
+              prevHlHtml: '<span class="hl">(' + powHtml(b, diffIn) + ')<sup>' + p2 + '</sup></span> · ' + factorHtml(b, e3_2),
+              resHtml: '<span class="res">' + powHtml(b, prodIn2) + '</span> · ' + factorHtml(b, e3_2),
+              html: powHtml(b, prodIn2) + ' · ' + factorHtml(b, e3_2),
               text: 'Elevamos la potencia resultante a ' + p2 + ': multiplicamos los exponentes (' + diffIn + ' · ' + p2 + ' = ' + prodIn2 + ').',
               detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="res">' + powHtml(b, resE2) + '</span>',
+              prevHlHtml: '<span class="hl">' + powHtml(b, prodIn2) + ' · ' + factorHtml(b, e3_2) + '</span>',
+              resHtml: '<span class="res">' + powHtml(b, resE2) + '</span>',
+              html: powHtml(b, resE2),
               text: 'Multiplicamos potencias de la misma base sumando los exponentes (' + prodIn2 + ' + ' + e3_2 + ' = ' + resE2 + '). Resultado final: ' + b + toSup(resE2) + '.',
               detail: e3_2 === 1 ? 'Recuerda que ' + b + ' tiene exponente 1 (' + b + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             }
@@ -436,19 +448,25 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(b, prodP3) + '</span> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
+              prevHlHtml: '<span class="hl">(' + powHtml(b, p1_3) + ')<sup>' + p2_3 + '</sup></span> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
+              resHtml: '<span class="res">' + powHtml(b, prodP3) + '</span> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
+              html: powHtml(b, prodP3) + ' · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
               text: 'Calculamos primero la potencia de una potencia: multiplicamos exponentes (' + p1_3 + ' · ' + p2_3 + ' = ' + prodP3 + ').',
               detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(b, sum3) + '</span> : ' + powHtml(b, e4_3),
+              prevHlHtml: '<span class="hl">' + powHtml(b, prodP3) + ' · ' + powHtml(b, e3_3) + '</span> : ' + powHtml(b, e4_3),
+              resHtml: '<span class="res">' + powHtml(b, sum3) + '</span> : ' + powHtml(b, e4_3),
+              html: powHtml(b, sum3) + ' : ' + powHtml(b, e4_3),
               text: 'Operamos de izquierda a derecha: multiplicamos ' + b + toSup(prodP3) + ' · ' + b + toSup(e3_3) + ' sumando exponentes (' + prodP3 + ' + ' + e3_3 + ' = ' + sum3 + ').',
               detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="res">' + powHtml(b, resE3) + '</span>',
+              prevHlHtml: '<span class="hl">' + powHtml(b, sum3) + ' : ' + powHtml(b, e4_3) + '</span>',
+              resHtml: '<span class="res">' + powHtml(b, resE3) + '</span>',
+              html: powHtml(b, resE3),
               text: 'Dividimos potencias de la misma base restando exponentes (' + sum3 + ' − ' + e4_3 + ' = ' + resE3 + '). Resultado final: ' + b + toSup(resE3) + '.',
               detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
@@ -478,13 +496,17 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           {
             prefix: '=',
-            html: '<span class="hl">' + powHtml(b, sumA4) + '</span> : <span class="hl">' + powHtml(b, prodB4) + '</span>',
+            prevHlHtml: '<span class="hl">(' + powHtml(b, e1_4) + ' · ' + powHtml(b, e2_4) + ')</span> : <span class="hl">(' + powHtml(b, p1_4) + ')<sup>' + p2_4 + '</sup></span>',
+            resHtml: '<span class="res">' + powHtml(b, sumA4) + '</span> : <span class="res">' + powHtml(b, prodB4) + '</span>',
+            html: powHtml(b, sumA4) + ' : ' + powHtml(b, prodB4),
             text: 'Resolvemos los dos paréntesis: en el primero sumamos exponentes (' + e1_4 + ' + ' + e2_4 + ' = ' + sumA4 + ') y en el segundo multiplicamos exponentes (' + p1_4 + ' · ' + p2_4 + ' = ' + prodB4 + ').',
             detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y (aᵐ)ⁿ = aᵐ·ⁿ'
           },
           {
             prefix: '=',
-            html: '<span class="res">' + powHtml(b, resE4) + '</span>',
+            prevHlHtml: '<span class="hl">' + powHtml(b, sumA4) + ' : ' + powHtml(b, prodB4) + '</span>',
+            resHtml: '<span class="res">' + powHtml(b, resE4) + '</span>',
+            html: powHtml(b, resE4),
             text: 'Dividimos potencias de la misma base: dejamos la base ' + b + ' y restamos exponentes (' + sumA4 + ' − ' + prodB4 + ' = ' + resE4 + '). Resultado final: ' + b + toSup(resE4) + '.',
             detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           }
@@ -492,7 +514,7 @@ document.addEventListener('DOMContentLoaded', function() {
       };
     }
 
-    /* ----- NIVEL 2: Operaciones combinadas más complicadas (corchetes y varios paréntesis, estilo foto) ----- */
+    /* ----- NIVEL 2: Operaciones combinadas más complicadas (corchetes y varios paréntesis) ----- */
     if (level === 2) {
       var bC = pk([2, 3, 5, 7, 10]);
       var typeC = ri(1, 4);
@@ -522,13 +544,17 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(bC, sumLeft) + '</span> : <span class="hl">' + powHtml(bC, sumRight) + '</span>',
+              prevHlHtml: '<span class="hl">(' + factorHtml(bC, e1_a) + ' · ' + factorHtml(bC, e2_a) + ')</span> : <span class="hl">(' + factorHtml(bC, e3_a) + ' · ' + bC + ')</span>',
+              resHtml: '<span class="res">' + powHtml(bC, sumLeft) + '</span> : <span class="res">' + powHtml(bC, sumRight) + '</span>',
+              html: powHtml(bC, sumLeft) + ' : ' + powHtml(bC, sumRight),
               text: 'Resolvemos los dos paréntesis sumando exponentes (recuerda que ' + bC + ' equivale a ' + bC + '¹): en el primero ' + e1_a + ' + ' + e2_a + ' = ' + sumLeft + ', y en el segundo ' + e3_a + ' + 1 = ' + sumRight + '.',
               detail: 'Cuando un factor no lleva exponente escrito, su exponente es 1: ' + bC + ' = ' + bC + '¹.'
             },
             {
               prefix: '=',
-              html: '<span class="res">' + powHtml(bC, resA) + '</span>',
+              prevHlHtml: '<span class="hl">' + powHtml(bC, sumLeft) + ' : ' + powHtml(bC, sumRight) + '</span>',
+              resHtml: '<span class="res">' + powHtml(bC, resA) + '</span>',
+              html: powHtml(bC, resA),
               text: 'Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + sumLeft + ' − ' + sumRight + ' = ' + resA + '). Resultado final: ' + bC + toSup(resA) + '.',
               detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
@@ -565,19 +591,25 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
               prefix: '=',
-              html: '[<span class="hl">' + powHtml(bC, prodP_b) + '</span> · ' + powHtml(bC, e3_b) + '] : <span class="hl">' + powHtml(bC, rightSum) + '</span>',
+              prevHlHtml: '[<span class="hl">(' + powHtml(bC, p1_b) + ')<sup>' + p2_b + '</sup></span> · ' + powHtml(bC, e3_b) + '] : <span class="hl">(' + factorHtml(bC, e4_b) + ' · ' + factorHtml(bC, e5_b) + ')</span>',
+              resHtml: '[<span class="res">' + powHtml(bC, prodP_b) + '</span> · ' + powHtml(bC, e3_b) + '] : <span class="res">' + powHtml(bC, rightSum) + '</span>',
+              html: '[' + powHtml(bC, prodP_b) + ' · ' + powHtml(bC, e3_b) + '] : ' + powHtml(bC, rightSum),
               text: 'Dentro del corchete calculamos potencia de una potencia (' + p1_b + ' · ' + p2_b + ' = ' + prodP_b + '), y en el paréntesis de la derecha sumamos exponentes (' + e4_b + ' + ' + e5_b + ' = ' + rightSum + ').',
               detail: '(aᵐ)ⁿ = aᵐ·ⁿ y aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(bC, bracketSum) + '</span> : ' + powHtml(bC, rightSum),
+              prevHlHtml: '<span class="hl">[' + powHtml(bC, prodP_b) + ' · ' + powHtml(bC, e3_b) + ']</span> : ' + powHtml(bC, rightSum),
+              resHtml: '<span class="res">' + powHtml(bC, bracketSum) + '</span> : ' + powHtml(bC, rightSum),
+              html: powHtml(bC, bracketSum) + ' : ' + powHtml(bC, rightSum),
               text: 'Terminamos el corchete multiplicando potencias de la misma base: sumamos exponentes (' + prodP_b + ' + ' + e3_b + ' = ' + bracketSum + ').',
               detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="res">' + powHtml(bC, resB) + '</span>',
+              prevHlHtml: '<span class="hl">' + powHtml(bC, bracketSum) + ' : ' + powHtml(bC, rightSum) + '</span>',
+              resHtml: '<span class="res">' + powHtml(bC, resB) + '</span>',
+              html: powHtml(bC, resB),
               text: 'Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + bracketSum + ' − ' + rightSum + ' = ' + resB + '). Resultado final: ' + bC + toSup(resB) + '.',
               detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
@@ -608,19 +640,25 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
               prefix: '=',
-              html: '[<span class="hl">' + powHtml(bC, prodP_c) + '</span> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
+              prevHlHtml: '[<span class="hl">(' + powHtml(bC, p1_c) + ')<sup>' + p2_c + '</sup></span> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
+              resHtml: '[<span class="res">' + powHtml(bC, prodP_c) + '</span> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
+              html: '[' + powHtml(bC, prodP_c) + ' : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
               text: 'Empezamos por el interior del corchete calculando potencia de una potencia: multiplicamos exponentes (' + p1_c + ' · ' + p2_c + ' = ' + prodP_c + ').',
               detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="hl">' + powHtml(bC, bracketDiff) + '</span> · ' + factorHtml(bC, e4_c),
+              prevHlHtml: '<span class="hl">[' + powHtml(bC, prodP_c) + ' : ' + powHtml(bC, e3_c) + ']</span> · ' + factorHtml(bC, e4_c),
+              resHtml: '<span class="res">' + powHtml(bC, bracketDiff) + '</span> · ' + factorHtml(bC, e4_c),
+              html: powHtml(bC, bracketDiff) + ' · ' + factorHtml(bC, e4_c),
               text: 'Resolvemos la división del corchete restando exponentes (' + prodP_c + ' − ' + e3_c + ' = ' + bracketDiff + ').',
               detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             },
             {
               prefix: '=',
-              html: '<span class="res">' + powHtml(bC, resC) + '</span>',
+              prevHlHtml: '<span class="hl">' + powHtml(bC, bracketDiff) + ' · ' + factorHtml(bC, e4_c) + '</span>',
+              resHtml: '<span class="res">' + powHtml(bC, resC) + '</span>',
+              html: powHtml(bC, resC),
               text: 'Multiplicamos potencias de la misma base sumando exponentes (' + bracketDiff + ' + ' + e4_c + ' = ' + resC + '). Resultado final: ' + bC + toSup(resC) + '.',
               detail: e4_c === 1 ? 'Recuerda que ' + bC + ' tiene exponente 1 (' + bC + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             }
@@ -651,25 +689,33 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           {
             prefix: '=',
-            html: '[<span class="hl">' + powHtml(bC, diff_d) + '</span> · ' + powHtml(bC, e3_d) + ']<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            prevHlHtml: '[<span class="hl">(' + powHtml(bC, e1_d) + ' : ' + powHtml(bC, e2_d) + ')</span> · (' + powHtml(bC, e3_d) + ')]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            resHtml: '[<span class="res">' + powHtml(bC, diff_d) + '</span> · ' + powHtml(bC, e3_d) + ']<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            html: '[' + powHtml(bC, diff_d) + ' · ' + powHtml(bC, e3_d) + ']<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
             text: 'Resolvemos primero el paréntesis de la división dentro del corchete: restamos exponentes (' + e1_d + ' − ' + e2_d + ' = ' + diff_d + ').',
             detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           },
           {
             prefix: '=',
-            html: '[<span class="hl">' + powHtml(bC, sumIn_d) + '</span>]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            prevHlHtml: '[<span class="hl">' + powHtml(bC, diff_d) + ' · ' + powHtml(bC, e3_d) + '</span>]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            resHtml: '[<span class="res">' + powHtml(bC, sumIn_d) + '</span>]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            html: '[' + powHtml(bC, sumIn_d) + ']<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
             text: 'Multiplicamos dentro del corchete sumando exponentes (' + diff_d + ' + ' + e3_d + ' = ' + sumIn_d + ').',
             detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
           },
           {
             prefix: '=',
-            html: '<span class="hl">' + powHtml(bC, powBr_d) + '</span> : ' + powHtml(bC, e4_d),
+            prevHlHtml: '<span class="hl">[' + powHtml(bC, sumIn_d) + ']<sup>' + p_d + '</sup></span> : ' + powHtml(bC, e4_d),
+            resHtml: '<span class="res">' + powHtml(bC, powBr_d) + '</span> : ' + powHtml(bC, e4_d),
+            html: powHtml(bC, powBr_d) + ' : ' + powHtml(bC, e4_d),
             text: 'Elevamos el corchete a ' + p_d + ': multiplicamos los exponentes (' + sumIn_d + ' · ' + p_d + ' = ' + powBr_d + ').',
             detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
           },
           {
             prefix: '=',
-            html: '<span class="res">' + powHtml(bC, resD) + '</span>',
+            prevHlHtml: '<span class="hl">' + powHtml(bC, powBr_d) + ' : ' + powHtml(bC, e4_d) + '</span>',
+            resHtml: '<span class="res">' + powHtml(bC, resD) + '</span>',
+            html: powHtml(bC, resD),
             text: 'Dividimos potencias de la misma base restando exponentes (' + powBr_d + ' − ' + e4_d + ' = ' + resD + '). Resultado final: ' + bC + toSup(resD) + '.',
             detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           }
@@ -696,13 +742,17 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           {
             prefix: '→',
-            html: '<span class="hl">Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq + '</span>',
+            prevHlHtml: '<span class="hl">' + sqHtml(sq) + '</span>',
+            resHtml: '<span class="res">' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq + '</span>',
+            html: 'Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq,
             text: 'Comprobamos que ' + root + ' · ' + root + ' = ' + root + '² = ' + sq + '.',
             detail: 'No escribimos "=" entre √' + sq + ' y ' + sq + ', porque √' + sq + ' vale ' + root + ', no ' + sq + '.'
           },
           {
             prefix: '=',
-            html: '<span class="res">' + root + '</span>',
+            prevHlHtml: 'Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq,
+            resHtml: '<span class="res">' + root + '</span>',
+            html: String(root),
             text: 'Por tanto, √' + sq + ' = ' + root + '.',
             detail: 'La raíz cuadrada exacta de ' + sq + ' es ' + root + '.'
           }
@@ -727,13 +777,17 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           {
             prefix: '→',
-            html: '<span class="hl">' + powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2) + '</span>',
+            prevHlHtml: '<span class="hl">' + sqHtml(numInt) + '</span>',
+            resHtml: '<span class="res">' + powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2) + '</span>',
+            html: powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2),
             text: 'Como ' + (low*low) + ' < ' + numInt + ' < ' + (high*high) + ', su raíz está entre ' + low + ' y ' + high + '.',
             detail: 'El cuadrado anterior es ' + (low*low) + ' (' + low + '²) y el siguiente es ' + (high*high) + ' (' + high + '²).'
           },
           {
             prefix: '⇒',
-            html: '<span class="res">Entre ' + low + ' y ' + high + '</span>',
+            prevHlHtml: powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2),
+            resHtml: '<span class="res">Entre ' + low + ' y ' + high + '</span>',
+            html: 'Entre ' + low + ' y ' + high,
             text: 'Por tanto, √' + numInt + ' está entre ' + low + ' y ' + high + '.',
             detail: 'Queda comprendida entre dos números naturales consecutivos.'
           }
@@ -785,9 +839,15 @@ document.addEventListener('DOMContentLoaded', function() {
     for (var j = 0; j <= state.idx; j++) {
       var st = ex.steps[j];
       var d = document.createElement('div');
-      d.className = 'row' + (j < state.idx ? ' old' : '') + (j === last && state.idx === last ? ' final' : '');
+      d.className = 'row' + (j === state.idx ? ' last' : '') + (j < state.idx - 1 ? ' old' : '') + (j === last && state.idx === last ? ' final' : '');
       var pref = st.prefix !== undefined ? st.prefix : (j === 0 ? '' : '=');
-      d.innerHTML = '<span class="eq">' + pref + '</span><span class="expr">' + st.html + '</span>';
+      var rowHtml = st.html;
+      if (state.idx > 0 && j === state.idx - 1 && ex.steps[state.idx].prevHlHtml) {
+        rowHtml = ex.steps[state.idx].prevHlHtml;
+      } else if (state.idx > 0 && j === state.idx && st.resHtml) {
+        rowHtml = st.resHtml;
+      }
+      d.innerHTML = '<span class="eq">' + pref + '</span><span class="expr">' + rowHtml + '</span>';
       rows.appendChild(d);
     }
   }
@@ -1013,7 +1073,6 @@ document.addEventListener('DOMContentLoaded', function() {
   function generateExamQuestions() {
     var qs = [];
     var used = {};
-    // 5 sencillas (Nivel 1)
     while (qs.length < 5) {
       var ex1 = buildExercise(1, randSeed() + qs.length * 137);
       if (!used[ex1.plainExpr]) {
@@ -1021,7 +1080,6 @@ document.addEventListener('DOMContentLoaded', function() {
         qs.push(ex1);
       }
     }
-    // 10 complicadas (Nivel 2)
     while (qs.length < EXAM_TOTAL) {
       var ex2 = buildExercise(2, randSeed() + qs.length * 193);
       if (!used[ex2.plainExpr]) {
