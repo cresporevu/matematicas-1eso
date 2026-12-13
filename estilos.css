@@ -248,3 +248,18 @@ body:not(.trying) .try{display:none}
 .pow-input-wrap{display:inline-flex;align-items:flex-start;gap:3px}
 .pow-input-wrap input.base-in{width:5.5ch!important;text-align:center}
 .pow-input-wrap input.exp-in{width:4ch!important;font-size:1.05rem!important;padding:4px 6px!important;margin-top:-6px;text-align:center}
+
+/* =========================================================
+   PIE DE PÁGINA DE AUTORÍA Y LICENCIAS (.peu)
+   ========================================================= */
+body{padding-bottom:64px}
+.peu{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:50;display:inline-flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:6px 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:.82rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peu-cc{display:inline-flex;align-items:center;flex-shrink:0}
+.peu-cc img{display:block;border-radius:4px}
+.peu-text{overflow:hidden;text-overflow:ellipsis}
+.peu-text strong{color:var(--ink)}
+.peu a{color:var(--pri);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){
+  .peu-dept,.peu-llicencies{display:none}
+  .peu{padding:5px 12px;font-size:.78rem}
+}
