@@ -73,12 +73,65 @@
       <span class="exam-badge">TEORÍA · NÚMEROS ENTEROS (1.º ESO)</span>
       <button class="link" id="btnCloseTheory" type="button">← Volver a los ejercicios</button>
     </div>
-    <h2 style="margin:0 0 6px;font-family:var(--math);">Resumen de reglas y jerarquía</h2>
-    <p style="color:var(--mut);margin:0;">Consulta estas cuatro reglas clave siempre que tengas dudas al resolver una operación.</p>
+    <h2 style="margin:0 0 6px;font-family:var(--math);">Conceptos fundamentales, reglas y potencias</h2>
+    <p style="color:var(--mut);margin:0;">Repasa la definición de número entero, su representación, las reglas de cálculo y las potencias con base negativa.</p>
 
     <div class="theory-grid">
       <div class="theory-box">
-        <h3>1. Suma y resta de números enteros</h3>
+        <h3>1. ¿Qué son los números enteros (ℤ)?</h3>
+        <p>El conjunto de los <strong>números enteros (ℤ)</strong> está formado por:</p>
+        <ul>
+          <li><strong>Enteros positivos (ℤ⁺):</strong> los números naturales (+1, +2, +3, +4...).</li>
+          <li><strong>El cero (0):</strong> no es ni positivo ni negativo.</li>
+          <li><strong>Enteros negativos (ℤ⁻):</strong> los opuestos de los naturales (−1, −2, −3, −4...).</li>
+        </ul>
+        <p style="margin-top:6px;">Todos los <strong>números naturales (ℕ)</strong> están incluidos dentro de los <strong>números enteros (ℤ)</strong>.</p>
+        <div class="theory-ex" style="text-align:center;padding:12px;">
+          <svg viewBox="0 0 320 146" style="width:100%;max-width:305px;height:auto;display:block;margin:0 auto;" aria-label="Diagrama de conjuntos: los números naturales dentro de los números enteros">
+            <rect x="8" y="8" width="304" height="130" rx="22" fill="rgba(23,105,90,0.08)" stroke="var(--pri)" stroke-width="2.2"/>
+            <text x="26" y="34" font-weight="800" font-size="14" fill="var(--pri)">Números Enteros (ℤ)</text>
+            <text x="26" y="68" font-weight="700" font-size="13.5" fill="currentColor">−1, −2, −3,</text>
+            <text x="26" y="90" font-weight="700" font-size="13.5" fill="currentColor">−15, −100...</text>
+            <rect x="138" y="42" width="156" height="82" rx="18" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2"/>
+            <text x="216" y="65" text-anchor="middle" font-weight="800" font-size="13" fill="#b45309">Naturales (ℕ)</text>
+            <text x="216" y="88" text-anchor="middle" font-weight="700" font-size="13.5" fill="currentColor">0, +1, +2, +3,</text>
+            <text x="216" y="109" text-anchor="middle" font-weight="700" font-size="13.5" fill="currentColor">+4, +5...</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h3>2. Recta numérica, valor absoluto y opuesto</h3>
+        <ul>
+          <li><strong>Recta numérica:</strong> el 0 va en el centro, los positivos a la derecha y los negativos a la izquierda. Cuanto más a la derecha está un número, <strong>mayor</strong> es (por ejemplo, −2 &gt; −5).</li>
+          <li><strong>Valor absoluto |a|:</strong> es la distancia del número al 0 (el número sin signo). Siempre es positivo o cero.</li>
+          <li><strong>Opuesto Op(a):</strong> es el número que está a la misma distancia del 0 pero al otro lado (mismo valor absoluto y signo contrario).</li>
+        </ul>
+        <div class="theory-ex" style="padding:10px 12px;">
+          <svg viewBox="0 0 340 62" style="width:100%;max-width:330px;height:auto;display:block;margin:0 auto 8px;" aria-label="Recta numérica de -4 a +4">
+            <line x1="14" y1="30" x2="326" y2="30" stroke="currentColor" stroke-width="1.8"/>
+            <polygon points="326,30 318,26 318,34" fill="currentColor"/>
+            <polygon points="14,30 22,26 22,34" fill="currentColor"/>
+            <g font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">
+              <line x1="34" y1="25" x2="34" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="34" y="49">−4</text>
+              <line x1="68" y1="25" x2="68" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="68" y="49" fill="#b45309">−3</text>
+              <line x1="102" y1="25" x2="102" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="102" y="49">−2</text>
+              <line x1="136" y1="25" x2="136" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="136" y="49">−1</text>
+              <line x1="170" y1="23" x2="170" y2="37" stroke="var(--pri)" stroke-width="2.4"/><text x="170" y="50" fill="var(--pri)" font-weight="800">0</text>
+              <line x1="204" y1="25" x2="204" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="204" y="49">+1</text>
+              <line x1="238" y1="25" x2="238" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="238" y="49">+2</text>
+              <line x1="272" y1="25" x2="272" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="272" y="49" fill="#b45309">+3</text>
+              <line x1="306" y1="25" x2="306" y2="35" stroke="currentColor" stroke-width="1.6"/><text x="306" y="49">+4</text>
+            </g>
+            <circle cx="68" cy="30" r="4" fill="#d97706"/>
+            <circle cx="272" cy="30" r="4" fill="#d97706"/>
+          </svg>
+          <strong>Ejemplos:</strong> |−3| = 3 y |+3| = 3 &nbsp;|&nbsp; Op(−3) = +3 y Op(+5) = −5
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h3>3. Suma y resta de números enteros</h3>
         <ul>
           <li><strong>Si tienen el mismo signo:</strong> se suman sus valores absolutos y se pone el mismo signo que tenían.</li>
           <li><strong>Si tienen diferente signo:</strong> se restan sus valores absolutos (el mayor menos el menor) y se pone el signo del número con mayor valor absoluto.</li>
@@ -90,7 +143,7 @@
       </div>
 
       <div class="theory-box">
-        <h3>2. Multiplicación y división (Regla de los signos)</h3>
+        <h3>4. Multiplicación y división (Regla de los signos)</h3>
         <p>Se multiplican o dividen los valores absolutos y se aplica la regla de los signos:</p>
         <ul>
           <li><strong>Signos iguales → resultado positivo (+):</strong><br>(+) · (+) = + &nbsp;|&nbsp; (−) · (−) = +</li>
@@ -102,20 +155,21 @@
       </div>
 
       <div class="theory-box">
-        <h3>3. Jerarquía de las operaciones</h3>
+        <h3>5. Jerarquía de las operaciones</h3>
         <p>Cuando hay varias operaciones combinadas, seguimos siempre este orden:</p>
         <ul>
           <li><strong>1.º Paréntesis</strong> (de dentro hacia fuera).</li>
-          <li><strong>2.º Multiplicaciones y divisiones</strong> (de izquierda a derecha).</li>
-          <li><strong>3.º Sumas y restas</strong> (de izquierda a derecha).</li>
+          <li><strong>2.º Potencias y raíces</strong> (de izquierda a derecha).</li>
+          <li><strong>3.º Multiplicaciones y divisiones</strong> (de izquierda a derecha).</li>
+          <li><strong>4.º Sumas y restas</strong> (de izquierda a derecha).</li>
         </ul>
         <div class="theory-ex">
-          2 + 3 · (−4) = 2 + (−12) = −10
+          2 + 3 · (−4)² = 2 + 3 · 16 = 2 + 48 = 50
         </div>
       </div>
 
       <div class="theory-box">
-        <h3>4. Signo + o − delante de un paréntesis</h3>
+        <h3>6. Signo + o − delante de un paréntesis</h3>
         <p>Primero se calcula lo que hay dentro del paréntesis, y después miramos el signo que tiene delante:</p>
         <ul>
           <li><strong>Si hay un + delante:</strong> se mantiene el signo del resultado de dentro del paréntesis.</li>
@@ -124,6 +178,22 @@
         <div class="theory-ex">
           5 + (3 − 8) = 5 + (−5) = 5 − 5 = 0<br>
           5 − (3 − 8) = 5 − (−5) = 5 + 5 = 10
+        </div>
+      </div>
+
+      <div class="theory-box" style="grid-column:1 / -1;">
+        <h3>7. Potencias con números enteros: signo y diferencia entre (−a)ⁿ y −aⁿ</h3>
+        <p>Una potencia consiste en multiplicar la base por sí misma tantas veces como indica el exponente. Cuando la base es negativa, el signo del resultado depende de si el exponente es <strong>par</strong> o <strong>impar</strong>:</p>
+        <ul>
+          <li><strong>Base negativa y exponente PAR → resultado POSITIVO (+):</strong> porque los signos menos se agrupan de dos en dos y (−) · (−) = +.<br>
+            <em>Ejemplo:</em> (−2)⁴ = (−2) · (−2) · (−2) · (−2) = (+4) · (+4) = <strong>+16</strong>.</li>
+          <li><strong>Base negativa y exponente IMPAR → resultado NEGATIVO (−):</strong> porque al agrupar de dos en dos siempre sobra un factor negativo.<br>
+            <em>Ejemplo:</em> (−2)³ = (−2) · (−2) · (−2) = (+4) · (−2) = <strong>−8</strong>.</li>
+        </ul>
+        <div class="theory-ex">
+          <strong>¡Cuidado! No es lo mismo (−a)ⁿ que −aⁿ:</strong><br>
+          • <strong>Con paréntesis (−3)²:</strong> el exponente afecta a todo el número negativo (incluido el signo) → (−3) · (−3) = <strong>+9</strong>.<br>
+          • <strong>Sin paréntesis −3²:</strong> el exponente solo afecta al 3, y el signo menos va delante del resultado → −(3 · 3) = <strong>−9</strong>.
         </div>
       </div>
     </div>
@@ -247,10 +317,15 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var MINUS = '−';
+  var SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function toSup(n) { return String(n).split('').map(function(c){ return SUP[c] || c; }).join(''); }
   var uid = 0;
   function num(v) { return { id: ++uid, t: 'num', v: v || 0 }; }
   function bin(op, l, r) { return { id: ++uid, t: 'bin', op: op, l: l, r: r }; }
   function grp(e) { return { id: ++uid, t: 'grp', e: e }; }
+  function powNode(b, exp) { return { id: ++uid, t: 'pow', b: b, exp: exp }; }
+  function negPowNode(b, exp) { return { id: ++uid, t: 'negpow', b: b, exp: exp }; }
+  function sqrtNode(v) { return { id: ++uid, t: 'sqrt', v: v }; }
   function fmt(n) { return n < 0 ? MINUS + (-n) : String(n); }
   function sh(v) { return v < 0 ? '(' + MINUS + (-v) + ')' : String(v); }
   function isAdd(op) { return op === '+' || op === '-'; }
@@ -258,6 +333,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function clone(n) {
     if (n.t === 'num') return { id: n.id, t: 'num', v: n.v };
+    if (n.t === 'pow') return { id: n.id, t: 'pow', b: n.b, exp: n.exp };
+    if (n.t === 'negpow') return { id: n.id, t: 'negpow', b: n.b, exp: n.exp };
+    if (n.t === 'sqrt') return { id: n.id, t: 'sqrt', v: n.v };
     if (n.t === 'bin') return { id: n.id, t: 'bin', op: n.op, l: clone(n.l), r: clone(n.r) };
     return { id: n.id, t: 'grp', e: clone(n.e) };
   }
@@ -266,18 +344,29 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   function evalN(n) {
     if (n.t === 'num') return n.v;
+    if (n.t === 'pow') return Math.pow(n.b, n.exp);
+    if (n.t === 'negpow') return -Math.pow(n.b, n.exp);
+    if (n.t === 'sqrt') return Math.round(Math.sqrt(n.v));
     if (n.t === 'grp') return evalN(n.e);
     return compute(n.op, evalN(n.l), evalN(n.r));
   }
   function hasNeg(n) {
     if (n.t === 'num') return n.v < 0;
+    if (n.t === 'pow') return n.b < 0;
+    if (n.t === 'negpow') return true;
+    if (n.t === 'sqrt') return false;
     if (n.t === 'grp') return hasNeg(n.e);
     return hasNeg(n.l) || hasNeg(n.r);
   }
   function hasAdd(n) {
-    if (n.t === 'num') return false;
+    if (n.t === 'num' || n.t === 'pow' || n.t === 'negpow' || n.t === 'sqrt') return false;
     if (n.t === 'grp') return hasAdd(n.e);
     return isAdd(n.op) || hasAdd(n.l) || hasAdd(n.r);
+  }
+  function hasMul(n) {
+    if (n.t === 'num' || n.t === 'pow' || n.t === 'negpow' || n.t === 'sqrt') return false;
+    if (n.t === 'grp') return hasMul(n.e);
+    return !isAdd(n.op) || hasMul(n.l) || hasMul(n.r);
   }
 
   /* Render HTML para modo estudio */
@@ -286,6 +375,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (n.t === 'num') {
       var s = fmt(n.v);
       h = (n.v < 0 && !lead) ? '(' + s + ')' : s;
+    } else if (n.t === 'pow') {
+      h = (n.b < 0 ? '(' + fmt(n.b) + ')' : String(n.b)) + '<sup>' + n.exp + '</sup>';
+    } else if (n.t === 'negpow') {
+      var core = MINUS + n.b + '<sup>' + n.exp + '</sup>';
+      h = lead ? core : '(' + core + ')';
+    } else if (n.t === 'sqrt') {
+      h = '√' + n.v;
     } else if (n.t === 'grp') {
       h = '(' + Rn(n.e, true, hl, hc) + ')';
     } else {
@@ -302,6 +398,16 @@ document.addEventListener('DOMContentLoaded', function() {
       var s = fmt(n.v);
       return (n.v < 0 && !lead) ? '(' + s + ')' : s;
     }
+    if (n.t === 'pow') {
+      return (n.b < 0 ? '(' + fmt(n.b) + ')' : String(n.b)) + toSup(n.exp);
+    }
+    if (n.t === 'negpow') {
+      var core = MINUS + n.b + toSup(n.exp);
+      return lead ? core : '(' + core + ')';
+    }
+    if (n.t === 'sqrt') {
+      return '√' + n.v;
+    }
     if (n.t === 'grp') {
       return '(' + RnPlain(n.e, true) + ')';
     }
@@ -311,12 +417,18 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function firstInnerGroup(n) {
-    if (n.t === 'num') return null;
+    if (n.t === 'num' || n.t === 'pow' || n.t === 'negpow' || n.t === 'sqrt') return null;
     if (n.t === 'grp') return firstInnerGroup(n.e) || n;
     return firstInnerGroup(n.l) || firstInnerGroup(n.r);
   }
-  function collect(n, list) {
+  function collectUnaries(n, list) {
     if (n.t === 'grp' || n.t === 'num') return;
+    if (n.t === 'pow' || n.t === 'negpow' || n.t === 'sqrt') { list.push(n); return; }
+    collectUnaries(n.l, list);
+    collectUnaries(n.r, list);
+  }
+  function collect(n, list) {
+    if (n.t === 'grp' || n.t === 'num' || n.t === 'pow' || n.t === 'negpow' || n.t === 'sqrt') return;
     collect(n.l, list);
     collect(n.r, list);
     if (n.l.t === 'num' && n.r.t === 'num') list.push(n);
@@ -339,6 +451,31 @@ document.addEventListener('DOMContentLoaded', function() {
     return n;
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function describeUnary(u, inGroup, scope) {
+    var val = evalN(u);
+    var base = '', detail = '';
+    if (u.t === 'pow') {
+      var bStr = u.b < 0 ? '(' + fmt(u.b) + ')' : String(u.b);
+      base = 'calculamos la potencia ' + bStr + toSup(u.exp) + ' = ' + fmt(val) + '.';
+      if (u.b < 0) {
+        var isEven = (u.exp % 2 === 0);
+        detail = 'Base negativa (' + fmt(u.b) + ') y exponente ' + (isEven ? 'par (' + u.exp + '): el resultado es positivo.' : 'impar (' + u.exp + '): el resultado es negativo.');
+      } else {
+        detail = 'Multiplicamos ' + u.b + ' por sí mismo ' + u.exp + ' veces.';
+      }
+    } else if (u.t === 'negpow') {
+      base = 'calculamos ' + MINUS + u.b + toSup(u.exp) + ' = ' + fmt(val) + '.';
+      detail = 'Sin paréntesis, el exponente ' + u.exp + ' solo afecta al ' + u.b + ' (' + u.b + toSup(u.exp) + ' = ' + Math.pow(u.b, u.exp) + ') y el signo menos va delante: ' + fmt(val) + '.';
+    } else {
+      base = 'calculamos la raíz cuadrada √' + u.v + ' = ' + val + '.';
+      detail = 'Buscamos el número positivo que multiplicado por sí mismo da ' + u.v + ': ' + val + ' · ' + val + ' = ' + u.v + '.';
+    }
+    if (hasMul(scope) || hasAdd(scope)) {
+      detail = 'Las potencias y raíces se calculan antes que multiplicaciones, divisiones, sumas y restas. ' + detail;
+    }
+    return { text: inGroup ? 'Dentro del paréntesis, ' + base : cap(base), detail: detail };
+  }
 
   function describe(t, inGroup, scope) {
     var a = t.l.v, b = t.r.v, op = t.op, abs = Math.abs;
@@ -386,6 +523,18 @@ document.addEventListener('DOMContentLoaded', function() {
     while (cur.t !== 'num' && guard++ < 40) {
       var g = firstInnerGroup(cur);
       var scope = g ? g.e : cur;
+      var unaries = [];
+      collectUnaries(scope, unaries);
+      if (unaries.length > 0) {
+        var u = unaries[0];
+        var uInfo = describeUnary(u, !!g, scope);
+        var nextU = clone(cur);
+        var nnU = num(evalN(u));
+        cur = collapse(replace(nextU, u.id, nnU));
+        steps.push({ targetId: u.id, resultId: nnU.id, text: uInfo.text, detail: uInfo.detail });
+        states.push(clone(cur));
+        continue;
+      }
       var cand = [];
       collect(scope, cand);
       var t = null;
@@ -426,6 +575,21 @@ document.addEventListener('DOMContentLoaded', function() {
     return { r: r, ri: ri, nz: nz, pick: pick, sgn: sgn };
   }
   function tNum(X) { return num(X.nz(-12, 12)); }
+  function tPowOrSqrt(X) {
+    var mode = X.ri(0, 3);
+    if (mode === 0) {
+      var b = X.sgn() * X.ri(2, 5);
+      var exp = Math.abs(b) <= 3 ? X.ri(2, 3) : 2;
+      return powNode(b, exp);
+    }
+    if (mode === 1) {
+      var b2 = X.ri(2, 5);
+      var exp2 = b2 <= 3 ? X.ri(2, 3) : 2;
+      return negPowNode(b2, exp2);
+    }
+    var sq = X.pick([4, 9, 16, 25, 36, 49, 64, 81, 100]);
+    return sqrtNode(sq);
+  }
   function tMul(X) {
     if (X.r() < 0.5) return bin('*', num(X.sgn() * X.ri(2, 9)), num(X.sgn() * X.ri(2, 9)));
     var d = X.sgn() * X.ri(2, 9), q = X.sgn() * X.ri(2, 9);
@@ -444,6 +608,20 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     return grp(bin('+', num(3), num(-8)));
   }
+  function tPowMul(X) {
+    var u = tPowOrSqrt(X);
+    var uv = evalN(u);
+    if (X.r() < 0.65) {
+      var k = X.sgn() * X.ri(2, 4);
+      return X.r() < 0.5 ? bin('*', num(k), u) : bin('*', u, num(k));
+    }
+    var divisors = [2, 3, 4, 5].filter(function(d) { return uv % d === 0; });
+    if (divisors.length > 0) {
+      var d = X.sgn() * X.pick(divisors);
+      return bin('/', u, num(d));
+    }
+    return u;
+  }
   function fold(X, terms) {
     var acc = terms[0];
     for (var i = 1; i < terms.length; i++) acc = bin(X.pick(['+', '-']), acc, terms[i]);
@@ -457,17 +635,37 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     if (level === 2) return fold(X, [tNum(X), tNum(X), tNum(X)]);
     if (level === 3) return tMul(X);
-    var n = X.r() < (level === 4 ? 0.35 : 0.6) ? 2 : 3;
-    var terms = [];
     if (level === 4) {
-      var m = (n === 3 && X.r() < 0.3) ? 2 : 1, pos = [];
-      while (pos.length < m) { var p = X.ri(0, n - 1); if (pos.indexOf(p) === -1) pos.push(p); }
-      for (var i = 0; i < n; i++) terms.push(pos.indexOf(i) !== -1 ? tMul(X) : tNum(X));
-    } else {
-      var p2 = X.ri(0, n - 1);
-      for (var j = 0; j < n; j++) terms.push(j === p2 ? tGrp(X) : ((n === 3 && X.r() < 0.3) ? tMul(X) : tNum(X)));
+      var n4 = X.r() < 0.35 ? 2 : 3;
+      var m = (n4 === 3 && X.r() < 0.3) ? 2 : 1, pos = [];
+      while (pos.length < m) { var p = X.ri(0, n4 - 1); if (pos.indexOf(p) === -1) pos.push(p); }
+      var terms4 = [];
+      for (var i = 0; i < n4; i++) terms4.push(pos.indexOf(i) !== -1 ? tMul(X) : tNum(X));
+      return fold(X, terms4);
     }
-    return fold(X, terms);
+    if (level === 5) {
+      var n5 = X.r() < 0.6 ? 2 : 3;
+      var p2 = X.ri(0, n5 - 1);
+      var terms5 = [];
+      for (var j = 0; j < n5; j++) terms5.push(j === p2 ? tGrp(X) : ((n5 === 3 && X.r() < 0.3) ? tMul(X) : tNum(X)));
+      return fold(X, terms5);
+    }
+    // Nivel 6: Operaciones combinadas con potencias y raíces sencillas (Nivel examen)
+    var terms6 = [];
+    var pattern = X.ri(0, 2);
+    if (pattern === 0) {
+      terms6 = [tPowMul(X), tGrp(X), tNum(X)];
+    } else if (pattern === 1) {
+      terms6 = [tPowOrSqrt(X), tMul(X), tPowOrSqrt(X)];
+    } else {
+      terms6 = [tGrp(X), tPowMul(X)];
+    }
+    // Mezclar orden de los sumandos/restandos
+    for (var sIdx = terms6.length - 1; sIdx > 0; sIdx--) {
+      var rIdx = X.ri(0, sIdx);
+      var tmpT = terms6[sIdx]; terms6[sIdx] = terms6[rIdx]; terms6[rIdx] = tmpT;
+    }
+    return fold(X, terms6);
   }
   function genExercise(level, seed) {
     var X = makeRng(seed * 7 + level);
@@ -485,153 +683,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
   /* =========================================================
-     BANCO DE PREGUNTAS TIPO TEST PARA NIVEL 6 (NÚMEROS ENTEROS · 1.º ESO)
-     ========================================================= */
-  var STUDY_MCQ_ENT = [
-    {
-      q: "¿Qué representa el valor absoluto de un número entero, escrito |a|?",
-      opts: [
-        "La distancia de ese número al 0 en la recta numérica, por lo que siempre es positivo o cero.",
-        "El mismo número pero cambiado de signo.",
-        "Siempre un número entero negativo.",
-        "El resultado de dividir el número entre 2."
-      ],
-      ans: 0,
-      exp: "El valor absoluto mide la distancia al cero en la recta numérica: por ejemplo, |−7| = 7 y |+7| = 7."
-    },
-    {
-      q: "¿Cuál de las siguientes desigualdades entre números enteros es verdadera?",
-      opts: [
-        "−8 < −3",
-        "−2 < −9",
-        "0 < −4",
-        "−5 > +1"
-      ],
-      ans: 0,
-      exp: "En la recta numérica, cuanto más a la izquierda está un número negativo, menor es: −8 está a la izquierda de −3, luego −8 < −3."
-    },
-    {
-      q: "¿Cuál es el opuesto del opuesto de −6, es decir, Op(Op(−6))?",
-      opts: [
-        "−6",
-        "+6",
-        "0",
-        "−12"
-      ],
-      ans: 0,
-      exp: "El opuesto de −6 es +6, y el opuesto de +6 vuelve a ser −6."
-    },
-    {
-      q: "Si sumamos dos números enteros negativos, por ejemplo (−5) + (−9), ¿qué obtenemos?",
-      opts: [
-        "Otro número entero negativo (−14), porque sumamos sus valores absolutos y conservamos el signo menos.",
-        "Un número positivo (+14), porque menos por menos es más.",
-        "Un número positivo (+4).",
-        "Siempre cero."
-      ],
-      ans: 0,
-      exp: "Al sumar enteros del mismo signo se suman sus valores absolutos (5 + 9 = 14) y se deja el signo común (−14)."
-    },
-    {
-      q: "Al sumar dos números enteros de distinto signo, como (+4) + (−11), ¿qué signo tiene el resultado?",
-      opts: [
-        "El signo del sumando con mayor valor absoluto: como |−11| > |+4|, el resultado es negativo (−7).",
-        "Siempre positivo (+7).",
-        "Siempre negativo, sin importar los números.",
-        "El signo del número que aparece primero (+7)."
-      ],
-      ans: 0,
-      exp: "Para sumar enteros de distinto signo se restan sus valores absolutos (11 − 4 = 7) y se pone el signo del que tiene mayor valor absoluto (−7)."
-    },
-    {
-      q: "Si multiplicamos o dividimos dos números enteros negativos, ¿qué signo tiene el resultado?",
-      opts: [
-        "Positivo (+), según la regla de los signos (− · − = + y − : − = +).",
-        "Negativo (−), porque ambos factores son negativos.",
-        "Depende de cuál de los dos sea mayor en valor absoluto.",
-        "Siempre da 0."
-      ],
-      ans: 0,
-      exp: "En multiplicación y división de enteros, signos iguales dan resultado positivo (− · − = +) y signos distintos dan resultado negativo."
-    },
-    {
-      q: "¿Cuánto vale el producto (−1) · (−1) · (−1) · (−1) · (−1) (cinco factores iguales a −1)?",
-      opts: [
-        "−1, porque hay un número impar de factores negativos.",
-        "+1, porque menos por menos es más.",
-        "−5",
-        "+5"
-      ],
-      ans: 0,
-      exp: "Cada pareja de signos negativos da positivo (+1), y al haber un número impar de factores negativos (5), el producto final es −1."
-    },
-    {
-      q: "Al quitar un paréntesis precedido de un signo menos, como en 10 − (3 − 8), ¿qué ocurre con los signos de dentro?",
-      opts: [
-        "Cambian todos los signos interiores: queda 10 − 3 + 8 = 15.",
-        "Se mantienen iguales: queda 10 − 3 − 8 = −1.",
-        "Solo cambia el signo del primer número del paréntesis.",
-        "Se multiplican los dos números de dentro."
-      ],
-      ans: 0,
-      exp: "Un signo menos delante de un paréntesis equivale a multiplicar por −1, por lo que cambia el signo de todos los términos de su interior."
-    },
-    {
-      q: "En la expresión combinada 12 − 4 · (−2), ¿qué operación debe realizarse en primer lugar?",
-      opts: [
-        "La multiplicación 4 · (−2), porque tiene prioridad sobre la resta.",
-        "La resta 12 − 4, porque está más a la izquierda.",
-        "Cualquiera de las dos, porque dan el mismo resultado.",
-        "Cambiar el signo del 12."
-      ],
-      ans: 0,
-      exp: "Por jerarquía de operaciones, multiplicaciones y divisiones se calculan antes que sumas y restas: 12 − (−8) = 12 + 8 = 20."
-    },
-    {
-      q: "En la expresión 24 : (−6) · 2, donde solo hay división y multiplicación seguidas, ¿en qué orden se opera?",
-      opts: [
-        "De izquierda a derecha: primero 24 : (−6) = −4, y después (−4) · 2 = −8.",
-        "Siempre la multiplicación antes que la división: (−6) · 2 = −12 y luego 24 : (−12) = −2.",
-        "Primero los números positivos y luego los negativos.",
-        "El orden no altera el resultado."
-      ],
-      ans: 0,
-      exp: "Multiplicaciones y divisiones tienen el mismo nivel de prioridad, así que cuando aparecen seguidas sin paréntesis se resuelven de izquierda a derecha."
-    },
-    {
-      q: "Un ascensor está en el sótano −2, sube 7 plantas y luego baja 6 plantas. ¿En qué planta termina?",
-      opts: [
-        "En la planta −1, porque −2 + 7 − 6 = −1.",
-        "En la planta +1, porque −2 + 7 − 6 = +1.",
-        "En la planta −3.",
-        "En la planta 0."
-      ],
-      ans: 0,
-      exp: "Partiendo de −2: al subir 7 llega a −2 + 7 = +5, y al bajar 6 queda en +5 − 6 = −1."
-    },
-    {
-      q: "¿Qué temperatura hay si a las 6:00 marcaba −4 °C y a mediodía ha subido 11 °C?",
-      opts: [
-        "+7 °C",
-        "−7 °C",
-        "+15 °C",
-        "−15 °C"
-      ],
-      ans: 0,
-      exp: "Subir 11 grados significa sumar +11: (−4) + 11 = +7 °C."
-    }
-  ];
-
-  /* =========================================================
      LÓGICA DE MODO ESTUDIO
      ========================================================= */
   var LEVELS = [
     'Suma y resta de dos números',
     'Suma y resta de tres números',
     'Multiplicar y dividir (regla de los signos)',
-    'Operaciones combinadas',
-    'Combinadas con paréntesis',
-    'Teoría y conceptos clave (Tipo test · 12 preguntas)'
+    'Operaciones combinadas (Nivel inicial)',
+    'Operaciones combinadas (Nivel examen)',
+    'Operaciones combinadas con potencias y raíces (Nivel examen)'
   ];
   function $(id) { return document.getElementById(id); }
   var rowsEl = $('rows'), dotsEl = $('dots');
@@ -647,67 +707,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function randSeed() { return 10000 + Math.floor(Math.random() * 89999); }
 
-  var mcqProb = null;
-  var selectedStudyMcq = null;
-  var LETTERS_ENT = ['A', 'B', 'C', 'D'];
-
-  function renderStudyMcqOptions() {
-    selectedStudyMcq = null;
-    var cont = $('studyMcqOptions');
-    cont.innerHTML = '';
-    if (!mcqProb) return;
-    mcqProb.opts.forEach(function(opt, idx) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'mcq-opt';
-      btn.innerHTML = '<span class="mcq-letter">' + LETTERS_ENT[idx] + '</span><span>' + opt.text + '</span>';
-      btn.addEventListener('click', function() {
-        selectedStudyMcq = idx;
-        Array.prototype.forEach.call(cont.children, function(c, j) {
-          c.classList.toggle('selected', j === idx);
-        });
-      });
-      cont.appendChild(btn);
-    });
-  }
-
   function load(l, s) {
     level = l; seed = s; sel.value = l;
     si = 0; tries = 0; scored = false;
     $('seedv').textContent = seed;
 
-    if (level === 6) {
-      var idx = Math.abs(seed * 17 + 5) % STUDY_MCQ_ENT.length;
-      var item = STUDY_MCQ_ENT[idx];
-      var indexed = item.opts.map(function(txt, i) { return { text: txt, isCorrect: i === item.ans }; });
-      var r = (seed * 9301 + 49297) % 233280;
-      for (var k = indexed.length - 1; k > 0; k--) {
-        r = (r * 9301 + 49297) % 233280;
-        var j = r % (k + 1);
-        var tmp = indexed[k]; indexed[k] = indexed[j]; indexed[j] = tmp;
-      }
-      mcqProb = { qIdx: idx, q: item.q, opts: indexed, exp: item.exp };
-      steps = [{ text: 'Análisis', detail: '' }, { text: 'Solución', detail: item.exp }];
-      $('numInputWrap').classList.add('hidden');
-      $('mcqStudyWrap').classList.remove('hidden');
-      $('ansLabel').textContent = 'Selecciona la única opción verdadera:';
-      renderStudyMcqOptions();
-    } else {
-      mcqProb = null;
-      expr = genExercise(level, seed);
-      var sol = solve(expr);
-      states = sol.states; steps = sol.steps; result = evalN(expr);
-      $('numInputWrap').classList.remove('hidden');
-      $('mcqStudyWrap').classList.add('hidden');
-      $('ansLabel').textContent = '¿Cuánto da? Escribe el resultado:';
-    }
+    expr = genExercise(level, seed);
+    var sol = solve(expr);
+    states = sol.states; steps = sol.steps; result = evalN(expr);
+    $('numInputWrap').classList.remove('hidden');
+    $('mcqStudyWrap').classList.add('hidden');
+    $('ansLabel').textContent = '¿Cuánto da? Escribe el resultado:';
 
     dotsEl.innerHTML = '';
     steps.forEach(function (_, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', 'Ir al paso ' + (i + 1));
-      b.addEventListener('click', function () { si = level === 6 ? i : i + 1; show(); });
+      b.addEventListener('click', function () { si = i + 1; show(); });
       dotsEl.appendChild(b);
     });
     $('ans').value = ''; $('fb').textContent = ''; $('fb').className = 'fb';
@@ -718,39 +735,6 @@ document.addEventListener('DOMContentLoaded', function() {
   function show() {
     var n = steps.length;
     if (trying) si = 0;
-    if (level === 6 && mcqProb) {
-      var correctIdx = 0;
-      mcqProb.opts.forEach(function(o, i) { if (o.isCorrect) correctIdx = i; });
-      var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">Cuestión teórica (' + (mcqProb.qIdx + 1) + ' de ' + STUDY_MCQ_ENT.length + ')</span></div>';
-      if (trying) {
-        rowsEl.innerHTML = headerHtml + '<div class="mcq-box" style="margin:0;"><p class="mcq-question" style="margin:0;">' + mcqProb.q + '</p></div>';
-        $('no').textContent = 'Ahora te toca';
-        $('txt').textContent = 'Lee las 4 opciones, marca la correcta y pulsa «Comprobar respuesta».';
-        var d0 = $('det'); d0.textContent = ''; d0.hidden = true;
-      } else {
-        var h = '<div class="mcq-box" style="margin:0;"><p class="mcq-question">' + mcqProb.q + '</p><div class="mcq-options">';
-        mcqProb.opts.forEach(function(o, i) {
-          var st = (si === 1) ? (o.isCorrect ? 'border-color:var(--pri);background:rgba(23,105,90,.14);font-weight:700;' : 'opacity:.55;') : '';
-          h += '<div class="mcq-opt" style="cursor:default;' + st + '"><span class="mcq-letter"' + (si === 1 && o.isCorrect ? ' style="background:var(--pri);color:var(--pri-ink);border-color:var(--pri);"' : '') + '>' + LETTERS_ENT[i] + '</span><span>' + o.text + (si === 1 && o.isCorrect ? ' ✔' : '') + '</span></div>';
-        });
-        h += '</div>';
-        if (si === 1) h += '<div class="summary-callout" style="margin-top:12px;"><strong>Explicación:</strong> ' + mcqProb.exp + '</div>';
-        h += '</div>';
-        rowsEl.innerHTML = headerHtml + h;
-        $('no').textContent = 'Paso ' + (si + 1) + ' de 2';
-        $('txt').textContent = si === 0
-          ? 'Lee el enunciado y analiza cada afirmación (o pulsa «Ahora hazlo tú» para responder).'
-          : 'La respuesta correcta es la opción ' + LETTERS_ENT[correctIdx] + ': «' + mcqProb.opts[correctIdx].text + '».';
-        var d1 = $('det'); d1.textContent = mcqProb.exp; d1.hidden = !(detail && si === 1);
-      }
-      $('more').textContent = detail ? 'Ocultar el detalle' : 'Quiero más detalle';
-      var db = dotsEl.children;
-      for (var m = 0; m < db.length; m++) db[m].className = (m === si) ? 'on' : (m < si ? 'done' : '');
-      $('bPrev').disabled = si === 0;
-      $('bNext').disabled = si === 1;
-      $('btnTry').textContent = trying ? 'Ver la resolución' : 'Ahora hazlo tú';
-      return;
-    }
 
     rowsEl.innerHTML = '';
     for (var r = 0; r <= si; r++) {
@@ -765,11 +749,11 @@ document.addEventListener('DOMContentLoaded', function() {
     var no, txt, det = '';
     if (trying) {
       no = 'Ahora te toca';
-      txt = 'Resuelve la expresión tú solo. Recuerda el orden: paréntesis, después multiplicaciones y divisiones, y por último sumas y restas de izquierda a derecha.';
+      txt = 'Resuelve la expresión tú solo. Recuerda el orden: paréntesis, potencias y raíces, multiplicaciones y divisiones, y por último sumas y restas de izquierda a derecha.';
     } else if (si === 0) {
       no = 'Inicio · Ejercicio preparado';
       txt = 'Observa la expresión matemática de la derecha. Pulsa ▶ para dar el primer paso de la resolución.';
-      det = 'Orden de las operaciones: 1.º paréntesis, 2.º multiplicaciones y divisiones, 3.º sumas y restas (de izquierda a derecha).';
+      det = 'Orden de las operaciones: 1.º paréntesis, 2.º potencias y raíces, 3.º multiplicaciones y divisiones, 4.º sumas y restas (de izquierda a derecha).';
     } else {
       no = 'Paso ' + si + ' de ' + n;
       txt = steps[si - 1].text;
@@ -787,7 +771,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $('btnTry').textContent = trying ? 'Ver la resolución' : 'Ahora hazlo tú';
   }
 
-  $('bNext').addEventListener('click', function () { var maxS = (level === 6) ? 1 : steps.length; if (si < maxS) si++; show(); });
+  $('bNext').addEventListener('click', function () { if (si < steps.length) si++; show(); });
   $('bPrev').addEventListener('click', function () { if (si > 0) si--; show(); });
   $('bReset').addEventListener('click', function () { si = 0; show(); });
   $('more').addEventListener('click', function () { detail = !detail; show(); });
@@ -797,10 +781,10 @@ document.addEventListener('DOMContentLoaded', function() {
   function setTrying(on) {
     trying = on;
     document.body.classList.toggle('trying', on);
-    if (on) { si = 0; $('fb').textContent = ''; $('fb').className = 'fb'; $('ans').value = ''; if (level === 6) renderStudyMcqOptions(); }
+    if (on) { si = 0; $('fb').textContent = ''; $('fb').className = 'fb'; $('ans').value = ''; }
     updScore();
     show();
-    if (on && level !== 6) $('ans').focus();
+    if (on) $('ans').focus();
   }
   function updScore() {
     var s = $('score');
@@ -834,25 +818,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   
-  $('giveupMcqStudy').addEventListener('click', function() { $('btnTry').click(); });
-  $('checkMcqStudy').addEventListener('click', function() {
-    var fb = $('fb');
-    if (selectedStudyMcq === null) {
-      fb.textContent = 'Selecciona primero una de las cuatro opciones (A, B, C o D).';
-      fb.className = 'fb no';
-      return;
-    }
-    tries++;
-    var chosen = mcqProb.opts[selectedStudyMcq];
-    if (chosen.isCorrect) {
-      if (!scored) { scored = true; total++; if (tries === 1) right++; updScore(); }
-      fb.textContent = '¡Correcto! ' + mcqProb.exp;
-      fb.className = 'fb ok';
-    } else {
-      fb.textContent = 'No es correcta. ' + mcqProb.exp;
-      fb.className = 'fb no';
-    }
-  });
+
 
   $('check').addEventListener('click', check);
   $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
@@ -993,10 +959,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var now = new Date();
     exam.startTimeStr = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-    // Generar 15 operaciones combinadas: 7 de nivel 4 y 8 de nivel 5
+    // Generar 15 operaciones combinadas: 5 de nivel 4, 5 de nivel 5 y 5 de nivel 6
     var baseSeed = Date.now() % 100000;
     for (var i = 0; i < EXAM_TOTAL; i++) {
-      var lvl = i < 7 ? 4 : 5;
+      var lvl = i < 5 ? 4 : (i < 10 ? 5 : 6);
       var qExpr = genExercise(lvl, baseSeed + i * 37);
       var plainText = RnPlain(qExpr, true);
 
@@ -1136,7 +1102,7 @@ document.addEventListener('DOMContentLoaded', function() {
       hashVal = ((hashVal << 5) - hashVal) + rawCode.charCodeAt(c);
       hashVal |= 0;
     }
-    var verifyCode = 'ESO1-' + Math.abs(hashVal).toString(36).toUpperCase().slice(0, 6);
+    var verifyCode = 'ENT1-' + Math.abs(hashVal).toString(36).toUpperCase().slice(0, 6);
 
     $('repTimestamp').textContent = exam.startTimeStr;
     $('repStudentName').textContent = exam.student + ' (' + exam.course + ')';
