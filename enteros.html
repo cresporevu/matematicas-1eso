@@ -793,8 +793,10 @@ document.addEventListener('DOMContentLoaded', function() {
       no = 'Ahora te toca';
       txt = 'Resuelve la expresión tú solo. Recuerda el orden: paréntesis, potencias y raíces, multiplicaciones y divisiones, y por último sumas y restas de izquierda a derecha.';
     } else if (si === 0) {
-      no = 'Inicio · Ejercicio preparado';
-      txt = 'Observa la expresión matemática de la derecha. Pulsa ▶ para dar el primer paso de la resolución.';
+      no = 'Enunciado';
+      txt = (level >= 4)
+        ? 'Calcula la operación combinada y exprésala como un número entero.'
+        : 'Calcula la operación y exprésala como un número entero.';
       det = 'Orden de las operaciones: 1.º paréntesis, 2.º potencias y raíces, 3.º multiplicaciones y divisiones, 4.º sumas y restas (de izquierda a derecha).';
     } else {
       no = 'Paso ' + si + ' de ' + n;
