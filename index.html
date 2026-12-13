@@ -13,6 +13,9 @@
     <h1>Matemáticas · 1.º ESO</h1>
     <p>Portal de estudio paso a paso, práctica y evaluación</p>
   </div>
+  <div class="actions">
+    <button class="pill" type="button" id="btnContact">Contacto</button>
+  </div>
 </header>
 
 <main class="portal-wrap">
@@ -139,15 +142,39 @@
   </span>
 </footer>
 
+<!-- Tarjeta emergente de contacto (sin mailto) -->
+<div id="contactModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:100;padding:16px;">
+  <div style="background:var(--card);border:2px solid var(--pri);border-radius:18px;padding:22px 24px;max-width:400px;width:100%;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.18);">
+    <span class="exam-badge">CONTACTO DOCENTE</span>
+    <h3 style="margin:12px 0 6px;font-family:var(--math);">Héctor Crespo Revuelta</h3>
+    <p style="margin:0 0 14px;color:var(--mut);font-size:.94rem;">Departamento de Matemáticas · IES La Isleta</p>
+    <div id="contactEmailBox" style="padding:10px 14px;background:var(--bg);border:2px dashed var(--pri);border-radius:12px;font-weight:800;font-size:1.05rem;user-select:all;"></div>
+    <p id="contactCopiedMsg" style="margin:8px 0 16px;font-size:.86rem;color:var(--pri);font-weight:700;">✔ Copiado al portapapeles</p>
+    <button class="btn" type="button" id="btnCloseContact" style="margin:0 auto;">Cerrar</button>
+  </div>
+</div>
+
 <script>
 document.getElementById('btnContact').addEventListener('click', function () {
   var email = 'hcrerev@gobiernodecanarias.org';
+  document.getElementById('contactEmailBox').textContent = email;
+  document.getElementById('contactModal').classList.remove('hidden');
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(email).catch(function(){});
+    navigator.clipboard.writeText(email).catch(function () {
+      document.getElementById('contactCopiedMsg').textContent = 'Selecciona el correo para copiarlo';
+    });
   }
-  alert('Correo de contacto copiado al portapapeles:\n\n' + email);
+});
+
+document.getElementById('btnCloseContact').addEventListener('click', function () {
+  document.getElementById('contactModal').classList.add('hidden');
+});
+
+document.getElementById('contactModal').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.add('hidden');
 });
 </script>
+
 </body>
 </html>
 
