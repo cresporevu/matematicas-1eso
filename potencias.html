@@ -96,7 +96,7 @@
     <div class="theory-grid">
       <div class="theory-box">
         <h3>1. Concepto de potencia</h3>
-        <p>Una <strong>potencia</strong> es una forma abreviada de escribir una multiplicación de factores iguales: <strong>a<sup>n</sup> = a · a · … · a</strong> (<em>n</em> veces).</p>
+        <p>Una <strong>potencia</strong> es una forma abreviada de escribir una multiplicación de factores iguales:<br><strong>a<sup>n</sup> = a · a · … · a</strong> (<em>n</em> veces).</p>
         <ul>
           <li><strong>Base (a):</strong> es el factor que se repite.</li>
           <li><strong>Exponente (n):</strong> indica cuántas veces se multiplica la base por sí misma.</li>
@@ -104,20 +104,15 @@
         <div class="theory-ex">
           2<sup>4</sup> = 2 · 2 · 2 · 2 = <strong>16</strong> &nbsp;(se lee «2 elevado a la cuarta»)
         </div>
+        <div class="theory-warn">
+          <strong>¡Recuerda!</strong> Cuando un número aparece sin exponente (<strong>a</strong>), es como si tuviera exponente <strong>1</strong> (<strong>a = a<sup>1</sup></strong>). Esto es muy importante para sumar o restar exponentes al operar (por ejemplo: 2<sup>5</sup> · 2 = 2<sup>5</sup> · 2<sup>1</sup> = 2<sup>6</sup>).
+        </div>
       </div>
 
       <div class="theory-box">
         <h3>2. Propiedades de las potencias</h3>
         <ul>
           <li>
-            <strong>Exponente 1:</strong> todo número elevado a 1 es igual a la propia base → <strong>a<sup>1</sup> = a</strong>
-            <div class="theory-ex">Ejemplo: 7<sup>1</sup> = <strong>7</strong></div>
-          </li>
-          <li style="margin-top:8px;">
-            <strong>Exponente 0:</strong> todo número distinto de 0 elevado a 0 vale 1 → <strong>a<sup>0</sup> = 1</strong>
-            <div class="theory-ex">Ejemplo: 9<sup>0</sup> = <strong>1</strong></div>
-          </li>
-          <li style="margin-top:8px;">
             <strong>Producto de potencias de la misma base:</strong> se deja la misma base y se <strong>suman</strong> los exponentes → <strong>a<sup>m</sup> · a<sup>n</sup> = a<sup>m + n</sup></strong>
             <div class="theory-ex">Ejemplo: 3<sup>2</sup> · 3<sup>4</sup> = 3<sup>2 + 4</sup> = <strong>3<sup>6</sup></strong></div>
           </li>
@@ -128,6 +123,14 @@
           <li style="margin-top:8px;">
             <strong>Potencia de una potencia:</strong> se deja la misma base y se <strong>multiplican</strong> los exponentes → <strong>(a<sup>m</sup>)<sup>n</sup> = a<sup>m · n</sup></strong>
             <div class="theory-ex">Ejemplo: (2<sup>3</sup>)<sup>4</sup> = 2<sup>3 · 4</sup> = <strong>2<sup>12</sup></strong></div>
+          </li>
+          <li style="margin-top:8px;">
+            <strong>Exponente 1:</strong> todo número elevado a 1 es igual a la propia base → <strong>a<sup>1</sup> = a</strong>
+            <div class="theory-ex">Ejemplo: 7<sup>1</sup> = <strong>7</strong></div>
+          </li>
+          <li style="margin-top:8px;">
+            <strong>Exponente 0:</strong> todo número distinto de 0 elevado a 0 vale 1 → <strong>a<sup>0</sup> = 1</strong>
+            <div class="theory-ex">Ejemplo: 9<sup>0</sup> = <strong>1</strong></div>
           </li>
         </ul>
       </div>
@@ -172,7 +175,7 @@
     <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Operaciones combinadas con potencias (15 ejercicios)</h2>
     <p style="color:var(--mut);margin:0 0 16px;">Lee atentamente las condiciones antes de comenzar:</p>
     <ul class="rules-list">
-      <li>Consta de <strong>15 operaciones combinadas con potencias</strong> en las que se aplican multiplicaciones y divisiones de potencias de la misma base, potencia de una potencia y paréntesis elevados a una potencia (expresando el resultado como una única potencia).</li>
+      <li>Consta de <strong>15 operaciones combinadas con potencias</strong> (5 sencillas y 10 con corchetes y varios paréntesis) en las que debes reducir toda la expresión a una única potencia.</li>
       <li><strong>No se puede volver atrás</strong> ni repetir una pregunta una vez enviada.</li>
       <li><strong>Control de seguridad activo:</strong> Si cambias de pestaña, minimizas la ventana o intentas hacer captura de pantalla, <strong>quedará registrado en el informe final</strong> (y si sales 2 veces en la misma pregunta, se anulará).</li>
     </ul>
@@ -298,20 +301,20 @@ document.addEventListener('DOMContentLoaded', function() {
   function factorPlain(b, e) { return e === 1 ? String(b) : b + toSup(e); }
 
   /* =========================================================
-     GENERADORES DE EJERCICIOS (2 NIVELES)
-     Nivel 1: Operaciones combinadas con potencias (producto, cociente,
-              potencia de potencia y paréntesis elevados a una potencia;
-              SIN sumas ni restas de potencias)
-     Nivel 2: Raíces cuadradas exactas y no exactas
+     GENERADORES DE EJERCICIOS (3 NIVELES)
+     Nivel 1: Operaciones combinadas con potencias (sencillas)
+     Nivel 2: Operaciones combinadas con potencias (con corchetes y paréntesis)
+     Nivel 3: Raíces cuadradas exactas y no exactas
      ========================================================= */
   function buildExercise(level, seed) {
     var r = mulberry(seed * 17 + level * 31);
     function ri(min, max) { return Math.floor(r() * (max - min + 1)) + min; }
     function pk(arr) { return arr[Math.floor(r() * arr.length)]; }
 
+    /* ----- NIVEL 1: Operaciones combinadas sencillas ----- */
     if (level === 1) {
-      var b = ri(2, 9);
-      var tpl = ri(1, 5);
+      var b = pk([2, 3, 4, 5, 6, 7, 10]);
+      var tpl = ri(1, 4);
 
       if (tpl === 1) {
         // (b^e1 * b^e2)^p : b^e3
@@ -444,93 +447,228 @@ document.addEventListener('DOMContentLoaded', function() {
         };
       }
 
-      if (tpl === 4) {
-        // (b^e1 * b^e2) : (b^p1)^p2
-        var p1_4 = ri(2, 3), p2_4 = ri(2, 3), prodB4 = p1_4 * p2_4;
-        var resE4 = ri(1, 5), sumA4 = prodB4 + resE4;
-        var e1_4 = ri(2, sumA4 - 2), e2_4 = sumA4 - e1_4;
+      // tpl === 4: (b^e1 * b^e2) : (b^p1)^p2
+      var p1_4 = ri(2, 3), p2_4 = ri(2, 3), prodB4 = p1_4 * p2_4;
+      var resE4 = ri(1, 5), sumA4 = prodB4 + resE4;
+      var e1_4 = ri(2, sumA4 - 2), e2_4 = sumA4 - e1_4;
 
-        var exprPlain4 = '(' + b + toSup(e1_4) + ' · ' + b + toSup(e2_4) + ') : (' + b + toSup(p1_4) + ')' + toSup(p2_4);
-        return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlain4,
-          plainExpr: exprPlain4,
-          ansType: 'pow',
-          expectedBase: b,
-          expectedExp: resE4,
-          expectedDisplay: b + toSup(resE4),
-          steps: [
-            {
-              prefix: '',
-              html: '(' + powHtml(b, e1_4) + ' · ' + powHtml(b, e2_4) + ') : (' + powHtml(b, p1_4) + ')<sup>' + p2_4 + '</sup>',
-              text: '1.º Resolvemos los dos paréntesis: en el primero sumamos exponentes (' + e1_4 + ' + ' + e2_4 + ' = ' + sumA4 + ') y en el segundo multiplicamos exponentes (' + p1_4 + ' · ' + p2_4 + ' = ' + prodB4 + ').',
-              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y (aᵐ)ⁿ = aᵐ·ⁿ'
-            },
-            {
-              prefix: '=',
-              html: '<span class="hl">' + powHtml(b, sumA4) + '</span> : <span class="hl">' + powHtml(b, prodB4) + '</span>',
-              text: '2.º Dividimos potencias de la misma base: dejamos la base ' + b + ' y restamos exponentes (' + sumA4 + ' − ' + prodB4 + ' = ' + resE4 + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
-            },
-            {
-              prefix: '=',
-              html: '<span class="res">' + powHtml(b, resE4) + '</span>',
-              text: 'Resultado final: ' + b + toSup(resE4) + ' (base ' + b + ' y exponente ' + resE4 + ').',
-              detail: 'Ejercicio completado.'
-            }
-          ]
-        };
-      }
-
-      // tpl === 5: b^e1 * (b^e2 * b^e3)^p : b^e4
-      var e2_5 = ri(1, 3), e3_5 = ri(2, 3), p5 = 2;
-      var sumIn5 = e2_5 + e3_5, prodIn5 = sumIn5 * p5;
-      var e1_5 = ri(2, 4), totMult5 = e1_5 + prodIn5;
-      var e4_5 = ri(3, totMult5 - 1), resE5 = totMult5 - e4_5;
-
-      var exprPlain5 = b + toSup(e1_5) + ' · (' + factorPlain(b, e2_5) + ' · ' + factorPlain(b, e3_5) + ')' + toSup(p5) + ' : ' + b + toSup(e4_5);
+      var exprPlain4 = '(' + b + toSup(e1_4) + ' · ' + b + toSup(e2_4) + ') : (' + b + toSup(p1_4) + ')' + toSup(p2_4);
       return {
-        canvasText: 'Reduce a una potencia:  ' + exprPlain5,
-        plainExpr: exprPlain5,
+        canvasText: 'Reduce a una potencia:  ' + exprPlain4,
+        plainExpr: exprPlain4,
         ansType: 'pow',
         expectedBase: b,
-        expectedExp: resE5,
-        expectedDisplay: b + toSup(resE5),
+        expectedExp: resE4,
+        expectedDisplay: b + toSup(resE4),
         steps: [
           {
             prefix: '',
-            html: powHtml(b, e1_5) + ' · (' + factorHtml(b, e2_5) + ' · ' + factorHtml(b, e3_5) + ')<sup>' + p5 + '</sup> : ' + powHtml(b, e4_5),
-            text: '1.º Resolvemos primero el paréntesis: multiplicamos potencias de la misma base sumando exponentes (' + e2_5 + ' + ' + e3_5 + ' = ' + sumIn5 + ').',
-            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+            html: '(' + powHtml(b, e1_4) + ' · ' + powHtml(b, e2_4) + ') : (' + powHtml(b, p1_4) + ')<sup>' + p2_4 + '</sup>',
+            text: '1.º Resolvemos los dos paréntesis: en el primero sumamos exponentes (' + e1_4 + ' + ' + e2_4 + ' = ' + sumA4 + ') y en el segundo multiplicamos exponentes (' + p1_4 + ' · ' + p2_4 + ' = ' + prodB4 + ').',
+            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y (aᵐ)ⁿ = aᵐ·ⁿ'
           },
           {
             prefix: '=',
-            html: powHtml(b, e1_5) + ' · (<span class="hl">' + powHtml(b, sumIn5) + '</span>)<sup>' + p5 + '</sup> : ' + powHtml(b, e4_5),
-            text: '2.º Calculamos la potencia de una potencia multiplicando exponentes (' + sumIn5 + ' · ' + p5 + ' = ' + prodIn5 + ').',
-            detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
-          },
-          {
-            prefix: '=',
-            html: powHtml(b, e1_5) + ' · <span class="hl">' + powHtml(b, prodIn5) + '</span> : ' + powHtml(b, e4_5),
-            text: '3.º Multiplicamos de izquierda a derecha sumando exponentes (' + e1_5 + ' + ' + prodIn5 + ' = ' + totMult5 + ').',
-            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
-          },
-          {
-            prefix: '=',
-            html: '<span class="hl">' + powHtml(b, totMult5) + '</span> : ' + powHtml(b, e4_5),
-            text: '4.º Dividimos restando exponentes (' + totMult5 + ' − ' + e4_5 + ' = ' + resE5 + ').',
+            html: '<span class="hl">' + powHtml(b, sumA4) + '</span> : <span class="hl">' + powHtml(b, prodB4) + '</span>',
+            text: '2.º Dividimos potencias de la misma base: dejamos la base ' + b + ' y restamos exponentes (' + sumA4 + ' − ' + prodB4 + ' = ' + resE4 + ').',
             detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           },
           {
             prefix: '=',
-            html: '<span class="res">' + powHtml(b, resE5) + '</span>',
-            text: 'Resultado final: ' + b + toSup(resE5) + ' (base ' + b + ' y exponente ' + resE5 + ').',
+            html: '<span class="res">' + powHtml(b, resE4) + '</span>',
+            text: 'Resultado final: ' + b + toSup(resE4) + ' (base ' + b + ' y exponente ' + resE4 + ').',
             detail: 'Ejercicio completado.'
           }
         ]
       };
     }
 
-    // Nivel 2: Calcular raíces cuadradas, exactas y no exactas (sin cadenas de iguales falsas)
+    /* ----- NIVEL 2: Operaciones combinadas más complicadas (corchetes y varios paréntesis, estilo foto) ----- */
+    if (level === 2) {
+      var bC = pk([2, 3, 5, 7, 10]);
+      var typeC = ri(1, 4);
+
+      if (typeC === 1) {
+        // Modelo a): (b^e1 * b^e2) : (b^e3 * b)
+        var e3_a = ri(3, 6);
+        var sumRight = e3_a + 1;
+        var resA = ri(1, 5);
+        var sumLeft = sumRight + resA;
+        var e1_a = ri(2, sumLeft - 2), e2_a = sumLeft - e1_a;
+
+        var exprPlainA = '(' + factorPlain(bC, e1_a) + ' · ' + factorPlain(bC, e2_a) + ') : (' + factorPlain(bC, e3_a) + ' · ' + bC + ')';
+        return {
+          canvasText: 'Reduce a una potencia:  ' + exprPlainA,
+          plainExpr: exprPlainA,
+          ansType: 'pow',
+          expectedBase: bC,
+          expectedExp: resA,
+          expectedDisplay: bC + toSup(resA),
+          steps: [
+            {
+              prefix: '',
+              html: '(' + factorHtml(bC, e1_a) + ' · ' + factorHtml(bC, e2_a) + ') : (' + factorHtml(bC, e3_a) + ' · ' + bC + ')',
+              text: '1.º Resolvemos los dos paréntesis sumando exponentes (recuerda que ' + bC + ' equivale a ' + bC + '¹): en el primero ' + e1_a + ' + ' + e2_a + ' = ' + sumLeft + ', y en el segundo ' + e3_a + ' + 1 = ' + sumRight + '.',
+              detail: 'Cuando un factor no lleva exponente escrito, su exponente es 1: ' + bC + ' = ' + bC + '¹.'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(bC, sumLeft) + '</span> : <span class="hl">' + powHtml(bC, sumRight) + '</span>',
+              text: '2.º Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + sumLeft + ' − ' + sumRight + ' = ' + resA + ').',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + powHtml(bC, resA) + '</span>',
+              text: 'Resultado final: ' + bC + toSup(resA) + ' (base ' + bC + ' y exponente ' + resA + ').',
+              detail: 'Ejercicio completado.'
+            }
+          ]
+        };
+      }
+
+      if (typeC === 2) {
+        // Modelo b): [(b^p1)^p2 * b^e3] : (b^e4 * b^e5)
+        var p1_b = ri(2, 3), p2_b = ri(2, 3), prodP_b = p1_b * p2_b;
+        var e3_b = ri(2, 5), bracketSum = prodP_b + e3_b;
+        var resB = ri(1, 4), rightSum = bracketSum - resB;
+        while (rightSum < 3) {
+          e3_b += 2;
+          bracketSum = prodP_b + e3_b;
+          rightSum = bracketSum - resB;
+        }
+        var e4_b = ri(2, rightSum - 1), e5_b = rightSum - e4_b;
+
+        var exprPlainB = '[(' + bC + toSup(p1_b) + ')' + toSup(p2_b) + ' · ' + bC + toSup(e3_b) + '] : (' + factorPlain(bC, e4_b) + ' · ' + factorPlain(bC, e5_b) + ')';
+        return {
+          canvasText: 'Reduce a una potencia:  ' + exprPlainB,
+          plainExpr: exprPlainB,
+          ansType: 'pow',
+          expectedBase: bC,
+          expectedExp: resB,
+          expectedDisplay: bC + toSup(resB),
+          steps: [
+            {
+              prefix: '',
+              html: '[(' + powHtml(bC, p1_b) + ')<sup>' + p2_b + '</sup> · ' + powHtml(bC, e3_b) + '] : (' + factorHtml(bC, e4_b) + ' · ' + factorHtml(bC, e5_b) + ')',
+              text: '1.º Dentro del corchete calculamos potencia de una potencia (' + p1_b + ' · ' + p2_b + ' = ' + prodP_b + '), y en el paréntesis de la derecha sumamos exponentes (' + e4_b + ' + ' + e5_b + ' = ' + rightSum + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ y aᵐ · aⁿ = aᵐ⁺ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '[<span class="hl">' + powHtml(bC, prodP_b) + '</span> · ' + powHtml(bC, e3_b) + '] : <span class="hl">' + powHtml(bC, rightSum) + '</span>',
+              text: '2.º Terminamos el corchete multiplicando potencias de la misma base: sumamos exponentes (' + prodP_b + ' + ' + e3_b + ' = ' + bracketSum + ').',
+              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(bC, bracketSum) + '</span> : ' + powHtml(bC, rightSum),
+              text: '3.º Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + bracketSum + ' − ' + rightSum + ' = ' + resB + ').',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + powHtml(bC, resB) + '</span>',
+              text: 'Resultado final: ' + bC + toSup(resB) + ' (base ' + bC + ' y exponente ' + resB + ').',
+              detail: 'Ejercicio completado.'
+            }
+          ]
+        };
+      }
+
+      if (typeC === 3) {
+        // Modelo c): [(b^p1)^p2 : b^e3] * b^e4
+        var p1_c = ri(2, 4), p2_c = ri(2, 3), prodP_c = p1_c * p2_c;
+        var e3_c = ri(2, prodP_c - 1), bracketDiff = prodP_c - e3_c;
+        var e4_c = ri(1, 5), resC = bracketDiff + e4_c;
+
+        var exprPlainC = '[(' + bC + toSup(p1_c) + ')' + toSup(p2_c) + ' : ' + bC + toSup(e3_c) + '] · ' + factorPlain(bC, e4_c);
+        return {
+          canvasText: 'Reduce a una potencia:  ' + exprPlainC,
+          plainExpr: exprPlainC,
+          ansType: 'pow',
+          expectedBase: bC,
+          expectedExp: resC,
+          expectedDisplay: bC + toSup(resC),
+          steps: [
+            {
+              prefix: '',
+              html: '[(' + powHtml(bC, p1_c) + ')<sup>' + p2_c + '</sup> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
+              text: '1.º Empezamos por el interior del corchete calculando potencia de una potencia: multiplicamos exponentes (' + p1_c + ' · ' + p2_c + ' = ' + prodP_c + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '[<span class="hl">' + powHtml(bC, prodP_c) + '</span> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
+              text: '2.º Resolvemos la división del corchete restando exponentes (' + prodP_c + ' − ' + e3_c + ' = ' + bracketDiff + ').',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="hl">' + powHtml(bC, bracketDiff) + '</span> · ' + factorHtml(bC, e4_c),
+              text: '3.º Multiplicamos potencias de la misma base sumando exponentes (' + bracketDiff + ' + ' + e4_c + ' = ' + resC + ').',
+              detail: e4_c === 1 ? 'Recuerda que ' + bC + ' tiene exponente 1 (' + bC + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+            },
+            {
+              prefix: '=',
+              html: '<span class="res">' + powHtml(bC, resC) + '</span>',
+              text: 'Resultado final: ' + bC + toSup(resC) + ' (base ' + bC + ' y exponente ' + resC + ').',
+              detail: 'Ejercicio completado.'
+            }
+          ]
+        };
+      }
+
+      // Modelo d): [(b^e1 : b^e2) * (b^e3)]^p : b^e4
+      var e2_d = ri(2, 5), diff_d = ri(2, 4), e1_d = e2_d + diff_d;
+      var e3_d = ri(2, 4), sumIn_d = diff_d + e3_d;
+      var p_d = ri(2, 3), powBr_d = sumIn_d * p_d;
+      var e4_d = ri(2, powBr_d - 2), resD = powBr_d - e4_d;
+
+      var exprPlainD = '[(' + bC + toSup(e1_d) + ' : ' + bC + toSup(e2_d) + ') · (' + bC + toSup(e3_d) + ')]' + toSup(p_d) + ' : ' + bC + toSup(e4_d);
+      return {
+        canvasText: 'Reduce a una potencia:  ' + exprPlainD,
+        plainExpr: exprPlainD,
+        ansType: 'pow',
+        expectedBase: bC,
+        expectedExp: resD,
+        expectedDisplay: bC + toSup(resD),
+        steps: [
+          {
+            prefix: '',
+            html: '[(' + powHtml(bC, e1_d) + ' : ' + powHtml(bC, e2_d) + ') · (' + powHtml(bC, e3_d) + ')]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            text: '1.º Resolvemos primero el paréntesis de la división dentro del corchete: restamos exponentes (' + e1_d + ' − ' + e2_d + ' = ' + diff_d + ').',
+            detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+          },
+          {
+            prefix: '=',
+            html: '[<span class="hl">' + powHtml(bC, diff_d) + '</span> · ' + powHtml(bC, e3_d) + ']<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            text: '2.º Multiplicamos dentro del corchete sumando exponentes (' + diff_d + ' + ' + e3_d + ' = ' + sumIn_d + ').',
+            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+          },
+          {
+            prefix: '=',
+            html: '[<span class="hl">' + powHtml(bC, sumIn_d) + '</span>]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            text: '3.º Elevamos el corchete a ' + p_d + ': multiplicamos los exponentes (' + sumIn_d + ' · ' + p_d + ' = ' + powBr_d + ').',
+            detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+          },
+          {
+            prefix: '=',
+            html: '<span class="hl">' + powHtml(bC, powBr_d) + '</span> : ' + powHtml(bC, e4_d),
+            text: '4.º Dividimos potencias de la misma base restando exponentes (' + powBr_d + ' − ' + e4_d + ' = ' + resD + ').',
+            detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+          },
+          {
+            prefix: '=',
+            html: '<span class="res">' + powHtml(bC, resD) + '</span>',
+            text: 'Resultado final: ' + bC + toSup(resD) + ' (base ' + bC + ' y exponente ' + resD + ').',
+            detail: 'Ejercicio completado.'
+          }
+        ]
+      };
+    }
+
+    /* ----- NIVEL 3: Raíces cuadradas exactas y no exactas ----- */
     var isExact = r() < 0.5;
     if (isExact) {
       var root = ri(1, 15), sq = root * root;
@@ -597,11 +735,12 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* =========================================================
-     NAVEGACIÓN DE VISTAS Y MODO ESTUDIO (2 NIVELES)
+     NAVEGACIÓN DE VISTAS Y MODO ESTUDIO (3 NIVELES)
      ========================================================= */
   var LEVELS = [
-    'Nivel 1 · Operaciones combinadas con potencias',
-    'Nivel 2 · Raíces cuadradas exactas y no exactas'
+    'Nivel 1 · Operaciones combinadas con potencias (sencillas)',
+    'Nivel 2 · Operaciones combinadas con corchetes y paréntesis',
+    'Nivel 3 · Raíces cuadradas exactas y no exactas'
   ];
 
   var sel = $('level');
@@ -736,7 +875,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var e = parseInt($('ansExp').value.trim(), 10);
     if (isNaN(b) || isNaN(e)) { $('fb').className = 'fb no'; $('fb').textContent = 'Escribe la base y el exponente.'; return; }
     if (b === state.ex.expectedBase && e === state.ex.expectedExp) handleCorrectStudy();
-    else handleWrongStudy('No es ' + b + toSup(e) + '. Revisa el orden de los paréntesis y las propiedades de la misma base.');
+    else handleWrongStudy('No es ' + b + toSup(e) + '. Revisa el orden de los paréntesis, corchetes y los factores con exponente 1.');
   });
 
   $('check').addEventListener('click', function() {
@@ -800,7 +939,7 @@ document.addEventListener('DOMContentLoaded', function() {
   $('btnCloseTheory').addEventListener('click', function() { showView('study'); });
 
   /* =========================================================
-     MODO EXAMEN (15 OPERACIONES COMBINADAS CON POTENCIAS · CANVAS)
+     MODO EXAMEN (15 PREGUNTAS: 5 SENCILLAS + 10 COMPLICADAS)
      ========================================================= */
   var EXAM_TOTAL = 15;
   var exam = {
@@ -837,7 +976,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ctx.textBaseline = 'middle';
     var fontSize = 31;
     ctx.font = '600 ' + fontSize + 'px Georgia, "Cambria Math", serif';
-    while (ctx.measureText(text).width > w - 40 && fontSize > 18) {
+    while (ctx.measureText(text).width > w - 40 && fontSize > 17) {
       fontSize -= 2;
       ctx.font = '600 ' + fontSize + 'px Georgia, "Cambria Math", serif';
     }
@@ -866,11 +1005,20 @@ document.addEventListener('DOMContentLoaded', function() {
   function generateExamQuestions() {
     var qs = [];
     var used = {};
+    // 5 sencillas (Nivel 1)
+    while (qs.length < 5) {
+      var ex1 = buildExercise(1, randSeed() + qs.length * 137);
+      if (!used[ex1.plainExpr]) {
+        used[ex1.plainExpr] = true;
+        qs.push(ex1);
+      }
+    }
+    // 10 complicadas (Nivel 2)
     while (qs.length < EXAM_TOTAL) {
-      var ex = buildExercise(1, randSeed() + qs.length * 137);
-      if (!used[ex.plainExpr]) {
-        used[ex.plainExpr] = true;
-        qs.push(ex);
+      var ex2 = buildExercise(2, randSeed() + qs.length * 193);
+      if (!used[ex2.plainExpr]) {
+        used[ex2.plainExpr] = true;
+        qs.push(ex2);
       }
     }
     return qs;
@@ -1002,7 +1150,7 @@ document.addEventListener('DOMContentLoaded', function() {
   try {
     var q = new URLSearchParams(location.search);
     var ql = parseInt(q.get('nivel'), 10), qs = parseInt(q.get('ej'), 10);
-    if (ql >= 1 && ql <= 2) l0 = ql;
+    if (ql >= 1 && ql <= 3) l0 = ql;
     if (qs > 0) s0 = qs;
   } catch (err) {}
   load(l0, s0);
