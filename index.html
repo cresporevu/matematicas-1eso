@@ -142,6 +142,15 @@
   </span>
 </footer>
 
+<script>
+document.getElementById('btnContact').addEventListener('click', function () {
+  var email = 'hcrerev@gobiernodecanarias.org';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(email).catch(function(){});
+  }
+  alert('Correo de contacto copiado al portapapeles:\n\n' + email);
+});
+</script>
 </body>
 </html>
 
