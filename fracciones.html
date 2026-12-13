@@ -837,6 +837,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Importante: si estaba dentro de un paréntesis único (grp), no colapsamos aún hasta simplificar,
         // o si colapsamos fuera del paréntesis, rawNode sigue visible para el siguiente paso.
         cur = collapseF(replaceF(nextRaw, t.id, rawNode));
+        descText = descText.charAt(0).toUpperCase() + descText.slice(1);
         steps.push({
           targetId: t.id,
           resultId: rawNode.id,
@@ -863,6 +864,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var directNode = fNode(simp.n, simp.d);
         var nextDirect = cloneF(cur);
         cur = collapseF(replaceF(nextDirect, t.id, directNode));
+        descText = descText.charAt(0).toUpperCase() + descText.slice(1);
         steps.push({
           targetId: t.id,
           resultId: directNode.id,
@@ -1607,6 +1609,9 @@ document.addEventListener('DOMContentLoaded', function() {
       det = steps[si].detail;
     }
 
+    if (txt && /^[a-záéíóúñ]/.test(txt)) {
+      txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+    }
     $('no').textContent = no;
     $('txt').innerHTML = txt;
     var d = $('det'); d.innerHTML = det; d.hidden = !(detail && det);
