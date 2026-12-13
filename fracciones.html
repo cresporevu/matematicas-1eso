@@ -55,7 +55,7 @@
   line-height: 1.45;
 }
 
-/* Tarjetas explicativas para el paso de común denominador (Nivel 5 - Opción B) */
+/* Tarjetas explicativas para el paso de común denominador */
 .mcm-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -274,14 +274,14 @@
       <div id="fracInputWrap" class="hidden">
         <div class="frac-input-box">
           <div class="vfrac-input">
-            <input id="ansNum" type="text" inputmode="numeric" autocomplete="off" placeholder="num" aria-label="Numerador">
+            <input id="ansNum" type="text" inputmode="text" autocomplete="off" placeholder="num" aria-label="Numerador">
             <div class="vfrac-bar-line"></div>
             <input id="ansDen" type="text" inputmode="numeric" autocomplete="off" placeholder="den" aria-label="Denominador">
           </div>
           <button class="btn" id="checkFrac" type="button">Comprobar</button>
           <button class="link" id="giveupFrac" type="button">Ver la resolución</button>
         </div>
-        <div class="input-mode-hint">Si el resultado es un número entero (por ejemplo 3), escribe 3 arriba y 1 abajo. Simplifica siempre hasta la irreducible.</div>
+        <div class="input-mode-hint">Si el resultado es un número entero (por ejemplo 3), escribe 3 arriba y 1 abajo. Si es negativo, pon el signo − en el numerador. Simplifica siempre hasta la irreducible.</div>
       </div>
 
       <!-- MODO C: Número mixto (Entero + Fracción propia) -->
@@ -296,15 +296,6 @@
           </div>
           <button class="btn" id="checkMix" type="button">Comprobar</button>
           <button class="link" id="giveupMix" type="button">Ver la resolución</button>
-        </div>
-      </div>
-
-      <!-- MODO D: Opciones tipo test para Nivel 8 -->
-      <div id="mcqStudyWrap" class="hidden">
-        <div class="mcq-options" id="studyMcqOptions" style="margin-bottom:12px;"></div>
-        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-          <button class="btn" id="checkMcqStudy" type="button">Comprobar respuesta</button>
-          <button class="link" id="giveupMcqStudy" type="button">Ver explicación</button>
         </div>
       </div>
 
@@ -455,19 +446,19 @@
   </div>
 </section>
 
-<!-- VISTA 2: MODO EXAMEN REAL (14 PREGUNTAS: 6 TEST + 8 PRÁCTICOS) -->
+<!-- VISTA 2: MODO EXAMEN REAL (15 EJERCICIOS: 5 DE NIVELES 1-3 + 10 COMBINADAS) -->
 <section class="exam-container hidden" id="examView">
   <div class="exam-card" id="examSetup">
     <div class="exam-header">
       <span class="exam-badge">EVALUACIÓN · 1.º ESO</span>
       <button class="link" id="btnBackToStudy" type="button">← Volver al modo estudio</button>
     </div>
-    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen de Fracciones</h2>
-    <p style="color:var(--mut);margin:0 0 16px;">Consta de <strong>14 preguntas</strong> (6 cuestiones teóricas tipo test y 8 ejercicios prácticos de simplificación, equivalencia, sumas/restas, productos/divisiones y operaciones combinadas):</p>
+    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen de Fracciones (15 ejercicios)</h2>
+    <p style="color:var(--mut);margin:0 0 16px;">Consta de <strong>15 ejercicios prácticos</strong> divididos en dos bloques:</p>
     <ul class="rules-list">
-      <li><strong>Parte 1 (6 preguntas tipo test):</strong> selecciona la única afirmación verdadera sobre fracciones propias/impropias, equivalencia, comparación y jerarquía.</li>
-      <li><strong>Parte 2 (8 ejercicios prácticos):</strong> escribe siempre las fracciones simplificadas hasta la <strong>fracción irreducible</strong>.</li>
-      <li><strong>No se puede volver atrás</strong> una vez enviada una pregunta. Si cambias de pestaña o ventana quedará registrado en el informe.</li>
+      <li><strong>Parte 1 (5 ejercicios de conceptos base):</strong> reducción a fracción irreducible, fracción de una cantidad y paso de fracción impropia a número mixto.</li>
+      <li><strong>Parte 2 (10 operaciones combinadas con fracciones):</strong> sumas, restas, multiplicaciones, divisiones y paréntesis combinados.</li>
+      <li>Escribe siempre las fracciones simplificadas hasta la <strong>fracción irreducible</strong>. <strong>No se puede volver atrás</strong> una vez enviada una pregunta.</li>
     </ul>
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px;">
       <div style="flex:1;min-width:240px;">
@@ -482,13 +473,13 @@
         </div>
       </div>
     </div>
-    <button class="btn" id="btnStartExam" type="button">Comenzar examen</button>
+    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 15 preguntas</button>
     <p class="fb no" id="setupError"></p>
   </div>
 
   <div class="exam-card hidden" id="examRunning">
     <div class="exam-header">
-      <span class="exam-badge" id="examCounter">Pregunta 1 de 14</span>
+      <span class="exam-badge" id="examCounter">Pregunta 1 de 15</span>
       <div class="exam-stats">
         <span id="examStudentTag" style="color:var(--mut);"></span>
         <span class="timer-pill" id="examElapsed" title="Tiempo transcurrido">⏱ 00:00</span>
@@ -496,29 +487,17 @@
     </div>
 
     <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="examProgressFill" style="width:6%;"></div>
+      <div class="progress-bar-fill" id="examProgressFill" style="width:6.6%;"></div>
     </div>
 
     <div class="anti-cheat-banner" id="cheatBanner"></div>
 
-    <!-- Contenedor para preguntas tipo test -->
-    <div id="examMcqWrap" class="hidden">
-      <div class="mcq-box">
-        <p class="mcq-question" id="mcqQuestionText"></p>
-        <div class="mcq-options" id="mcqOptionsContainer"></div>
-      </div>
-      <div style="text-align:center;">
-        <button class="btn" id="btnSubmitMcq" type="button">Siguiente pregunta →</button>
-      </div>
-    </div>
-
-    <!-- Contenedor para preguntas prácticas (Canvas + respuesta) -->
-    <div id="examPracticeWrap" class="hidden">
+    <div id="examPracticeWrap">
       <div class="exam-canvas-wrap" oncontextmenu="return false;">
         <canvas id="examCanvas" width="760" height="150"></canvas>
       </div>
 
-      <!-- Entrada de número entero único (equiv / cantidad) -->
+      <!-- Entrada de número entero único (cantidad) -->
       <div class="exam-input-group" id="examSingleGroup">
         <span style="font-family:var(--math);font-size:1.6rem;font-weight:700;" id="examSinglePrefix">=</span>
         <input type="text" id="examSingleInput" inputmode="numeric" placeholder="Valor" autocomplete="off" spellcheck="false" style="width:10ch;">
@@ -529,11 +508,24 @@
       <div class="exam-input-group hidden" id="examFracGroup">
         <span style="font-family:var(--math);font-size:1.8rem;font-weight:700;">=</span>
         <div class="vfrac-input">
-          <input type="text" id="examNumInput" inputmode="numeric" placeholder="num" autocomplete="off" aria-label="Numerador">
+          <input type="text" id="examNumInput" inputmode="text" placeholder="num" autocomplete="off" aria-label="Numerador">
           <div class="vfrac-bar-line"></div>
           <input type="text" id="examDenInput" inputmode="numeric" placeholder="den" autocomplete="off" aria-label="Denominador">
         </div>
         <button class="btn" id="btnSubmitExamFrac" type="button">Siguiente pregunta →</button>
+      </div>
+
+      <!-- Entrada de número mixto (Entero + Fracción propia) -->
+      <div class="exam-input-group hidden" id="examMixGroup">
+        <span style="font-family:var(--math);font-size:1.8rem;font-weight:700;">=</span>
+        <input id="examMixIntInput" class="single-num-input" style="width:5.5ch;" type="text" inputmode="numeric" autocomplete="off" placeholder="ent" aria-label="Parte entera">
+        <span style="font-family:var(--math);font-size:1.4rem;font-weight:700;">+</span>
+        <div class="vfrac-input">
+          <input id="examMixNumInput" type="text" inputmode="numeric" autocomplete="off" placeholder="num" aria-label="Numerador fracción propia">
+          <div class="vfrac-bar-line"></div>
+          <input id="examMixDenInput" type="text" inputmode="numeric" autocomplete="off" placeholder="den" aria-label="Denominador fracción propia">
+        </div>
+        <button class="btn" id="btnSubmitExamMix" type="button">Siguiente pregunta →</button>
       </div>
     </div>
 
@@ -552,7 +544,7 @@
       <div class="report-grid">
         <div class="stat-tile">
           <div class="lbl">Aciertos</div>
-          <div class="val" id="repScore">0 / 14</div>
+          <div class="val" id="repScore">0 / 15</div>
         </div>
         <div class="stat-tile">
           <div class="lbl">Calificación</div>
@@ -573,13 +565,13 @@
       </div>
     </div>
 
-    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las preguntas</h3>
+    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 15 preguntas</h3>
     <div style="overflow-x:auto;">
       <table class="review-table">
         <thead>
           <tr>
             <th>#</th>
-            <th>Pregunta / Ejercicio</th>
+            <th>Ejercicio / Operación</th>
             <th>Tu respuesta</th>
             <th>Correcta</th>
             <th>Tiempo</th>
@@ -595,292 +587,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   function $(id) { return document.getElementById(id); }
-
-  /* =========================================================
-     BANCO DE PREGUNTAS TIPO TEST (SIN EXPLICACIONES ENTRE PARÉNTESIS)
-     ========================================================= */
-  var MCQ_BANK = [
-    {
-      q: "¿Qué indican el numerador y el denominador de una fracción?",
-      opts: [
-        "El denominador indica las partes iguales en que se divide la unidad, y el numerador las partes que tomamos.",
-        "El numerador indica las partes iguales en que se divide la unidad, y el denominador las partes que tomamos.",
-        "El denominador siempre debe ser mayor que el numerador en cualquier fracción.",
-        "El numerador y el denominador pueden valer 0 en cualquier fracción."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuándo decimos que una fracción es propia?",
-      opts: [
-        "Cuando el numerador es menor que el denominador, por lo que su valor es menor que la unidad.",
-        "Cuando el numerador es mayor que el denominador, por lo que su valor es mayor que la unidad.",
-        "Cuando el numerador y el denominador son iguales.",
-        "Cuando no se puede simplificar más."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuándo decimos que una fracción es impropia?",
-      opts: [
-        "Cuando el numerador es mayor que el denominador, por lo que representa una cantidad mayor que la unidad.",
-        "Cuando el numerador es menor que el denominador.",
-        "Cuando su denominador es igual a 10 o a 100.",
-        "Cuando tiene un signo negativo delante."
-      ],
-      ans: 0
-    },
-    {
-      q: "Sobre la fracción 7/4, ¿cuál de las siguientes afirmaciones es correcta?",
-      opts: [
-        "Es una fracción impropia y equivale a 1 + 3/4.",
-        "Es una fracción propia porque 7 y 4 no tienen divisores comunes.",
-        "Es menor que la unidad porque su denominador es 4.",
-        "Equivale a 2 + 1/4."
-      ],
-      ans: 0
-    },
-    {
-      q: "Si una fracción tiene el numerador igual al denominador, como 5/5, ¿cuánto vale?",
-      opts: [
-        "Vale exactamente 1.",
-        "Vale 0.",
-        "Vale 5.",
-        "Es una fracción propia menor que 1."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cómo comprobamos rápidamente si dos fracciones a/b y c/d son equivalentes?",
-      opts: [
-        "Comprobando que sus productos cruzados son iguales: a · d = b · c.",
-        "Comprobando que la suma de sus numeradores es igual a la de sus denominadores.",
-        "Multiplicando los dos numeradores y los dos denominadores entre sí.",
-        "Restando los numeradores y viendo si da 0."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuál de estas fracciones es equivalente a 3/4?",
-      opts: [
-        "12/16",
-        "6/12",
-        "4/3",
-        "9/16"
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Qué ocurre si multiplicamos el numerador y el denominador de una fracción por el mismo número distinto de cero?",
-      opts: [
-        "Obtenemos una fracción equivalente que representa exactamente la misma cantidad.",
-        "El valor de la fracción se hace tantas veces mayor como indique ese número.",
-        "Obtenemos siempre la fracción irreducible.",
-        "Cambia el valor de la fracción porque cambian sus términos."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Qué es una fracción irreducible?",
-      opts: [
-        "Una fracción que no se puede simplificar más porque su numerador y denominador tienen M.C.D. = 1.",
-        "Una fracción cuyo numerador es siempre igual a 1.",
-        "Una fracción impropia que no se puede escribir como número mixto.",
-        "Una fracción cuyo denominador es un número primo."
-      ],
-      ans: 0
-    },
-    {
-      q: "Si dividimos el numerador y el denominador de una fracción entre su M.C.D., obtenemos:",
-      opts: [
-        "Directamente su fracción irreducible.",
-        "Una fracción mayor que la original.",
-        "Siempre un número entero.",
-        "El común denominador."
-      ],
-      ans: 0
-    },
-    {
-      q: "De dos fracciones que tienen el mismo denominador positivo, ¿cuál es mayor?",
-      opts: [
-        "La que tiene mayor numerador.",
-        "La que tiene menor numerador.",
-        "Depende de si los numeradores son pares o impares.",
-        "Son siempre equivalentes."
-      ],
-      ans: 0
-    },
-    {
-      q: "De dos fracciones positivas que tienen el mismo numerador, ¿cuál es mayor?",
-      opts: [
-        "La que tiene menor denominador.",
-        "La que tiene mayor denominador.",
-        "La que tenga el denominador primo.",
-        "La suma de ambas."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuál de estas relaciones de orden es verdadera?",
-      opts: [
-        "3/4 > 3/7",
-        "2/9 > 2/5",
-        "4/11 > 7/11",
-        "5/5 > 6/5"
-      ],
-      ans: 0
-    },
-    {
-      q: "Para comparar o sumar fracciones con distinto denominador, ¿qué número conviene elegir como denominador común?",
-      opts: [
-        "El mínimo común múltiplo de los denominadores.",
-        "El máximo común divisor de los denominadores.",
-        "La suma de todos los denominadores.",
-        "El mayor de los numeradores."
-      ],
-      ans: 0
-    },
-    {
-      q: "Para sumar dos fracciones con distinto denominador:",
-      opts: [
-        "Primero las reducimos a común denominador y después sumamos los numeradores dejando el denominador común.",
-        "Sumamos los numeradores entre sí y sumamos los denominadores entre sí.",
-        "Multiplicamos en cruz y sumamos los denominadores.",
-        "Dejamos el denominador más grande y sumamos los numeradores directamente."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cómo se multiplican dos fracciones?",
-      opts: [
-        "Se multiplican los numeradores entre sí y los denominadores entre sí.",
-        "Se multiplican los términos en cruz.",
-        "Primero hay que reducirlas a común denominador obligatoriamente.",
-        "Se suman los numeradores y se multiplican los denominadores."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cómo se dividen dos fracciones?",
-      opts: [
-        "Multiplicando la primera fracción por la inversa de la segunda.",
-        "Dividiendo el numerador entre el numerador y el denominador entre el denominador siempre.",
-        "Reduciendo primero a común denominador y dividiendo los denominadores.",
-        "Multiplicando en línea numerador por numerador y denominador por denominador."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuál es la fracción inversa de 3/5?",
-      opts: [
-        "5/3",
-        "-3/5",
-        "3/5",
-        "1/5"
-      ],
-      ans: 0
-    },
-    {
-      q: "En una operación combinada con fracciones sin paréntesis, ¿qué operación se realiza antes?",
-      opts: [
-        "Las multiplicaciones y divisiones, antes que las sumas y restas.",
-        "Las sumas y restas siempre van primero.",
-        "Siempre se empieza por la izquierda sin importar qué signos haya.",
-        "Primero se calcula el m.c.m. de toda la expresión antes de multiplicar."
-      ],
-      ans: 0
-    },
-    {
-      q: "En una expresión con fracciones donde aparece un paréntesis, ¿por dónde debemos empezar?",
-      opts: [
-        "Resolviendo primero las operaciones que están dentro del paréntesis.",
-        "Multiplicando lo de fuera por lo de dentro antes de operar el paréntesis.",
-        "Haciendo primero las sumas que estén fuera del paréntesis.",
-        "Quitando el paréntesis sin cambiar nada."
-      ],
-      ans: 0
-    },
-    {
-      q: "Para calcular 2/5 de 30, ¿qué operación debemos realizar?",
-      opts: [
-        "Dividir 30 entre 5 y multiplicar el resultado por 2.",
-        "Dividir 30 entre 2 y multiplicar el resultado por 5.",
-        "Sumar 30 + 2 y dividir entre 5.",
-        "Multiplicar 30 por 5 y dividir entre 2."
-      ],
-      ans: 0
-    },
-    {
-      q: "Si nos hemos comido 3/8 de una pizza, ¿qué fracción de la pizza queda todavía?",
-      opts: [
-        "Quedan 5/8 de la pizza.",
-        "Quedan 3/5 de la pizza.",
-        "Quedan 8/3 de la pizza.",
-        "Quedan 1/8 de la pizza."
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuál es la fracción irreducible equivalente a 18/24?",
-      opts: [
-        "3/4",
-        "9/12",
-        "6/8",
-        "2/3"
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Qué número entero equivale a la fracción 24/6?",
-      opts: [
-        "El número entero 4.",
-        "El número entero 6.",
-        "La fracción propia 1/4.",
-        "El número entero 18."
-      ],
-      ans: 0
-    },
-    {
-      q: "Al escribir el número mixto 3 + 2/5 como una única fracción impropia, obtenemos:",
-      opts: [
-        "17/5",
-        "5/5",
-        "6/5",
-        "15/2"
-      ],
-      ans: 0
-    },
-    {
-      q: "Si restamos 2/5 − 4/5, ¿qué resultado obtenemos?",
-      opts: [
-        "-2/5",
-        "2/5",
-        "-2/0",
-        "6/5"
-      ],
-      ans: 0
-    },
-    {
-      q: "¿Cuánto vale el producto 4 · 2/9?",
-      opts: [
-        "8/9",
-        "8/36",
-        "6/9",
-        "4/18"
-      ],
-      ans: 0
-    },
-    {
-      q: "Si dividimos 1 entre una fracción a/b con a ≠ 0, ¿qué obtenemos?",
-      opts: [
-        "Su fracción inversa b/a.",
-        "La misma fracción a/b.",
-        "Siempre el número 1.",
-        "El número 0."
-      ],
-      ans: 0
-    }
-  ];
 
   /* =========================================================
      UTILIDADES MATEMÁTICAS Y DE RENDERIZADO DE FRACCIONES
@@ -923,6 +629,285 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   function plainFrac(n, d) {
     return d === 1 ? String(n) : (n + '/' + d);
+  }
+
+  /* =========================================================
+     MOTOR DE EXPRESIONES COMBINADAS DE FRACCIONES (ÁRBOL AST)
+     Permite resaltado en azul (.hl) de la operación activa en cada paso
+     ========================================================= */
+  var uid = 0;
+  function fNode(n, d) {
+    var s = simplify(n, d);
+    return { id: ++uid, t: 'frac', n: s.n, d: s.d };
+  }
+  function fRawNode(n, d) {
+    return { id: ++uid, t: 'frac', n: n, d: d };
+  }
+  function fBin(op, l, r) {
+    return { id: ++uid, t: 'bin', op: op, l: l, r: r };
+  }
+  function fGrp(e) {
+    return { id: ++uid, t: 'grp', e: e };
+  }
+  function cloneF(node) {
+    if (node.t === 'frac') return { id: node.id, t: 'frac', n: node.n, d: node.d };
+    if (node.t === 'bin') return { id: node.id, t: 'bin', op: node.op, l: cloneF(node.l), r: cloneF(node.r) };
+    return { id: node.id, t: 'grp', e: cloneF(node.e) };
+  }
+  function evalF(node) {
+    if (node.t === 'frac') return simplify(node.n, node.d);
+    if (node.t === 'grp') return evalF(node.e);
+    var L = evalF(node.l), R = evalF(node.r);
+    if (node.op === '+') {
+      var M1 = lcm(L.d, R.d);
+      return simplify(L.n * (M1 / L.d) + R.n * (M1 / R.d), M1);
+    }
+    if (node.op === '-') {
+      var M2 = lcm(L.d, R.d);
+      return simplify(L.n * (M2 / L.d) - R.n * (M2 / R.d), M2);
+    }
+    if (node.op === '·') {
+      return simplify(L.n * R.n, L.d * R.d);
+    }
+    return simplify(L.n * R.d, L.d * R.n);
+  }
+  function isAddOp(op) { return op === '+' || op === '-'; }
+
+  function renderFracAtom(n, d, lead, cls) {
+    var inner = vfracSmart(n, d, cls || '');
+    if (n < 0 && !lead) return '(' + inner + ')';
+    return inner;
+  }
+
+  function renderF(node, lead, hlId, hlCls) {
+    var html = '';
+    if (node.t === 'frac') {
+      html = renderFracAtom(node.n, node.d, lead, '');
+    } else if (node.t === 'grp') {
+      html = '(' + renderF(node.e, true, hlId, hlCls) + ')';
+    } else {
+      var l = renderF(node.l, isAddOp(node.op) ? lead : false, hlId, hlCls);
+      var r = renderF(node.r, false, hlId, hlCls);
+      html = l + ' <span class="op">' + node.op + '</span> ' + r;
+    }
+    if (hlId && node.id === hlId) {
+      return '<span class="' + hlCls + '">' + html + '</span>';
+    }
+    return html;
+  }
+
+  function renderFPlain(node, lead) {
+    if (node.t === 'frac') {
+      var s = plainFrac(node.n, node.d);
+      return (node.n < 0 && !lead) ? '(' + s + ')' : s;
+    }
+    if (node.t === 'grp') {
+      return '(' + renderFPlain(node.e, true) + ')';
+    }
+    var l = renderFPlain(node.l, isAddOp(node.op) ? lead : false);
+    var r = renderFPlain(node.r, false);
+    return l + ' ' + node.op + ' ' + r;
+  }
+
+  function firstInnerGroupF(node) {
+    if (node.t === 'frac') return null;
+    if (node.t === 'grp') return firstInnerGroupF(node.e) || node;
+    return firstInnerGroupF(node.l) || firstInnerGroupF(node.r);
+  }
+  function collectLeafBinsF(node, list) {
+    if (node.t === 'frac' || node.t === 'grp') return;
+    collectLeafBinsF(node.l, list);
+    collectLeafBinsF(node.r, list);
+    if (node.l.t === 'frac' && node.r.t === 'frac') list.push(node);
+  }
+  function replaceF(node, id, newNode) {
+    if (node.id === id) return newNode;
+    if (node.t === 'bin') {
+      node.l = replaceF(node.l, id, newNode);
+      node.r = replaceF(node.r, id, newNode);
+    } else if (node.t === 'grp') {
+      node.e = replaceF(node.e, id, newNode);
+    }
+    return node;
+  }
+  function collapseF(node) {
+    if (node.t === 'bin') {
+      node.l = collapseF(node.l);
+      node.r = collapseF(node.r);
+      return node;
+    }
+    if (node.t === 'grp') {
+      node.e = collapseF(node.e);
+      return node.e.t === 'frac' ? node.e : node;
+    }
+    return node;
+  }
+
+  function solveCombinedTree(root) {
+    var cur = cloneF(root);
+    var steps = [];
+    var states = [cloneF(cur)];
+    var guard = 0;
+
+    while (cur.t !== 'frac' && guard++ < 25) {
+      var g = firstInnerGroupF(cur);
+      var scope = g ? g.e : cur;
+      var cand = [];
+      collectLeafBinsF(scope, cand);
+      var t = null;
+      for (var i = 0; i < cand.length; i++) {
+        if (!isAddOp(cand[i].op)) { t = cand[i]; break; }
+      }
+      if (!t) t = cand[0];
+      if (!t) break;
+
+      var L = t.l, R = t.r, op = t.op;
+      var rawN, rawD, simp, descText, detailText;
+      var exprLeft = vfracSmart(L.n, L.d, 'sm');
+      var exprRight = (R.n < 0) ? ('(' + vfracSmart(R.n, R.d, 'sm') + ')') : vfracSmart(R.n, R.d, 'sm');
+      var pairHtml = exprLeft + ' ' + op + ' ' + exprRight;
+
+      if (op === '·' || op === ':') {
+        rawN = (op === '·') ? (L.n * R.n) : (L.n * R.d);
+        rawD = (op === '·') ? (L.d * R.d) : (L.d * R.n);
+        simp = simplify(rawN, rawD);
+        var prodDesc = (op === '·')
+          ? (vfracForce(L.n + ' · ' + R.n, L.d + ' · ' + R.d, 'sm'))
+          : (vfracForce(L.n + ' · ' + R.d, L.d + ' · ' + R.n, 'sm'));
+        var wasSimp = (simp.d !== Math.abs(rawD) || simp.n !== (rawD < 0 ? -rawN : rawN));
+        descText = (g ? 'Dentro del paréntesis, calculamos ' : 'Calculamos ') +
+          (op === '·' ? 'la multiplicación ' : 'la división ') +
+          pairHtml + ' = ' + vfracSmart(simp.n, simp.d, 'sm') + '.';
+        detailText = (op === '·' ? 'Multiplicamos en línea: ' : 'Multiplicamos en cruz: ') +
+          prodDesc + ' = ' + vfracForce(rawN, rawD, 'sm') +
+          (wasSimp ? (', que simplificado da ' + vfracSmart(simp.n, simp.d, 'sm') + '.') : '.');
+      } else {
+        var M = lcm(L.d, R.d);
+        var f1 = M / L.d, f2 = M / R.d;
+        var n1 = L.n * f1, n2 = R.n * f2;
+        rawN = (op === '+') ? (n1 + n2) : (n1 - n2);
+        rawD = M;
+        simp = simplify(rawN, rawD);
+        var wasSimpA = (simp.d !== rawD);
+        descText = (g ? 'Dentro del paréntesis, calculamos ' : 'Calculamos ') +
+          (op === '+' ? 'la suma ' : 'la resta ') +
+          pairHtml + ' = ' + vfracSmart(simp.n, simp.d, 'sm') + '.';
+        detailText = (L.d === R.d)
+          ? ('Tienen el mismo denominador (' + M + '): operamos los numeradores (' + L.n + ' ' + op + ' ' + R.n + ' = ' + rawN + ') y dejamos el denominador ' + M + (wasSimpA ? (', simplificando hasta ' + vfracSmart(simp.n, simp.d, 'sm') + '.') : '.'))
+          : ('Reducimos a común denominador con m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + ': ' + vfracForce(n1, M, 'sm') + ' ' + op + ' ' + vfracForce(n2, M, 'sm') + ' = ' + vfracForce(rawN, M, 'sm') + (wasSimpA ? (', que simplificado es ' + vfracSmart(simp.n, simp.d, 'sm') + '.') : '.'));
+      }
+
+      var next = cloneF(cur);
+      var resNode = fNode(simp.n, simp.d);
+      cur = collapseF(replaceF(next, t.id, resNode));
+      steps.push({
+        targetId: t.id,
+        resultId: resNode.id,
+        text: descText,
+        detail: detailText
+      });
+      states.push(cloneF(cur));
+    }
+
+    if (steps.length > 0) {
+      steps[steps.length - 1].text += ' Este es el resultado final irreducible.';
+    }
+
+    var uiSteps = [];
+    // Paso inicial: se marca en azul la primera operación que se va a resolver
+    uiSteps.push({
+      text: 'Observamos la jerarquía de operaciones (1.º paréntesis, 2.º multiplicaciones y divisiones de izquierda a derecha, 3.º sumas y restas). Empezamos por la parte marcada en azul.',
+      detail: steps.length ? steps[0].detail : '',
+      render: function() {
+        var firstTarget = steps.length ? steps[0].targetId : null;
+        return '<div class="row last"><span class="eq">→</span><span class="expr">' + renderF(states[0], true, firstTarget, 'hl') + '</span></div>';
+      }
+    });
+
+    for (var sIdx = 0; sIdx < steps.length; sIdx++) {
+      (function(idx) {
+        var isLast = (idx === steps.length - 1);
+        var nextTarget = !isLast ? steps[idx + 1].targetId : null;
+        uiSteps.push({
+          text: steps[idx].text,
+          detail: steps[idx].detail,
+          render: function() {
+            var html = '';
+            for (var r = 0; r <= idx + 1; r++) {
+              var rowCls = 'row' + (r === idx + 1 ? ' last' : '') + (r < idx ? ' old' : '') + (r === idx + 1 && isLast ? ' final' : '');
+              var hl = null, hc = '';
+              if (r === idx) { hl = steps[idx].targetId; hc = 'hl'; }
+              if (r === idx + 1) {
+                if (isLast) { hl = steps[idx].resultId; hc = 'res'; }
+                else { hl = nextTarget; hc = 'hl'; }
+              }
+              html += '<div class="' + rowCls + '"><span class="eq">' + (r === 0 ? '→' : '=') + '</span><span class="expr">' + renderF(states[r], true, hl, hc) + '</span></div>';
+            }
+            return html;
+          }
+        });
+      })(sIdx);
+    }
+
+    return uiSteps;
+  }
+
+  /* =========================================================
+     GENERADOR DE OPERACIONES COMBINADAS DIFÍCILES (NIVEL 7 Y EXAMEN)
+     Suma, resta, multiplicación y división combinadas y con paréntesis
+     ========================================================= */
+  function genHardCombinedTree(r) {
+    function pick(arr) { return arr[Math.floor(r() * arr.length)]; }
+    var simpleFracs = [
+      [1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5],
+      [1, 6], [5, 6], [2, 7], [3, 8], [5, 8], [2, 9], [4, 9], [3, 10], [7, 10]
+    ];
+    function rf() { var p = pick(simpleFracs); return fNode(p[0], p[1]); }
+
+    for (var attempt = 0; attempt < 250; attempt++) {
+      uid = 0;
+      var pat = Math.floor(r() * 5);
+      var tree;
+
+      if (pat === 0) {
+        // (a/b ± c/d) · e/f ± g/h : i/j   (4 operaciones combinadas con paréntesis)
+        var p1 = fGrp(fBin(pick(['+', '-']), rf(), rf()));
+        var term1 = fBin(pick(['·', ':']), p1, rf());
+        var term2 = fBin(pick(['·', ':']), rf(), rf());
+        tree = fBin(pick(['+', '-']), term1, term2);
+      } else if (pat === 1) {
+        // a/b ± c/d · (e/f ± g/h) : i/j   (paréntesis intercalado con producto y división)
+        var midGrp = fGrp(fBin(pick(['+', '-']), rf(), rf()));
+        var prodDiv = fBin(':', fBin('·', rf(), midGrp), rf());
+        tree = fBin(pick(['+', '-']), rf(), prodDiv);
+      } else if (pat === 2) {
+        // (a/b ± c/d) : (e/f ± g/h) ± i/j  (dos paréntesis divididos/multiplicados + suma/resta)
+        var gA = fGrp(fBin(pick(['+', '-']), rf(), rf()));
+        var gB = fGrp(fBin(pick(['+', '-']), rf(), rf()));
+        var combG = fBin(pick([':', '·']), gA, gB);
+        tree = fBin(pick(['+', '-']), combG, rf());
+      } else if (pat === 3) {
+        // a/b · c/d ± e/f : g/h ± i/j      (cadena sin paréntesis mezclando ·, :, + y -)
+        var mA = fBin('·', rf(), rf());
+        var dB = fBin(':', rf(), rf());
+        tree = fBin(pick(['+', '-']), fBin(pick(['+', '-']), mA, dB), rf());
+      } else {
+        // a/b : c/d ± (e/f · g/h ± i/j)    (paréntesis con multiplicación y suma/resta dentro)
+        var innerProd = fBin('·', rf(), rf());
+        var bigGrp = fGrp(fBin(pick(['+', '-']), innerProd, rf()));
+        var divLeft = fBin(':', rf(), rf());
+        tree = fBin(pick(['+', '-']), divLeft, bigGrp);
+      }
+
+      var val = evalF(tree);
+      // Asegurar resultado limpio (denominador <= 45, numerador manejable y distinto de 0)
+      if (val.d >= 1 && val.d <= 45 && Math.abs(val.n) >= 1 && Math.abs(val.n) <= 85) {
+        return tree;
+      }
+    }
+
+    // Respaldo garantizado
+    return fBin('+', fBin('·', fGrp(fBin('+', fNode(1, 2), fNode(1, 3))), fNode(3, 5)), fBin(':', fNode(2, 3), fNode(4, 3)));
   }
 
   /* =========================================================
@@ -1008,17 +993,6 @@ document.addEventListener('DOMContentLoaded', function() {
     var r = mulberry(seed * 17 + level * 11);
     function pick(arr) { return arr[Math.floor(r() * arr.length)]; }
 
-    if (level === 8) {
-      var idx = Math.floor(r() * STUDY_MCQ_FRAC.length);
-      var item = STUDY_MCQ_FRAC[idx];
-      var indexed = item.opts.map(function(txt, i) { return { text: txt, isCorrect: i === item.ans }; });
-      for (var k = indexed.length - 1; k > 0; k--) {
-        var j = Math.floor(r() * (k + 1));
-        var tmp = indexed[k]; indexed[k] = indexed[j]; indexed[j] = tmp;
-      }
-      return { type: 'mcq', qIdx: idx, q: item.q, opts: indexed, exp: item.exp };
-    }
-
     if (level === 1) {
       var simpPool = [
         [12, 18], [18, 24], [12, 30], [20, 30], [24, 36], [18, 27],
@@ -1084,25 +1058,14 @@ document.addEventListener('DOMContentLoaded', function() {
       return { type: 'muldiv', op: op6, a: md[0], b: md[1], c: md[2], d: md[3] };
     }
 
-    var combPool = [
-      { kind: 'noParen', a: 1, b: 2, op1: '+', c: 1, d: 3, op2: '·', e: 3, f: 4 },
-      { kind: 'noParen', a: 3, b: 4, op1: '-', c: 1, d: 2, op2: '·', e: 2, f: 3 },
-      { kind: 'noParen', a: 2, b: 5, op1: '+', c: 3, d: 5, op2: ':', e: 9, f: 10 },
-      { kind: 'noParen', a: 5, b: 6, op1: '-', c: 1, d: 3, op2: ':', e: 2, f: 3 },
-      { kind: 'paren', a: 1, b: 2, op1: '+', c: 1, d: 4, op2: '·', e: 2, f: 3 },
-      { kind: 'paren', a: 3, b: 4, op1: '-', c: 1, d: 2, op2: ':', e: 3, f: 8 },
-      { kind: 'paren', a: 2, b: 3, op1: '+', c: 1, d: 6, op2: '·', e: 3, f: 5 },
-      { kind: 'paren', a: 4, b: 5, op1: '-', c: 3, d: 10, op2: ':', e: 3, f: 4 }
-    ];
-    var cb = pick(combPool);
-    return Object.assign({ type: 'comb' }, cb);
+    // Nivel 7: Operaciones combinadas difíciles (suma, resta, multiplicación, división y paréntesis)
+    return { type: 'combTree', tree: genHardCombinedTree(r) };
   }
 
   /* =========================================================
      SOLUCIÓN EXACTA DE CADA EJERCICIO
      ========================================================= */
   function solveProblem(p) {
-    if (p.type === 'mcq') return { mode: 'mcq' };
     if (p.type === 'simp') {
       var s = simplify(p.num, p.den);
       return { mode: 'frac', n: s.n, d: s.d };
@@ -1127,33 +1090,15 @@ document.addEventListener('DOMContentLoaded', function() {
       var res6 = simplify(rn, rd);
       return { mode: 'frac', n: res6.n, d: res6.d };
     }
-    var res7;
-    if (p.kind === 'noParen') {
-      var pn = p.op2 === '·' ? (p.c * p.e) : (p.c * p.f);
-      var pd = p.op2 === '·' ? (p.d * p.f) : (p.d * p.e);
-      var ps = simplify(pn, pd);
-      var M7 = lcm(p.b, ps.d);
-      var leftN = p.a * (M7 / p.b), rightN = ps.n * (M7 / ps.d);
-      var totN = p.op1 === '+' ? (leftN + rightN) : (leftN - rightN);
-      res7 = simplify(totN, M7);
-    } else {
-      var Mp = lcm(p.b, p.d);
-      var ln = p.a * (Mp / p.b), rn2 = p.c * (Mp / p.d);
-      var parN = p.op1 === '+' ? (ln + rn2) : (ln - rn2);
-      var parS = simplify(parN, Mp);
-      var finN = p.op2 === '·' ? (parS.n * p.e) : (parS.n * p.f);
-      var finD = p.op2 === '·' ? (parS.d * p.f) : (parS.d * p.e);
-      res7 = simplify(finN, finD);
-    }
-    return { mode: 'frac', n: res7.n, d: res7.d };
+    var val7 = evalF(p.tree);
+    return { mode: 'frac', n: val7.n, d: val7.d };
   }
 
   /* =========================================================
      ENUNCIADO Y PASOS GUIADOS ACUMULATIVOS
-     CON FRACCIONES VERTICALES EN TODAS LAS DESCRIPCIONES
+     CON RESALTADO EN AZUL (.hl) DE LA PARTE QUE SE VA OPERANDO
      ========================================================= */
   function problemHeaderHTML(p) {
-    if (p.type === 'mcq') return 'Cuestión teórica (' + (p.qIdx + 1) + ' de ' + STUDY_MCQ_FRAC.length + ')';
     if (p.type === 'simp') return 'Calcula la fracción irreducible de: ' + vfracForce(p.num, p.den);
     if (p.type === 'qty') return 'Calcula ' + vfracForce(p.num, p.den) + ' de ' + p.total;
     if (p.type === 'mix') return 'Escribe ' + vfracForce(p.num, p.den) + ' como suma de entero más fracción propia';
@@ -1164,50 +1109,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     if (p.type === 'addsub') return 'Calcula y simplifica: ' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d);
     if (p.type === 'muldiv') return 'Calcula y simplifica: ' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d);
-    if (p.kind === 'noParen') return 'Resuelve: ' + vfracForce(p.a, p.b) + ' ' + p.op1 + ' ' + vfracForce(p.c, p.d) + ' ' + p.op2 + ' ' + vfracForce(p.e, p.f);
-    return 'Resuelve: (' + vfracForce(p.a, p.b) + ' ' + p.op1 + ' ' + vfracForce(p.c, p.d) + ') ' + p.op2 + ' ' + vfracForce(p.e, p.f);
+    return 'Resuelve: ' + renderF(p.tree, true, null, '');
   }
 
   function buildSteps(p) {
     var steps = [];
-    if (p.type === 'mcq') {
-      var letters = ['A', 'B', 'C', 'D'];
-      var correctIdx = 0;
-      p.opts.forEach(function(o, i) { if (o.isCorrect) correctIdx = i; });
-      steps.push({
-        text: 'Lee atentamente el enunciado y analiza cada una de las 4 opciones (o activa «Ahora hazlo tú» para responder el test).',
-        detail: 'Recuerda la diferencia entre fracciones propias, impropias, equivalentes e irreducibles.',
-        render: function() {
-          var h = '<div class="mcq-box" style="margin:0;"><p class="mcq-question">' + p.q + '</p><div class="mcq-options">';
-          p.opts.forEach(function(o, i) {
-            h += '<div class="mcq-opt" style="cursor:default;"><span class="mcq-letter">' + letters[i] + '</span><span>' + o.text + '</span></div>';
-          });
-          h += '</div></div>';
-          return h;
-        }
-      });
-      steps.push({
-        text: 'La respuesta correcta es la opción ' + letters[correctIdx] + ': «' + p.opts[correctIdx].text + '».',
-        detail: p.exp,
-        render: function() {
-          var h = '<div class="mcq-box" style="margin:0;"><p class="mcq-question">' + p.q + '</p><div class="mcq-options">';
-          p.opts.forEach(function(o, i) {
-            var st = o.isCorrect ? 'border-color:var(--pri);background:rgba(23,105,90,.14);font-weight:700;' : 'opacity:.55;';
-            h += '<div class="mcq-opt" style="cursor:default;' + st + '"><span class="mcq-letter"' + (o.isCorrect ? ' style="background:var(--pri);color:var(--pri-ink);border-color:var(--pri);"' : '') + '>' + letters[i] + '</span><span>' + o.text + (o.isCorrect ? ' ✔' : '') + '</span></div>';
-          });
-          h += '</div><div class="summary-callout" style="margin-top:12px;"><strong>Explicación:</strong> ' + p.exp + '</div></div>';
-          return h;
-        }
-      });
-      return steps;
-    }
 
-    // NIVEL 1: Reducción paso a paso + comprobación con M.C.D. de los términos originales
+    // NIVEL 1: Reducción paso a paso con resaltado en azul de la fracción que se divide
     if (p.type === 'simp') {
       var g = gcd(p.num, p.den);
       var factors = primeFactors(g);
       var curN = p.num, curD = p.den;
-      var historyRows = ['<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(curN, curD) + '</span></div>'];
+      var historyRows = ['<div class="row"><span class="eq">→</span><span class="expr"><span class="hl">' + vfracForce(curN, curD) + '</span></span></div>'];
 
       steps.push({
         text: 'Queremos calcular la fracción irreducible de ' + vfracForce(curN, curD, 'sm') + '. Observamos el numerador (' + curN + ') y el denominador (' + curD + ') para buscar un divisor común distinto de 1.',
@@ -1221,9 +1134,21 @@ document.addEventListener('DOMContentLoaded', function() {
         curD = curD / fac;
         var isLastDiv = (idx === factors.length - 1);
 
+        // Actualizar la fila anterior para que marque en azul la fracción dividida
+        historyRows[historyRows.length - 1] = historyRows[historyRows.length - 1]
+          .replace('<span class="hl">', '')
+          .replace('</span></span></div>', '</span></div>');
+        if (idx === 0) {
+          historyRows[0] = '<div class="row"><span class="eq">→</span><span class="expr"><span class="hl">' + vfracForce(prevN, prevD) + '</span></span></div>';
+        } else {
+          historyRows[historyRows.length - 1] = '<div class="row"><span class="eq">=</span><span class="expr">' +
+            vfracForce(p.num / factors.slice(0, idx - 1).reduce(function(a,b){return a*b;},1) + ' : ' + factors[idx-1], p.den / factors.slice(0, idx - 1).reduce(function(a,b){return a*b;},1) + ' : ' + factors[idx-1]) +
+            ' = <span class="hl">' + vfracForce(prevN, prevD) + '</span></span></div>';
+        }
+
         historyRows.push(
-          '<div class="row' + (isLastDiv ? ' last' : '') + '"><span class="eq">=</span><span class="expr">' +
-          vfracForce(prevN + ' : ' + fac, prevD + ' : ' + fac) + ' = ' +
+          '<div class="row' + (isLastDiv ? ' last' : '') + '"><span class="eq">=</span><span class="expr"><span class="hl">' +
+          vfracForce(prevN + ' : ' + fac, prevD + ' : ' + fac) + '</span> = ' +
           (isLastDiv ? '<span class="res">' + vfrac(curN, curD) + '</span>' : vfracForce(curN, curD)) +
           '</span></div>'
         );
@@ -1277,7 +1202,7 @@ document.addEventListener('DOMContentLoaded', function() {
         text: 'Como el numerador es ' + p.num + ', tomamos ' + p.num + ' partes: ' + unit + ' · ' + p.num + ' = <strong>' + ans + '</strong>. De forma operativa, también se calcula multiplicando el número por el numerador y dividiendo entre el denominador: ' + vfracForce(p.total + ' · ' + p.num, p.den, 'sm') + ' = ' + vfracForce(prodTop, p.den, 'sm') + ' = <strong>' + ans + '</strong>.',
         detail: 'Ambos caminos dan exactamente el mismo resultado (' + ans + ').',
         render: function() {
-          return '<div class="row last"><span class="eq">=</span><span class="expr">' + vfracForce(p.total + ' · ' + p.num, p.den) + ' = ' + vfracForce(prodTop, p.den) + ' = <span class="res">' + ans + '</span></span></div>' + renderQtyVisual(p.num, p.den, p.total, 2);
+          return '<div class="row last"><span class="eq">=</span><span class="expr"><span class="hl">' + vfracForce(p.total + ' · ' + p.num, p.den) + '</span> = ' + vfracForce(prodTop, p.den) + ' = <span class="res">' + ans + '</span></span></div>' + renderQtyVisual(p.num, p.den, p.total, 2);
         }
       });
       return steps;
@@ -1307,16 +1232,16 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 4: Fracciones equivalentes (paso a paso acumulativo y redacción natural)
+    // NIVEL 4: Fracciones equivalentes (con resaltado en azul)
     if (p.type === 'equiv') {
       var ansEq = p.unknown === 'n2' ? p.n2 : p.d2;
       var sym = p.dir === 'amp' ? '·' : ':';
       var verbWord = p.dir === 'amp' ? 'multiplicamos por' : 'dividimos entre';
-      var rightTop = p.unknown === 'n2' ? '<span class="hi">?</span>' : p.n2;
-      var rightBot = p.unknown === 'd2' ? '<span class="hi">?</span>' : p.d2;
+      var rightTop = p.unknown === 'n2' ? '<span class="hl">?</span>' : p.n2;
+      var rightBot = p.unknown === 'd2' ? '<span class="hl">?</span>' : p.d2;
 
       var r0 = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(p.n1, p.d1) + ' = ' + vfracForce(rightTop, rightBot) + '</span></div>';
-      var r1 = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracForce(p.n1 + ' ' + sym + ' ' + p.k, p.d1 + ' ' + sym + ' ' + p.k) + '</span></div>';
+      var r1 = '<div class="row"><span class="eq">=</span><span class="expr"><span class="hl">' + vfracForce(p.n1 + ' ' + sym + ' ' + p.k, p.d1 + ' ' + sym + ' ' + p.k) + '</span></span></div>';
       var r2 = '<div class="row last"><span class="eq">=</span><span class="expr">' + vfracForce(p.n1, p.d1) + ' = <span class="res">' + vfracForce(p.n2, p.d2) + '</span> (falta el <span class="res">' + ansEq + '</span>)</span></div>';
 
       var step1Txt, step2Txt;
@@ -1348,7 +1273,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 5: Suma y resta (paso a paso acumulativo + tarjetas con fracción -> cajita/nuevo den)
+    // NIVEL 5: Suma y resta (con resaltado en azul)
     if (p.type === 'addsub') {
       var M = lcm(p.b, p.d);
       var f1 = M / p.b, f2 = M / p.d;
@@ -1357,9 +1282,9 @@ document.addEventListener('DOMContentLoaded', function() {
       var simp = simplify(rawN, M);
       var canSimp = (simp.d !== M);
 
-      var s0 = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d) + '</span></div>';
-      var s1 = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracForce(n1, M) + ' ' + p.op + ' ' + vfracForce(n2, M) + '</span></div>';
-      var s2 = '<div class="row' + (canSimp ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + (canSimp ? vfracForce(rawN, M) : ('<span class="res">' + vfrac(simp.n, simp.d) + '</span>')) + '</span></div>';
+      var s0 = '<div class="row"><span class="eq">→</span><span class="expr"><span class="hl">' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d) + '</span></span></div>';
+      var s1 = '<div class="row"><span class="eq">=</span><span class="expr"><span class="hl">' + vfracForce(n1, M) + ' ' + p.op + ' ' + vfracForce(n2, M) + '</span></span></div>';
+      var s2 = '<div class="row' + (canSimp ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + (canSimp ? ('<span class="hl">' + vfracForce(rawN, M) + '</span>') : ('<span class="res">' + vfrac(simp.n, simp.d) + '</span>')) + '</span></div>';
       var s3 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(simp.n, simp.d) + '</span></span></div>';
 
       var numBox = '<span class="num-placeholder-box" title="Nuevo numerador"></span>';
@@ -1430,7 +1355,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 6: Multiplicación y división (paso a paso acumulativo)
+    // NIVEL 6: Multiplicación y división (con resaltado en azul)
     if (p.type === 'muldiv') {
       var isMul = (p.op === '·');
       var rn = isMul ? (p.a * p.c) : (p.a * p.d);
@@ -1440,8 +1365,8 @@ document.addEventListener('DOMContentLoaded', function() {
       var topStr = isMul ? (p.a + ' · ' + p.c) : (p.a + ' · ' + p.d);
       var botStr = isMul ? (p.b + ' · ' + p.d) : (p.b + ' · ' + p.c);
 
-      var m0 = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d) + '</span></div>';
-      var m1 = '<div class="row' + (g6 > 1 ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + vfracForce(topStr, botStr) + ' = ' + (g6 > 1 ? vfracForce(rn, rd) : ('<span class="res">' + vfrac(s6.n, s6.d) + '</span>')) + '</span></div>';
+      var m0 = '<div class="row"><span class="eq">→</span><span class="expr"><span class="hl">' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d) + '</span></span></div>';
+      var m1 = '<div class="row' + (g6 > 1 ? '' : ' last') + '"><span class="eq">=</span><span class="expr"><span class="hl">' + vfracForce(topStr, botStr) + '</span> = ' + (g6 > 1 ? vfracForce(rn, rd) : ('<span class="res">' + vfrac(s6.n, s6.d) + '</span>')) + '</span></div>';
       var m2 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(s6.n, s6.d) + '</span></span></div>';
 
       steps.push({
@@ -1466,227 +1391,12 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 7: Jerarquía de operaciones (paso a paso acumulativo)
-    if (p.kind === 'noParen') {
-      var pn = p.op2 === '·' ? (p.c * p.e) : (p.c * p.f);
-      var pd = p.op2 === '·' ? (p.d * p.f) : (p.d * p.e);
-      var ps = simplify(pn, pd);
-      var M7 = lcm(p.b, ps.d);
-      var lN = p.a * (M7 / p.b), rN = ps.n * (M7 / ps.d);
-      var totN = p.op1 === '+' ? (lN + rN) : (lN - rN);
-      var fin7 = simplify(totN, M7);
-      var canSimp7 = (fin7.d !== M7);
-
-      var c0 = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(p.a, p.b) + ' ' + p.op1 + ' ' + vfracForce(p.c, p.d) + ' ' + p.op2 + ' ' + vfracForce(p.e, p.f) + '</span></div>';
-      var c1 = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracForce(p.a, p.b) + ' ' + p.op1 + ' <span class="hi">' + vfrac(ps.n, ps.d) + '</span></span></div>';
-      var c2 = '<div class="row' + (canSimp7 ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + vfracForce(lN, M7) + ' ' + p.op1 + ' ' + vfracForce(rN, M7) + ' = ' + (canSimp7 ? vfracForce(totN, M7) : ('<span class="res">' + vfrac(fin7.n, fin7.d) + '</span>')) + '</span></div>';
-      var c3 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(fin7.n, fin7.d) + '</span></span></div>';
-
-      steps.push({
-        text: 'Observamos la jerarquía de operaciones: como no hay paréntesis, resolvemos primero la ' + (p.op2 === '·' ? 'multiplicación' : 'división') + ' ' + vfracForce(p.c, p.d, 'sm') + ' ' + p.op2 + ' ' + vfracForce(p.e, p.f, 'sm') + ' antes que la ' + (p.op1 === '+' ? 'suma' : 'resta') + '.',
-        detail: 'Dejamos ' + vfracForce(p.a, p.b, 'sm') + ' delante sin tocar hasta tener hecha la operación prioritaria.',
-        render: function() { return c0; }
-      });
-      steps.push({
-        text: 'Calculamos ' + vfracForce(p.c, p.d, 'sm') + ' ' + p.op2 + ' ' + vfracForce(p.e, p.f, 'sm') + ' = ' + vfracForce(pn, pd, 'sm') + (ps.d !== pd ? (' y simplificamos a ' + vfracSmart(ps.n, ps.d, 'sm')) : '') + '.',
-        detail: 'Sustituimos esa operación por su resultado en la expresión.',
-        render: function() { return c0 + c1; }
-      });
-      steps.push({
-        text: 'Ahora resolvemos ' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op1 + ' ' + vfracSmart(ps.n, ps.d, 'sm') + ' reduciendo a común denominador (m.c.m. de los denominadores = ' + M7 + '): ' + vfracForce(lN, M7, 'sm') + ' ' + p.op1 + ' ' + vfracForce(rN, M7, 'sm') + ' = ' + vfracForce(totN, M7, 'sm') + '.',
-        detail: 'Operamos los numeradores: ' + lN + ' ' + p.op1 + ' ' + rN + ' = ' + totN + '.',
-        render: function() { return c0 + c1 + c2; }
-      });
-      steps.push({
-        text: canSimp7
-          ? ('Simplificamos ' + vfracForce(totN, M7, 'sm') + ' dividiendo entre ' + gcd(totN, M7) + ' hasta la fracción irreducible: ' + vfracSmart(fin7.n, fin7.d, 'sm') + '.')
-          : ('Comprobamos que ' + vfracSmart(fin7.n, fin7.d, 'sm') + ' ya es irreducible.'),
-        detail: 'Resultado final irreducible.',
-        render: function() { return c0 + c1 + c2 + (canSimp7 ? c3 : ''); }
-      });
-      return steps;
-    } else {
-      var Mp = lcm(p.b, p.d);
-      var ln = p.a * (Mp / p.b), rn2 = p.c * (Mp / p.d);
-      var parN = p.op1 === '+' ? (ln + rn2) : (ln - rn2);
-      var parS = simplify(parN, Mp);
-      var fn = p.op2 === '·' ? (parS.n * p.e) : (parS.n * p.f);
-      var fd = p.op2 === '·' ? (parS.d * p.f) : (parS.d * p.e);
-      var finP = simplify(fn, fd);
-      var gP = gcd(fn, fd);
-
-      var p0 = '<div class="row"><span class="eq">→</span><span class="expr">(' + vfracForce(p.a, p.b) + ' ' + p.op1 + ' ' + vfracForce(p.c, p.d) + ') ' + p.op2 + ' ' + vfracForce(p.e, p.f) + '</span></div>';
-      var p1 = '<div class="row"><span class="eq">=</span><span class="expr"><span class="hi">' + vfrac(parS.n, parS.d) + '</span> ' + p.op2 + ' ' + vfracForce(p.e, p.f) + '</span></div>';
-      var p2 = '<div class="row' + (gP > 1 ? '' : ' last') + '"><span class="eq">=</span><span class="expr">' + (gP > 1 ? vfracForce(fn, fd) : ('<span class="res">' + vfrac(finP.n, finP.d) + '</span>')) + '</span></div>';
-      var p3 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(finP.n, finP.d) + '</span></span></div>';
-
-      steps.push({
-        text: 'Por la jerarquía de operaciones, empezamos resolviendo el interior del paréntesis: ' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op1 + ' ' + vfracForce(p.c, p.d, 'sm') + '.',
-        detail: 'Reduciremos las fracciones del paréntesis a común denominador (m.c.m. de los denominadores = ' + Mp + ').',
-        render: function() { return p0; }
-      });
-      steps.push({
-        text: 'Calculamos el paréntesis (' + vfracForce(ln, Mp, 'sm') + ' ' + p.op1 + ' ' + vfracForce(rn2, Mp, 'sm') + ' = ' + vfracForce(parN, Mp, 'sm') + ') y lo sustituimos por ' + vfracSmart(parS.n, parS.d, 'sm') + '.',
-        detail: 'Ahora nos queda ' + vfracSmart(parS.n, parS.d, 'sm') + ' ' + p.op2 + ' ' + vfracForce(p.e, p.f, 'sm') + '.',
-        render: function() { return p0 + p1; }
-      });
-      steps.push({
-        text: 'Realizamos la ' + (p.op2 === '·' ? 'multiplicación' : 'división') + ' ' + vfracSmart(parS.n, parS.d, 'sm') + ' ' + p.op2 + ' ' + vfracForce(p.e, p.f, 'sm') + ' y obtenemos ' + vfracForce(fn, fd, 'sm') + '.',
-        detail: (p.op2 === '·' ? 'Multiplicamos en línea.' : 'Multiplicamos en cruz.'),
-        render: function() { return p0 + p1 + p2; }
-      });
-      steps.push({
-        text: gP > 1
-          ? ('Simplificamos ' + vfracForce(fn, fd, 'sm') + ' dividiendo entre ' + gP + ' hasta la fracción irreducible: ' + vfracSmart(finP.n, finP.d, 'sm') + '.')
-          : ('Comprobamos que ' + vfracSmart(finP.n, finP.d, 'sm') + ' ya es irreducible.'),
-        detail: 'Resultado final irreducible.',
-        render: function() { return p0 + p1 + p2 + (gP > 1 ? p3 : ''); }
-      });
-      return steps;
-    }
+    // NIVEL 7: Operaciones combinadas difíciles (resolución paso a paso con resaltado en azul)
+    return solveCombinedTree(p.tree);
   }
 
-
   /* =========================================================
-     BANCO DE PREGUNTAS TIPO TEST PARA NIVEL 8 (FRACCIONES · 1.º ESO)
-     ========================================================= */
-  var STUDY_MCQ_FRAC = [
-    {
-      q: "¿Cuándo decimos que una fracción es propia?",
-      opts: [
-        "Cuando el numerador es menor que el denominador, por lo que su valor es menor que la unidad (< 1).",
-        "Cuando el numerador es mayor que el denominador (> 1).",
-        "Cuando el numerador y el denominador son iguales.",
-        "Cuando no se puede simplificar más."
-      ],
-      ans: 0,
-      exp: "Una fracción propia representa menos de una unidad completa: su numerador es menor que su denominador (por ejemplo, 3/5)."
-    },
-    {
-      q: "Si una fracción es impropia (como 11/4), ¿qué podemos asegurar sobre su valor?",
-      opts: [
-        "Es mayor que 1 y se puede expresar como la suma de un número natural más una fracción propia (2 + 3/4).",
-        "Es siempre menor que 1.",
-        "Es equivalente a 0.",
-        "No se puede representar en la recta numérica."
-      ],
-      ans: 0,
-      exp: "Al dividir 11 entre 4 obtenemos cociente 2 y resto 3, así que 11/4 = 2 + 3/4 (mayor que la unidad)."
-    },
-    {
-      q: "¿Cómo comprobamos rápidamente si dos fracciones a/b y c/d son equivalentes?",
-      opts: [
-        "Comprobando si sus productos cruzados son iguales: a · d = b · c.",
-        "Comprobando si a + d = b + c.",
-        "Viendo si tienen el mismo numerador.",
-        "Restando los numeradores y los denominadores."
-      ],
-      ans: 0,
-      exp: "Dos fracciones son equivalentes cuando representan la misma cantidad, lo que ocurre exactamente cuando a · d = b · c."
-    },
-    {
-      q: "¿Qué ocurre si sumamos o restamos un mismo número al numerador y al denominador de una fracción (por ejemplo, pasar de 2/3 a 3/4)?",
-      opts: [
-        "La fracción cambia de valor; para obtener fracciones equivalentes hay que multiplicar o dividir ambos términos por el mismo número distinto de 0.",
-        "Se obtiene siempre una fracción equivalente.",
-        "Se obtiene la fracción irreducible.",
-        "El resultado siempre vale 1."
-      ],
-      ans: 0,
-      exp: "Solo multiplicando (amplificación) o dividiendo (simplificación) numerador y denominador por un mismo número distinto de cero se conserva el valor de la fracción."
-    },
-    {
-      q: "¿Cuándo sabemos que una fracción es irreducible?",
-      opts: [
-        "Cuando su numerador y su denominador no tienen ningún divisor común distinto de 1 (es decir, M.C.D.(num, den) = 1).",
-        "Cuando el numerador es un número impar.",
-        "Cuando el denominador es mayor que el numerador.",
-        "Cuando el numerador vale 2."
-      ],
-      ans: 0,
-      exp: "Una fracción es irreducible cuando ya no se puede dividir arriba y abajo entre ningún divisor común mayor que 1."
-    },
-    {
-      q: "Si dos fracciones tienen el mismo numerador positivo (por ejemplo, 5/7 y 5/9), ¿cuál de ellas es mayor?",
-      opts: [
-        "5/7, porque al dividir 5 unidades en menos partes iguales (7), cada trozo es más grande.",
-        "5/9, porque 9 es mayor que 7.",
-        "Son iguales porque tienen el mismo numerador.",
-        "No se pueden comparar sin hacer el m.c.m."
-      ],
-      ans: 0,
-      exp: "A igual numerador, es mayor la fracción que tiene menor denominador (trozos más grandes)."
-    },
-    {
-      q: "Para sumar o restar fracciones con distinto denominador, ¿qué denominador común conviene elegir?",
-      opts: [
-        "El mínimo común múltiplo (m.c.m.) de los denominadores.",
-        "El máximo común divisor (M.C.D.) de los denominadores.",
-        "La suma de todos los denominadores.",
-        "El mayor de los numeradores."
-      ],
-      ans: 0,
-      exp: "Reducir a común denominador usando el m.c.m. evita trabajar con números innecesariamente grandes."
-    },
-    {
-      q: "Una vez que dos fracciones tienen el mismo denominador, ¿cómo se suman o restan?",
-      opts: [
-        "Se suman o restan los numeradores y se deja el mismo denominador común.",
-        "Se suman los numeradores y también se suman los denominadores.",
-        "Se multiplican los numeradores y se deja el denominador.",
-        "Se restan ambos denominadores."
-      ],
-      ans: 0,
-      exp: "Con igual denominador se operan únicamente los numeradores y se mantiene el denominador común."
-    },
-    {
-      q: "¿Cómo se multiplican dos fracciones a/b · c/d?",
-      opts: [
-        "En línea: numerador por numerador y denominador por denominador (a · c) / (b · d).",
-        "En cruz: (a · d) / (b · c).",
-        "Reduciendo primero a común denominador.",
-        "Sumando los numeradores y multiplicando denominadores."
-      ],
-      ans: 0,
-      exp: "El producto de fracciones se realiza en línea: se multiplican los numeradores entre sí y los denominadores entre sí."
-    },
-    {
-      q: "¿Qué es la fracción inversa de 3/7 y qué ocurre al multiplicarlas?",
-      opts: [
-        "Es 7/3 (intercambiando numerador y denominador), y su producto siempre da 1.",
-        "Es −3/7, y su producto da 0.",
-        "Es 3/7, y su producto da 9/49.",
-        "Es 1/3, y su producto da 1/7."
-      ],
-      ans: 0,
-      exp: "La fracción inversa de a/b es b/a (con a, b ≠ 0), y al multiplicarlas resulta (a · b)/(b · a) = 1."
-    },
-    {
-      q: "Para dividir dos fracciones a/b : c/d, ¿qué procedimiento es correcto?",
-      opts: [
-        "Multiplicar la primera fracción por la inversa de la segunda (o multiplicar en cruz: (a · d) / (b · c)).",
-        "Dividir numerador entre numerador y denominador entre denominador siempre.",
-        "Multiplicar en línea (a · c) / (b · d).",
-        "Buscar primero el mínimo común múltiplo."
-      ],
-      ans: 0,
-      exp: "Dividir entre c/d equivale a multiplicar por su inversa d/c, lo que coincide con el producto en cruz (a · d)/(b · c)."
-    },
-    {
-      q: "En una clase de 30 alumnos, 2/5 han elegido francés. ¿Cómo calculamos cuántos alumnos son?",
-      opts: [
-        "Dividiendo 30 entre 5 (6 alumnos por quinto) y multiplicando por 2: 12 alumnos.",
-        "Multiplicando 30 por 5 y dividiendo entre 2: 75 alumnos.",
-        "Sumando 30 + 2 + 5 = 37 alumnos.",
-        "Dividiendo 30 entre 2: 15 alumnos."
-      ],
-      ans: 0,
-      exp: "Para hallar la fracción a/b de una cantidad N, dividimos N entre el denominador b y multiplicamos por el numerador a: (30 : 5) · 2 = 12."
-    }
-  ];
-
-  /* =========================================================
-     CONTROLADOR DE MODO ESTUDIO (7 NIVELES)
+     CONTROLADOR DE MODO ESTUDIO (7 NIVELES, SIN TEST)
      ========================================================= */
   var LEVELS = [
     'Reducción de fracciones (fracción irreducible)',
@@ -1695,12 +1405,11 @@ document.addEventListener('DOMContentLoaded', function() {
     'Fracciones equivalentes (término que falta)',
     'Suma y resta de fracciones',
     'Multiplicación y división de fracciones',
-    'Operaciones combinadas (jerarquía)',
-    'Teoría y conceptos clave (Tipo test · 12 preguntas)'
+    'Operaciones combinadas con paréntesis (Nivel examen)'
   ];
 
   var rowsEl = $('rows'), dotsEl = $('dots'), sel = $('level');
-  var level = 1, seed = 10001, prob, steps = [], si = 0, detail = false, trying = false, tries = 0, scored = false, right = 0, total = 0;
+  var level = 7, seed = 10001, prob, steps = [], si = 0, detail = false, trying = false, tries = 0, scored = false, right = 0, total = 0;
 
   LEVELS.forEach(function (t, i) {
     var o = document.createElement('option');
@@ -1711,40 +1420,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function randSeed() { return 10000 + Math.floor(Math.random() * 89999); }
 
-  var selectedStudyMcq = null;
-  var LETTERS_FRAC = ['A', 'B', 'C', 'D'];
-  function renderStudyMcqOptions() {
-    selectedStudyMcq = null;
-    var cont = $('studyMcqOptions');
-    cont.innerHTML = '';
-    if (!prob || prob.type !== 'mcq') return;
-    prob.opts.forEach(function(opt, idx) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'mcq-opt';
-      btn.innerHTML = '<span class="mcq-letter">' + LETTERS_FRAC[idx] + '</span><span>' + opt.text + '</span>';
-      btn.addEventListener('click', function() {
-        selectedStudyMcq = idx;
-        Array.prototype.forEach.call(cont.children, function(c, j) {
-          c.classList.toggle('selected', j === idx);
-        });
-      });
-      cont.appendChild(btn);
-    });
-  }
-
   function configureInputsForProblem(p) {
     var sol = solveProblem(p);
     $('singleInputWrap').classList.add('hidden');
     $('fracInputWrap').classList.add('hidden');
     $('mixInputWrap').classList.add('hidden');
-    $('mcqStudyWrap').classList.add('hidden');
 
-    if (sol.mode === 'mcq') {
-      $('mcqStudyWrap').classList.remove('hidden');
-      $('ansLabel').textContent = 'Selecciona la única opción verdadera:';
-      renderStudyMcqOptions();
-    } else if (sol.mode === 'single') {
+    if (sol.mode === 'single') {
       $('singleInputWrap').classList.remove('hidden');
       $('ansSingle').value = '';
       $('ansLabel').innerHTML = p.type === 'qty'
@@ -1792,13 +1474,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (trying) {
       var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">' + problemHeaderHTML(prob) + '</span></div>';
-      if (prob.type === 'mcq') {
-        rowsEl.innerHTML = headerHtml + '<div class="mcq-box" style="margin:0;"><p class="mcq-question" style="margin:0;">' + prob.q + '</p></div>';
-      } else {
-        rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz los cálculos en tu cuaderno y escribe abajo el resultado simplificado.</p>';
-      }
+      rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz los cálculos en tu cuaderno y escribe abajo el resultado simplificado.</p>';
     } else {
-      if (prob.type === 'qty' || prob.type === 'mix' || prob.type === 'mcq') {
+      if (prob.type === 'qty' || prob.type === 'mix') {
         var topQ = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">' + problemHeaderHTML(prob) + '</span></div>';
         rowsEl.innerHTML = topQ + steps[si].render();
       } else {
@@ -1809,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var no, txt, det = '';
     if (trying) {
       no = 'Ahora te toca';
-      txt = prob.type === 'mcq' ? 'Lee con atención las 4 opciones, marca la correcta y pulsa «Comprobar respuesta».' : 'Resuelve el ejercicio en tu cuaderno y comprueba tu resultado abajo.';
+      txt = 'Resuelve el ejercicio en tu cuaderno y comprueba tu resultado abajo.';
     } else {
       no = 'Paso ' + (si + 1) + ' de ' + n;
       txt = steps[si].text;
@@ -1854,26 +1532,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (trying) { trying = false; document.body.classList.remove('trying'); si = 0; updScore(); show(); }
     else { setTrying(true); }
   });
-  
-  $('giveupMcqStudy').addEventListener('click', function() { $('btnTry').click(); });
-  $('checkMcqStudy').addEventListener('click', function() {
-    var fb = $('fb');
-    if (selectedStudyMcq === null) {
-      fb.textContent = 'Selecciona primero una de las cuatro opciones (A, B, C o D).';
-      fb.className = 'fb no';
-      return;
-    }
-    tries++;
-    var chosen = prob.opts[selectedStudyMcq];
-    if (chosen.isCorrect) {
-      if (!scored) { scored = true; total++; if (tries === 1) right++; updScore(); }
-      fb.textContent = '¡Correcto! ' + prob.exp;
-      fb.className = 'fb ok';
-    } else {
-      fb.textContent = 'No es correcta. ' + prob.exp;
-      fb.className = 'fb no';
-    }
-  });
 
   $('giveupSingle').addEventListener('click', function () { $('btnTry').click(); });
   $('giveupFrac').addEventListener('click', function () { $('btnTry').click(); });
@@ -1903,7 +1561,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function checkFracAnswer() {
     var fb = $('fb');
     var sol = solveProblem(prob);
-    var rawN = $('ansNum').value.trim();
+    var rawN = $('ansNum').value.replace(/−/g, '-').trim();
     var rawD = $('ansDen').value.trim();
     var uN = Number(rawN), uD = Number(rawD);
     if (rawN === '' || rawD === '' || !Number.isInteger(uN) || !Number.isInteger(uD) || uD <= 0) {
@@ -1920,7 +1578,7 @@ document.addEventListener('DOMContentLoaded', function() {
       fb.textContent = 'El valor es equivalente, pero todavía se puede simplificar. Divide numerador y denominador entre ' + gcd(uN, uD) + '.';
       fb.className = 'fb no';
     } else {
-      fb.textContent = 'Todavía no. Revisa el denominador común y las operaciones.';
+      fb.textContent = 'Todavía no. Revisa la jerarquía de operaciones, el común denominador y los signos.';
       fb.className = 'fb no';
     }
   }
@@ -1966,14 +1624,13 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   /* =========================================================
-     MODO EXAMEN REAL (14 PREGUNTAS: 6 TEST + 8 PRÁCTICOS)
+     MODO EXAMEN REAL (15 EJERCICIOS: 5 DE NIVELES 1-3 + 10 COMBINADAS)
      ========================================================= */
-  var EXAM_TOTAL = 14;
-  var LETTERS = ['A', 'B', 'C', 'D'];
+  var EXAM_TOTAL = 15;
   var exam = {
     active: false, student: '', course: '', questions: [], currentIndex: 0,
     records: [], incidents: 0, questionLeaves: 0, qSeconds: 0, totalSeconds: 0,
-    interval: null, startTimeStr: '', selectedMcqIndex: null
+    interval: null, startTimeStr: ''
   };
 
   function drawFracCanvas(ctx, x, y, num, den, unknownSide) {
@@ -1983,14 +1640,57 @@ document.addEventListener('DOMContentLoaded', function() {
     var topTxt = (unknownSide === 'top') ? '?' : String(num);
     var botTxt = (unknownSide === 'bot') ? '?' : String(den);
     ctx.fillStyle = (unknownSide === 'top') ? '#B45309' : '#1E2A32';
-    ctx.fillText(topTxt, x, y - 18);
+    ctx.fillText(topTxt, x, y - 16);
     ctx.strokeStyle = '#1E2A32';
-    ctx.lineWidth = 2.4;
-    var w = Math.max(ctx.measureText(topTxt).width, ctx.measureText(botTxt).width, 26) + 10;
+    ctx.lineWidth = 2.2;
+    var w = Math.max(ctx.measureText(topTxt).width, ctx.measureText(botTxt).width, 22) + 8;
     ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.stroke();
     ctx.fillStyle = (unknownSide === 'bot') ? '#B45309' : '#1E2A32';
-    ctx.fillText(botTxt, x, y + 20);
+    ctx.fillText(botTxt, x, y + 18);
     ctx.restore();
+  }
+
+  /* Renderizado recursivo del árbol de fracciones en Canvas */
+  function measureTreeCanvas(ctx, node, lead) {
+    if (node.t === 'frac') {
+      var wFrac = Math.max(ctx.measureText(String(node.n)).width, ctx.measureText(String(node.d)).width, 22) + 12;
+      if (node.n < 0 && !lead) wFrac += 22;
+      return wFrac;
+    }
+    if (node.t === 'grp') {
+      return measureTreeCanvas(ctx, node.e, true) + 26;
+    }
+    var wl = measureTreeCanvas(ctx, node.l, isAddOp(node.op) ? lead : false);
+    var wr = measureTreeCanvas(ctx, node.r, false);
+    return wl + 28 + wr;
+  }
+
+  function drawTreeCanvas(ctx, node, leftX, cy, lead) {
+    if (node.t === 'frac') {
+      var wFrac = Math.max(ctx.measureText(String(node.n)).width, ctx.measureText(String(node.d)).width, 22) + 12;
+      var curX = leftX;
+      if (node.n < 0 && !lead) {
+        ctx.fillText('(', curX + 6, cy);
+        curX += 11;
+      }
+      drawFracCanvas(ctx, curX + wFrac / 2, cy, node.n, node.d, '');
+      curX += wFrac;
+      if (node.n < 0 && !lead) {
+        ctx.fillText(')', curX + 5, cy);
+        curX += 11;
+      }
+      return curX - leftX;
+    }
+    if (node.t === 'grp') {
+      ctx.fillText('(', leftX + 7, cy);
+      var innerW = drawTreeCanvas(ctx, node.e, leftX + 13, cy, true);
+      ctx.fillText(')', leftX + 13 + innerW + 6, cy);
+      return innerW + 26;
+    }
+    var lw = drawTreeCanvas(ctx, node.l, leftX, cy, isAddOp(node.op) ? lead : false);
+    ctx.fillText(node.op, leftX + lw + 14, cy);
+    var rw = drawTreeCanvas(ctx, node.r, leftX + lw + 28, cy, false);
+    return lw + 28 + rw;
   }
 
   function drawProtectedFracQuestion(q, studentName, qNum) {
@@ -2016,7 +1716,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ctx.restore();
 
     ctx.fillStyle = '#1E2A32';
-    ctx.font = 'bold 26px Georgia, serif';
+    ctx.font = 'bold 24px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     var cy = h / 2 + 2;
@@ -2028,41 +1728,24 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (q.type === 'simp') {
       ctx.fillText('Simplifica:', w / 2 - 70, cy);
       drawFracCanvas(ctx, w / 2 + 45, cy, q.num, q.den, '');
-    } else if (q.type === 'equiv') {
-      ctx.fillText('Halla ? :', w / 2 - 115, cy);
-      drawFracCanvas(ctx, w / 2 - 20, cy, q.n1, q.d1, '');
-      ctx.fillText('=', w / 2 + 30, cy);
-      drawFracCanvas(ctx, w / 2 + 80, cy, q.n2, q.d2, q.unknown === 'n2' ? 'top' : 'bot');
-    } else if (q.type === 'addsub' || q.type === 'muldiv') {
-      drawFracCanvas(ctx, w / 2 - 55, cy, q.a, q.b, '');
-      ctx.fillText(q.op, w / 2, cy);
-      drawFracCanvas(ctx, w / 2 + 55, cy, q.c, q.d, '');
-    } else if (q.type === 'comb') {
-      if (q.kind === 'noParen') {
-        drawFracCanvas(ctx, w / 2 - 110, cy, q.a, q.b, '');
-        ctx.fillText(q.op1, w / 2 - 55, cy);
-        drawFracCanvas(ctx, w / 2, cy, q.c, q.d, '');
-        ctx.fillText(q.op2, w / 2 + 55, cy);
-        drawFracCanvas(ctx, w / 2 + 110, cy, q.e, q.f, '');
-      } else {
-        ctx.fillText('(', w / 2 - 155, cy);
-        drawFracCanvas(ctx, w / 2 - 110, cy, q.a, q.b, '');
-        ctx.fillText(q.op1, w / 2 - 55, cy);
-        drawFracCanvas(ctx, w / 2, cy, q.c, q.d, '');
-        ctx.fillText(')', w / 2 + 45, cy);
-        ctx.fillText(q.op2, w / 2 + 80, cy);
-        drawFracCanvas(ctx, w / 2 + 130, cy, q.e, q.f, '');
+    } else if (q.type === 'mix') {
+      ctx.fillText('Número mixto:', w / 2 - 90, cy);
+      drawFracCanvas(ctx, w / 2 + 55, cy, q.num, q.den, '');
+    } else if (q.type === 'combTree') {
+      var totalW = measureTreeCanvas(ctx, q.tree, true);
+      if (totalW > w - 40) {
+        ctx.font = 'bold 20px Georgia, serif';
+        totalW = measureTreeCanvas(ctx, q.tree, true);
       }
+      drawTreeCanvas(ctx, q.tree, (w - totalW) / 2, cy, true);
     }
   }
 
   function plainProblemText(q) {
     if (q.type === 'qty') return q.num + '/' + q.den + ' de ' + q.total;
     if (q.type === 'simp') return 'Simplificar ' + q.num + '/' + q.den;
-    if (q.type === 'equiv') return q.n1 + '/' + q.d1 + ' = ' + (q.unknown === 'n2' ? '?/' + q.d2 : q.n2 + '/?');
-    if (q.type === 'addsub' || q.type === 'muldiv') return q.a + '/' + q.b + ' ' + q.op + ' ' + q.c + '/' + q.d;
-    if (q.kind === 'noParen') return q.a + '/' + q.b + ' ' + q.op1 + ' ' + q.c + '/' + q.d + ' ' + q.op2 + ' ' + q.e + '/' + q.f;
-    return '(' + q.a + '/' + q.b + ' ' + q.op1 + ' ' + q.c + '/' + q.d + ') ' + q.op2 + ' ' + q.e + '/' + q.f;
+    if (q.type === 'mix') return 'Mixto de ' + q.num + '/' + q.den;
+    return renderFPlain(q.tree, true);
   }
 
   $('btnTheory').addEventListener('click', function () {
@@ -2104,15 +1787,6 @@ document.addEventListener('DOMContentLoaded', function() {
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  function shuffleArray(arr) {
-    var copy = arr.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
-    }
-    return copy;
-  }
-
   function startExam() {
     var name = $('studentName').value.trim();
     var groupLetter = $('studentGroup').value.trim().toUpperCase();
@@ -2138,17 +1812,11 @@ document.addEventListener('DOMContentLoaded', function() {
     var now = new Date();
     exam.startTimeStr = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-    var selectedMcqs = shuffleArray(MCQ_BANK).slice(0, 6);
-    selectedMcqs.forEach(function(item) {
-      var indexedOpts = item.opts.map(function(txt, idx) { return { text: txt, isCorrect: idx === item.ans }; });
-      exam.questions.push({ kind: 'mcq', q: item.q, opts: shuffleArray(indexedOpts) });
-    });
-
+    // 5 preguntas de los 3 primeros niveles + 10 operaciones combinadas difíciles
     var baseSeed = Date.now() % 100000;
-    var plan = [1, 4, 5, 5, 6, 6, 7, 7];
+    var plan = [1, 1, 2, 2, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7];
     plan.forEach(function(lvl, i) {
       var qProb = createProblem(lvl, baseSeed + i * 53);
-      qProb.kind = 'practice';
       exam.questions.push(qProb);
     });
 
@@ -2173,49 +1841,31 @@ document.addEventListener('DOMContentLoaded', function() {
     var q = exam.questions[idx];
     exam.qSeconds = 0;
     exam.questionLeaves = 0;
-    exam.selectedMcqIndex = null;
 
     $('examCounter').textContent = 'Pregunta ' + (idx + 1) + ' de ' + EXAM_TOTAL;
     $('examProgressFill').style.width = (((idx + 1) / EXAM_TOTAL) * 100) + '%';
     $('examInputError').textContent = '';
 
-    if (q.kind === 'mcq') {
-      $('examMcqWrap').classList.remove('hidden');
-      $('examPracticeWrap').classList.add('hidden');
-      $('mcqQuestionText').textContent = q.q;
-      var cont = $('mcqOptionsContainer');
-      cont.innerHTML = '';
-
-      q.opts.forEach(function(opt, oIdx) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mcq-opt';
-        btn.innerHTML = '<span class="mcq-letter">' + LETTERS[oIdx] + '</span><span>' + opt.text + '</span>';
-        btn.addEventListener('click', function() {
-          exam.selectedMcqIndex = oIdx;
-          Array.from(cont.children).forEach(function(c, cIdx) {
-            c.classList.toggle('selected', cIdx === oIdx);
-          });
-          $('examInputError').textContent = '';
-        });
-        cont.appendChild(btn);
-      });
-      return;
-    }
-
-    $('examMcqWrap').classList.add('hidden');
     $('examPracticeWrap').classList.remove('hidden');
     drawProtectedFracQuestion(q, exam.student + ' (' + exam.course + ')', idx + 1);
 
     var sol = solveProblem(q);
+    $('examSingleGroup').classList.add('hidden');
+    $('examFracGroup').classList.add('hidden');
+    $('examMixGroup').classList.add('hidden');
+
     if (sol.mode === 'single') {
       $('examSingleGroup').classList.remove('hidden');
-      $('examFracGroup').classList.add('hidden');
-      $('examSinglePrefix').textContent = q.type === 'equiv' ? '? =' : '=';
+      $('examSinglePrefix').textContent = '=';
       $('examSingleInput').value = '';
       $('examSingleInput').focus();
+    } else if (sol.mode === 'mix') {
+      $('examMixGroup').classList.remove('hidden');
+      $('examMixIntInput').value = '';
+      $('examMixNumInput').value = '';
+      $('examMixDenInput').value = '';
+      $('examMixIntInput').focus();
     } else {
-      $('examSingleGroup').classList.add('hidden');
       $('examFracGroup').classList.remove('hidden');
       $('examNumInput').value = '';
       $('examDenInput').value = '';
@@ -2226,56 +1876,55 @@ document.addEventListener('DOMContentLoaded', function() {
   function submitCurrentExamAnswer(forced, reasonTag) {
     var idx = exam.currentIndex;
     var q = exam.questions[idx];
+    var sol = solveProblem(q);
 
-    if (q.kind === 'mcq') {
-      if (!forced && exam.selectedMcqIndex === null) {
-        $('examInputError').textContent = 'Selecciona una de las cuatro opciones antes de continuar.';
+    if (sol.mode === 'single') {
+      var raw = $('examSingleInput').value.trim();
+      var v = Number(raw);
+      if (!forced && (raw === '' || !Number.isInteger(v) || v <= 0)) {
+        $('examInputError').textContent = 'Introduce un número entero positivo antes de continuar.';
         return;
       }
-      var correctIdx = q.opts.findIndex(function(o) { return o.isCorrect; });
-      var isOkMcq = !forced && (exam.selectedMcqIndex === correctIdx);
       exam.records.push({
         num: idx + 1,
-        expr: 'Test: ' + q.q,
-        userAns: forced ? ('Anulada (' + reasonTag + ')') : (LETTERS[exam.selectedMcqIndex] + ') ' + q.opts[exam.selectedMcqIndex].text),
-        correctAns: LETTERS[correctIdx] + ') ' + q.opts[correctIdx].text,
+        expr: plainProblemText(q),
+        userAns: forced ? ('Anulada (' + reasonTag + ')') : String(v),
+        correctAns: String(sol.val),
         timeSpent: formatDuration(exam.qSeconds),
-        ok: isOkMcq
+        ok: !forced && (v === sol.val)
+      });
+    } else if (sol.mode === 'mix') {
+      var uW = Number($('examMixIntInput').value.trim());
+      var uMN = Number($('examMixNumInput').value.trim());
+      var uMD = Number($('examMixDenInput').value.trim());
+      if (!forced && (!Number.isInteger(uW) || !Number.isInteger(uMN) || !Number.isInteger(uMD) || uW <= 0 || uMN <= 0 || uMD <= 0)) {
+        $('examInputError').textContent = 'Completa la parte entera y la fracción propia (enteros positivos).';
+        return;
+      }
+      exam.records.push({
+        num: idx + 1,
+        expr: plainProblemText(q),
+        userAns: forced ? ('Anulada (' + reasonTag + ')') : (uW + ' + ' + uMN + '/' + uMD),
+        correctAns: sol.whole + ' + ' + sol.n + '/' + sol.d,
+        timeSpent: formatDuration(exam.qSeconds),
+        ok: !forced && (uW === sol.whole && uMN === sol.n && uMD === sol.d)
       });
     } else {
-      var sol = solveProblem(q);
-      if (sol.mode === 'single') {
-        var raw = $('examSingleInput').value.trim();
-        var v = Number(raw);
-        if (!forced && (raw === '' || !Number.isInteger(v) || v <= 0)) {
-          $('examInputError').textContent = 'Introduce un número entero positivo antes de continuar.';
-          return;
-        }
-        exam.records.push({
-          num: idx + 1,
-          expr: plainProblemText(q),
-          userAns: forced ? ('Anulada (' + reasonTag + ')') : String(v),
-          correctAns: String(sol.val),
-          timeSpent: formatDuration(exam.qSeconds),
-          ok: !forced && (v === sol.val)
-        });
-      } else {
-        var rawN = $('examNumInput').value.trim();
-        var rawD = $('examDenInput').value.trim();
-        var uN = Number(rawN), uD = Number(rawD);
-        if (!forced && (rawN === '' || rawD === '' || !Number.isInteger(uN) || !Number.isInteger(uD) || uD <= 0)) {
-          $('examInputError').textContent = 'Completa numerador y denominador (si es entero, pon 1 abajo).';
-          return;
-        }
-        exam.records.push({
-          num: idx + 1,
-          expr: plainProblemText(q),
-          userAns: forced ? ('Anulada (' + reasonTag + ')') : plainFrac(uN, uD),
-          correctAns: plainFrac(sol.n, sol.d),
-          timeSpent: formatDuration(exam.qSeconds),
-          ok: !forced && (uN === sol.n && uD === sol.d)
-        });
+      var rawN = $('examNumInput').value.replace(/−/g, '-').trim();
+      var rawD = $('examDenInput').value.trim();
+      var uN = Number(rawN), uD = Number(rawD);
+      if (!forced && (rawN === '' || rawD === '' || !Number.isInteger(uN) || !Number.isInteger(uD) || uD <= 0)) {
+        $('examInputError').textContent = 'Completa numerador y denominador (si es entero, pon 1 abajo).';
+        return;
       }
+      exam.records.push({
+        num: idx + 1,
+        expr: plainProblemText(q),
+        userAns: forced ? ('Anulada (' + reasonTag + ')') : plainFrac(uN, uD),
+        correctAns: plainFrac(sol.n, sol.d),
+        timeSpent: formatDuration(exam.qSeconds),
+        ok: !forced && (uN === sol.n && uD === sol.d)
+      });
     }
 
     exam.currentIndex++;
@@ -2284,11 +1933,12 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   $('btnStartExam').addEventListener('click', startExam);
-  $('btnSubmitMcq').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
   $('btnSubmitExamSingle').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
   $('btnSubmitExamFrac').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
+  $('btnSubmitExamMix').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
   $('examSingleInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
   $('examDenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
+  $('examMixDenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
 
   function registerCheatIncident(msg) {
     if (!exam.active) return;
@@ -2365,11 +2015,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* Inicializar */
-  var l0 = 1, s0 = randSeed();
+  var l0 = 7, s0 = randSeed();
   try {
     var q = new URLSearchParams(location.search);
     var ql = parseInt(q.get('nivel'), 10), qs = parseInt(q.get('ej'), 10);
-    if (ql >= 1 && ql <= 8) l0 = ql;
+    if (ql >= 1 && ql <= 7) l0 = ql;
     if (qs > 0) s0 = qs;
   } catch (err) {}
   load(l0, s0);
