@@ -760,7 +760,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var states = [cloneF(cur)];
     var guard = 0;
 
-    while (cur.t !== 'frac' && guard++ < 25) {
+    while (cur.t !== 'frac' && guard++ < 30) {
       var g = firstInnerGroupF(cur);
       var scope = g ? g.e : cur;
       var cand = [];
@@ -777,21 +777,23 @@ document.addEventListener('DOMContentLoaded', function() {
       var exprLeft = vfracSmart(L.n, L.d, 'sm');
       var exprRight = (R.n < 0) ? ('(' + vfracSmart(R.n, R.d, 'sm') + ')') : vfracSmart(R.n, R.d, 'sm');
       var pairHtml = exprLeft + ' ' + op + ' ' + exprRight;
+      var prefixWhere = g ? 'Dentro del paréntesis, ' : '';
 
       if (op === '·' || op === ':') {
         rawN = (op === '·') ? (L.n * R.n) : (L.n * R.d);
         rawD = (op === '·') ? (L.d * R.d) : (L.d * R.n);
+        if (rawD < 0) { rawN = -rawN; rawD = -rawD; }
         simp = simplify(rawN, rawD);
+
         var prodDesc = (op === '·')
-          ? (vfracForce(L.n + ' · ' + R.n, L.d + ' · ' + R.d, 'sm'))
-          : (vfracForce(L.n + ' · ' + R.d, L.d + ' · ' + R.n, 'sm'));
-        var wasSimp = (simp.d !== Math.abs(rawD) || simp.n !== (rawD < 0 ? -rawN : rawN));
-        descText = (g ? 'Dentro del paréntesis, calculamos ' : 'Calculamos ') +
-          (op === '·' ? 'la multiplicación ' : 'la división ') +
-          pairHtml + ' = ' + vfracSmart(simp.n, simp.d, 'sm') + '.';
-        detailText = (op === '·' ? 'Multiplicamos en línea: ' : 'Multiplicamos en cruz: ') +
-          prodDesc + ' = ' + vfracForce(rawN, rawD, 'sm') +
-          (wasSimp ? (', que simplificado da ' + vfracSmart(simp.n, simp.d, 'sm') + '.') : '.');
+          ? vfracForce(L.n + ' · ' + R.n, L.d + ' · ' + R.d, 'sm')
+          : vfracForce(L.n + ' · ' + R.d, L.d + ' · ' + R.n, 'sm');
+
+        var opVerb = (op === '·') ? 'multiplicamos en línea' : 'multiplicamos en cruz';
+        descText = prefixWhere + opVerb + ': ' + pairHtml + ' = ' + prodDesc + ' = ' + vfracForce(rawN, rawD, 'sm') + '.';
+        detailText = (op === '·')
+          ? ('Numerador por numerador (' + L.n + ' · ' + R.n + ' = ' + rawN + ') y denominador por denominador (' + L.d + ' · ' + R.d + ' = ' + rawD + ').')
+          : ('Numerador de la primera por denominador de la segunda (' + L.n + ' · ' + R.d + ' = ' + rawN + ') y denominador de la primera por numerador de la segunda (' + L.d + ' · ' + R.n + ' = ' + rawD + ').');
       } else {
         var M = lcm(L.d, R.d);
         var f1 = M / L.d, f2 = M / R.d;
@@ -799,36 +801,74 @@ document.addEventListener('DOMContentLoaded', function() {
         rawN = (op === '+') ? (n1 + n2) : (n1 - n2);
         rawD = M;
         simp = simplify(rawN, rawD);
-        var wasSimpA = (simp.d !== rawD);
-        descText = (g ? 'Dentro del paréntesis, calculamos ' : 'Calculamos ') +
-          (op === '+' ? 'la suma ' : 'la resta ') +
-          pairHtml + ' = ' + vfracSmart(simp.n, simp.d, 'sm') + '.';
-        detailText = (L.d === R.d)
-          ? ('Tienen el mismo denominador (' + M + '): operamos los numeradores (' + L.n + ' ' + op + ' ' + R.n + ' = ' + rawN + ') y dejamos el denominador ' + M + (wasSimpA ? (', simplificando hasta ' + vfracSmart(simp.n, simp.d, 'sm') + '.') : '.'))
-          : ('Reducimos a común denominador con m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + ': ' + vfracForce(n1, M, 'sm') + ' ' + op + ' ' + vfracForce(n2, M, 'sm') + ' = ' + vfracForce(rawN, M, 'sm') + (wasSimpA ? (', que simplificado es ' + vfracSmart(simp.n, simp.d, 'sm') + '.') : '.'));
+
+        if (L.d === R.d) {
+          descText = prefixWhere + 'tienen el mismo denominador (' + M + '): operamos los numeradores (' + L.n + ' ' + op + ' ' + R.n + ' = ' + rawN + ') y obtenemos ' + vfracForce(rawN, M, 'sm') + '.';
+          detailText = 'Al compartir denominador ' + M + ', se deja ese denominador y se ' + (op === '+' ? 'suman' : 'restan') + ' los numeradores.';
+        } else {
+          descText = prefixWhere + 'reducimos a común denominador con m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + ': ' +
+            vfracForce(n1, M, 'sm') + ' ' + op + ' ' + vfracForce(n2, M, 'sm') + ' = ' + vfracForce(rawN, M, 'sm') + '.';
+          detailText = 'Dividimos ' + M + ' entre cada denominador y multiplicamos por su numerador: ' +
+            M + ' : ' + L.d + ' · ' + L.n + ' = ' + n1 + ' y ' + M + ' : ' + R.d + ' · ' + R.n + ' = ' + n2 + '.';
+        }
       }
 
-      var next = cloneF(cur);
-      var resNode = fNode(simp.n, simp.d);
-      cur = collapseF(replaceF(next, t.id, resNode));
-      steps.push({
-        targetId: t.id,
-        resultId: resNode.id,
-        text: descText,
-        detail: detailText
-      });
-      states.push(cloneF(cur));
+      var canSimplify = (simp.n !== rawN || simp.d !== rawD);
+
+      if (canSimplify) {
+        // Paso A: Resultado sin simplificar (manteniendo la fracción sin simplificar en el árbol)
+        var rawNode = fRawNode(rawN, rawD);
+        var nextRaw = cloneF(cur);
+        // Importante: si estaba dentro de un paréntesis único (grp), no colapsamos aún hasta simplificar,
+        // o si colapsamos fuera del paréntesis, rawNode sigue visible para el siguiente paso.
+        cur = collapseF(replaceF(nextRaw, t.id, rawNode));
+        steps.push({
+          targetId: t.id,
+          resultId: rawNode.id,
+          text: descText,
+          detail: detailText
+        });
+        states.push(cloneF(cur));
+
+        // Paso B: Simplificación de rawNode -> simpNode
+        var divFactor = gcd(rawN, rawD);
+        var simpNode = fNode(simp.n, simp.d);
+        var nextSimp = cloneF(cur);
+        cur = collapseF(replaceF(nextSimp, rawNode.id, simpNode));
+        steps.push({
+          targetId: rawNode.id,
+          resultId: simpNode.id,
+          text: 'Simplificamos ' + vfracForce(rawN, rawD, 'sm') + ' dividiendo numerador y denominador entre ' + divFactor + ' y obtenemos ' + vfracSmart(simp.n, simp.d, 'sm') + '.',
+          detail: 'M.C.D.(' + Math.abs(rawN) + ', ' + rawD + ') = ' + divFactor + ' → ' + vfracForce(rawN + ' : ' + divFactor, rawD + ' : ' + divFactor, 'sm') + ' = ' + vfracSmart(simp.n, simp.d, 'sm') + '.'
+        });
+        states.push(cloneF(cur));
+      } else {
+        // Ya es irreducible (o entero con denominador 1)
+        var directNode = fNode(simp.n, simp.d);
+        var nextDirect = cloneF(cur);
+        cur = collapseF(replaceF(nextDirect, t.id, directNode));
+        steps.push({
+          targetId: t.id,
+          resultId: directNode.id,
+          text: descText,
+          detail: detailText
+        });
+        states.push(cloneF(cur));
+      }
     }
 
     if (steps.length > 0) {
       steps[steps.length - 1].text += ' Este es el resultado final irreducible.';
     }
 
+    var totalCalcSteps = steps.length;
     var uiSteps = [];
-    // Paso 0: Enunciado inicial sin sombrear (igual que en enteros)
+
+    // Paso 0: Enunciado inicial
     uiSteps.push({
-      text: 'Observa la expresión matemática de la derecha. Pulsa ▶ para dar el primer paso de la resolución siguiendo la jerarquía de operaciones (1.º paréntesis, 2.º multiplicaciones y divisiones, 3.º sumas y restas).',
-      detail: 'Resolvemos cada operación paso a paso: en naranja/ámbar verás la operación que se calcula y debajo en verde/azul su resultado.',
+      no: 'Enunciado',
+      text: 'Calcula la operación combinada y exprésala como una única fracción.',
+      detail: 'Pulsa ▶ para ir resolviendo paso a paso siguiendo la jerarquía: 1.º paréntesis, 2.º multiplicaciones y divisiones, 3.º sumas y restas.',
       render: function() {
         return '<div class="row last"><span class="eq">→</span><span class="expr">' + renderF(states[0], true, null, '') + '</span></div>';
       }
@@ -838,6 +878,7 @@ document.addEventListener('DOMContentLoaded', function() {
       (function(idx) {
         var isLast = (idx === steps.length - 1);
         uiSteps.push({
+          no: 'Paso ' + (idx + 1) + ' de ' + totalCalcSteps,
           text: steps[idx].text,
           detail: steps[idx].detail,
           render: function() {
@@ -1376,16 +1417,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
       var s0_clean = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracForce(p.a, p.b) + ' ' + p.op + ' ' + vfracForce(p.c, p.d) + '</span></div>';
       steps.push({
-        text: 'Observa la operación: como ' + vfracForce(p.a, p.b, 'sm') + ' y ' + vfracForce(p.c, p.d, 'sm') + ' tienen distinto denominador (' + p.b + ' y ' + p.d + '), calculamos primero el mínimo común múltiplo de los denominadores: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong>.',
+        no: 'Enunciado',
+        text: 'Calcula y simplifica la operación. Como ' + vfracForce(p.a, p.b, 'sm') + ' y ' + vfracForce(p.c, p.d, 'sm') + ' tienen distinto denominador (' + p.b + ' y ' + p.d + '), calculamos primero el mínimo común múltiplo de los denominadores: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong>.',
         detail: 'Pulsa ▶ para reducir a común denominador.',
         render: function() { return s0_clean; }
       });
       steps.push({
+        no: 'Paso 1 de ' + (canSimp ? 3 : 2),
         text: 'Reducimos a común denominador (' + M + '): dividimos <strong>' + M + '</strong> entre cada denominador antiguo y multiplicamos el resultado por su numerador, obteniendo ' + vfracForce(n1, M, 'sm') + ' ' + p.op + ' ' + vfracForce(n2, M, 'sm') + '.',
         detail: 'En los recuadros de abajo ves cada paso: denominador nuevo dividido entre denominador antiguo, y multiplicado por el numerador.',
         render: function() { return s0 + s1_res + mcmCardsHtml; }
       });
       steps.push({
+        no: 'Paso 2 de ' + (canSimp ? 3 : 2),
         text: (p.op === '+')
           ? ('Ya tienen el mismo denominador (' + M + '): sumamos los numeradores (' + n1 + ' + ' + n2 + ' = ' + rawN + ') y obtenemos ' + vfracForce(rawN, M, 'sm') + '.')
           : ('Ya tienen el mismo denominador (' + M + '): restamos los numeradores (' + n1 + ' − ' + n2 + ' = ' + rawN + ') y obtenemos ' + vfracForce(rawN, M, 'sm') + '.'),
@@ -1393,6 +1437,7 @@ document.addEventListener('DOMContentLoaded', function() {
         render: function() { return s0_clean + s1_hl + s2_res; }
       });
       steps.push({
+        no: canSimp ? 'Paso 3 de 3' : 'Comprobación',
         text: canSimp
           ? ('Simplificamos ' + vfracForce(rawN, M, 'sm') + ' dividiendo arriba y abajo entre ' + gcd(rawN, M) + ' para obtener la irreducible: ' + vfracSmart(simp.n, simp.d, 'sm') + '.')
           : ('Comprobamos que ' + vfracSmart(simp.n, simp.d, 'sm') + ' ya es irreducible (M.C.D. = 1).'),
@@ -1419,18 +1464,21 @@ document.addEventListener('DOMContentLoaded', function() {
       var m2_res = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(s6.n, s6.d) + '</span></span></div>';
 
       steps.push({
+        no: 'Enunciado',
         text: isMul
-          ? ('Para multiplicar ' + vfracForce(p.a, p.b, 'sm') + ' · ' + vfracForce(p.c, p.d, 'sm') + ' no hace falta común denominador: multiplicamos en línea (numerador por numerador y denominador por denominador).')
+          ? ('Calcula y simplifica el producto. Para multiplicar ' + vfracForce(p.a, p.b, 'sm') + ' · ' + vfracForce(p.c, p.d, 'sm') + ' no hace falta común denominador: multiplicamos en línea (numerador por numerador y denominador por denominador).')
           : ('Para dividir ' + vfracForce(p.a, p.b, 'sm') + ' : ' + vfracForce(p.c, p.d, 'sm') + ' multiplicamos en cruz (o multiplicamos la primera fracción por la inversa de la segunda).'),
         detail: 'Planteamos ' + vfracForce(topStr, botStr, 'sm') + '.',
         render: function() { return m0_clean; }
       });
       steps.push({
+        no: 'Paso 1 de ' + (g6 > 1 ? 2 : 1),
         text: 'Calculamos los productos ' + vfracForce(topStr, botStr, 'sm') + ' y obtenemos ' + vfracForce(rn, rd, 'sm') + '.',
         detail: isMul ? (p.a + ' · ' + p.c + ' = ' + rn + '  y  ' + p.b + ' · ' + p.d + ' = ' + rd + '.') : (p.a + ' · ' + p.d + ' = ' + rn + '  y  ' + p.b + ' · ' + p.c + ' = ' + rd + '.'),
         render: function() { return m0_hl + m1_res; }
       });
       steps.push({
+        no: g6 > 1 ? 'Paso 2 de 2' : 'Comprobación',
         text: g6 > 1
           ? ('Simplificamos ' + vfracForce(rn, rd, 'sm') + ' dividiendo arriba y abajo entre ' + g6 + ' hasta la fracción irreducible: ' + vfracSmart(s6.n, s6.d, 'sm') + '.')
           : ('La fracción ' + vfracSmart(s6.n, s6.d, 'sm') + ' ya es irreducible (M.C.D. = 1).'),
@@ -1538,7 +1586,7 @@ document.addEventListener('DOMContentLoaded', function() {
       no = 'Ahora te toca';
       txt = 'Resuelve el ejercicio en tu cuaderno y comprueba tu resultado abajo.';
     } else {
-      no = 'Paso ' + (si + 1) + ' de ' + n;
+      no = steps[si].no ? steps[si].no : ('Paso ' + (si + 1) + ' de ' + n);
       txt = steps[si].text;
       det = steps[si].detail;
     }
