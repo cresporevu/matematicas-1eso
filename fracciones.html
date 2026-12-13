@@ -821,10 +821,22 @@ document.addEventListener('DOMContentLoaded', function() {
             '<span class="step-op-line">' + pairHtml + ' = ' + vfracForce(L.n + ' ' + op + ' ' + R.n, M, 'sm') + ' = ' + vfracForce(rawN, M, 'sm') + '</span>';
           detailText = 'Al compartir denominador ' + M + ', se deja ese denominador y se ' + (op === '+' ? 'suman' : 'restan') + ' los numeradores.';
         } else {
-          descText = prefixWhere + 'reducimos a común denominador con m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + ':' +
-            '<span class="step-op-line">' + vfracForce(n1, M, 'sm') + ' ' + op + ' ' + vfracForce(n2, M, 'sm') + ' = ' + vfracForce(rawN, M, 'sm') + '</span>';
-          detailText = 'Dividimos ' + M + ' entre cada denominador y multiplicamos por su numerador: ' +
-            M + ' : ' + L.d + ' · ' + L.n + ' = ' + n1 + ' y ' + M + ' : ' + R.d + ' · ' + R.n + ' = ' + n2 + '.';
+          var conv1 = (L.d === M)
+            ? (vfracSmart(L.n, L.d, 'sm') + ' ya tiene denominador ' + M)
+            : (vfracSmart(L.n, L.d, 'sm') + ' → ' + M + ' : ' + L.d + ' · ' + (L.n < 0 ? '(' + L.n + ')' : L.n) + ' = ' + n1 + ' ⇒ ' + vfracForce(n1, M, 'sm'));
+          var conv2 = (R.d === M)
+            ? (vfracSmart(R.n, R.d, 'sm') + ' ya tiene denominador ' + M)
+            : (vfracSmart(R.n, R.d, 'sm') + ' → ' + M + ' : ' + R.d + ' · ' + (R.n < 0 ? '(' + R.n + ')' : R.n) + ' = ' + n2 + ' ⇒ ' + vfracForce(n2, M, 'sm'));
+
+          descText = prefixWhere + 'como tienen distinto denominador, calculamos <strong>m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + '</strong> y reducimos a común denominador (dividiendo ' + M + ' entre cada denominador y multiplicando por su numerador):' +
+            '<span class="step-op-line" style="font-family:inherit;font-weight:500;white-space:normal;line-height:1.7;">' +
+            '• ' + conv1 + '<br>' +
+            '• ' + conv2 +
+            '</span>' +
+            'Ahora ' + (op === '+' ? 'sumamos' : 'restamos') + ' los numeradores:' +
+            '<span class="step-op-line">' + pairHtml + ' = ' + vfracForce(n1, M, 'sm') + ' ' + op + ' ' + vfracForce(n2, M, 'sm') + ' = ' + vfracForce(rawN, M, 'sm') + '</span>';
+
+          detailText = 'Para pasar cada fracción a denominador ' + M + ', dividimos ' + M + ' entre el denominador antiguo para saber por cuánto se amplifica, y multiplicamos el resultado por el numerador.';
         }
       }
 
@@ -1440,10 +1452,22 @@ document.addEventListener('DOMContentLoaded', function() {
         detail: 'Pulsa ▶ para reducir a común denominador.',
         render: function() { return s0_clean; }
       });
+      var n5Conv1 = (p.b === M)
+        ? (vfracForce(p.a, p.b, 'sm') + ' ya tiene denominador ' + M)
+        : (vfracForce(p.a, p.b, 'sm') + ' → ' + M + ' : ' + p.b + ' · ' + p.a + ' = ' + n1 + ' ⇒ ' + vfracForce(n1, M, 'sm'));
+      var n5Conv2 = (p.d === M)
+        ? (vfracForce(p.c, p.d, 'sm') + ' ya tiene denominador ' + M)
+        : (vfracForce(p.c, p.d, 'sm') + ' → ' + M + ' : ' + p.d + ' · ' + p.c + ' = ' + n2 + ' ⇒ ' + vfracForce(n2, M, 'sm'));
+
       steps.push({
         no: 'Paso 1 de ' + (canSimp ? 3 : 2),
-        text: 'Reducimos a común denominador (' + M + ') dividiendo <strong>' + M + '</strong> entre cada denominador antiguo y multiplicando por su numerador:<span class="step-op-line">' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op + ' ' + vfracForce(p.c, p.d, 'sm') + ' = ' + vfracForce(n1, M, 'sm') + ' ' + p.op + ' ' + vfracForce(n2, M, 'sm') + '</span>',
-        detail: 'En los recuadros de abajo ves cada paso: denominador nuevo dividido entre denominador antiguo, y multiplicado por el numerador.',
+        text: 'Reducimos a común denominador con <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong> (dividimos ' + M + ' entre cada denominador y multiplicamos por su numerador):' +
+          '<span class="step-op-line" style="font-family:inherit;font-weight:500;white-space:normal;line-height:1.7;">' +
+          '• ' + n5Conv1 + '<br>' +
+          '• ' + n5Conv2 +
+          '</span>' +
+          '<span class="step-op-line">' + vfracForce(p.a, p.b, 'sm') + ' ' + p.op + ' ' + vfracForce(p.c, p.d, 'sm') + ' = ' + vfracForce(n1, M, 'sm') + ' ' + p.op + ' ' + vfracForce(n2, M, 'sm') + '</span>',
+        detail: 'En los recuadros de abajo ves cada paso detallado.',
         render: function() { return s0 + s1_res + mcmCardsHtml; }
       });
       steps.push({
