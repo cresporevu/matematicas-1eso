@@ -299,6 +299,15 @@
         </div>
       </div>
 
+      <!-- MODO D: Opciones tipo test para Nivel 8 -->
+      <div id="mcqStudyWrap" class="hidden">
+        <div class="mcq-options" id="studyMcqOptions" style="margin-bottom:12px;"></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <button class="btn" id="checkMcqStudy" type="button">Comprobar respuesta</button>
+          <button class="link" id="giveupMcqStudy" type="button">Ver explicación</button>
+        </div>
+      </div>
+
       <p class="fb" id="fb" role="status"></p>
       <p class="meta" id="score" hidden style="margin-top:10px;"></p>
     </div>
@@ -999,6 +1008,17 @@ document.addEventListener('DOMContentLoaded', function() {
     var r = mulberry(seed * 17 + level * 11);
     function pick(arr) { return arr[Math.floor(r() * arr.length)]; }
 
+    if (level === 8) {
+      var idx = Math.floor(r() * STUDY_MCQ_FRAC.length);
+      var item = STUDY_MCQ_FRAC[idx];
+      var indexed = item.opts.map(function(txt, i) { return { text: txt, isCorrect: i === item.ans }; });
+      for (var k = indexed.length - 1; k > 0; k--) {
+        var j = Math.floor(r() * (k + 1));
+        var tmp = indexed[k]; indexed[k] = indexed[j]; indexed[j] = tmp;
+      }
+      return { type: 'mcq', qIdx: idx, q: item.q, opts: indexed, exp: item.exp };
+    }
+
     if (level === 1) {
       var simpPool = [
         [12, 18], [18, 24], [12, 30], [20, 30], [24, 36], [18, 27],
@@ -1082,6 +1102,7 @@ document.addEventListener('DOMContentLoaded', function() {
      SOLUCIÓN EXACTA DE CADA EJERCICIO
      ========================================================= */
   function solveProblem(p) {
+    if (p.type === 'mcq') return { mode: 'mcq' };
     if (p.type === 'simp') {
       var s = simplify(p.num, p.den);
       return { mode: 'frac', n: s.n, d: s.d };
@@ -1132,6 +1153,7 @@ document.addEventListener('DOMContentLoaded', function() {
      CON FRACCIONES VERTICALES EN TODAS LAS DESCRIPCIONES
      ========================================================= */
   function problemHeaderHTML(p) {
+    if (p.type === 'mcq') return 'Cuestión teórica (' + (p.qIdx + 1) + ' de ' + STUDY_MCQ_FRAC.length + ')';
     if (p.type === 'simp') return 'Calcula la fracción irreducible de: ' + vfracForce(p.num, p.den);
     if (p.type === 'qty') return 'Calcula ' + vfracForce(p.num, p.den) + ' de ' + p.total;
     if (p.type === 'mix') return 'Escribe ' + vfracForce(p.num, p.den) + ' como suma de entero más fracción propia';
@@ -1148,6 +1170,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function buildSteps(p) {
     var steps = [];
+    if (p.type === 'mcq') {
+      var letters = ['A', 'B', 'C', 'D'];
+      var correctIdx = 0;
+      p.opts.forEach(function(o, i) { if (o.isCorrect) correctIdx = i; });
+      steps.push({
+        text: 'Lee atentamente el enunciado y analiza cada una de las 4 opciones (o activa «Ahora hazlo tú» para responder el test).',
+        detail: 'Recuerda la diferencia entre fracciones propias, impropias, equivalentes e irreducibles.',
+        render: function() {
+          var h = '<div class="mcq-box" style="margin:0;"><p class="mcq-question">' + p.q + '</p><div class="mcq-options">';
+          p.opts.forEach(function(o, i) {
+            h += '<div class="mcq-opt" style="cursor:default;"><span class="mcq-letter">' + letters[i] + '</span><span>' + o.text + '</span></div>';
+          });
+          h += '</div></div>';
+          return h;
+        }
+      });
+      steps.push({
+        text: 'La respuesta correcta es la opción ' + letters[correctIdx] + ': «' + p.opts[correctIdx].text + '».',
+        detail: p.exp,
+        render: function() {
+          var h = '<div class="mcq-box" style="margin:0;"><p class="mcq-question">' + p.q + '</p><div class="mcq-options">';
+          p.opts.forEach(function(o, i) {
+            var st = o.isCorrect ? 'border-color:var(--pri);background:rgba(23,105,90,.14);font-weight:700;' : 'opacity:.55;';
+            h += '<div class="mcq-opt" style="cursor:default;' + st + '"><span class="mcq-letter"' + (o.isCorrect ? ' style="background:var(--pri);color:var(--pri-ink);border-color:var(--pri);"' : '') + '>' + letters[i] + '</span><span>' + o.text + (o.isCorrect ? ' ✔' : '') + '</span></div>';
+          });
+          h += '</div><div class="summary-callout" style="margin-top:12px;"><strong>Explicación:</strong> ' + p.exp + '</div></div>';
+          return h;
+        }
+      });
+      return steps;
+    }
 
     // NIVEL 1: Reducción paso a paso + comprobación con M.C.D. de los términos originales
     if (p.type === 'simp') {
@@ -1493,6 +1546,145 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+
+  /* =========================================================
+     BANCO DE PREGUNTAS TIPO TEST PARA NIVEL 8 (FRACCIONES · 1.º ESO)
+     ========================================================= */
+  var STUDY_MCQ_FRAC = [
+    {
+      q: "¿Cuándo decimos que una fracción es propia?",
+      opts: [
+        "Cuando el numerador es menor que el denominador, por lo que su valor es menor que la unidad (< 1).",
+        "Cuando el numerador es mayor que el denominador (> 1).",
+        "Cuando el numerador y el denominador son iguales.",
+        "Cuando no se puede simplificar más."
+      ],
+      ans: 0,
+      exp: "Una fracción propia representa menos de una unidad completa: su numerador es menor que su denominador (por ejemplo, 3/5)."
+    },
+    {
+      q: "Si una fracción es impropia (como 11/4), ¿qué podemos asegurar sobre su valor?",
+      opts: [
+        "Es mayor que 1 y se puede expresar como la suma de un número natural más una fracción propia (2 + 3/4).",
+        "Es siempre menor que 1.",
+        "Es equivalente a 0.",
+        "No se puede representar en la recta numérica."
+      ],
+      ans: 0,
+      exp: "Al dividir 11 entre 4 obtenemos cociente 2 y resto 3, así que 11/4 = 2 + 3/4 (mayor que la unidad)."
+    },
+    {
+      q: "¿Cómo comprobamos rápidamente si dos fracciones a/b y c/d son equivalentes?",
+      opts: [
+        "Comprobando si sus productos cruzados son iguales: a · d = b · c.",
+        "Comprobando si a + d = b + c.",
+        "Viendo si tienen el mismo numerador.",
+        "Restando los numeradores y los denominadores."
+      ],
+      ans: 0,
+      exp: "Dos fracciones son equivalentes cuando representan la misma cantidad, lo que ocurre exactamente cuando a · d = b · c."
+    },
+    {
+      q: "¿Qué ocurre si sumamos o restamos un mismo número al numerador y al denominador de una fracción (por ejemplo, pasar de 2/3 a 3/4)?",
+      opts: [
+        "La fracción cambia de valor; para obtener fracciones equivalentes hay que multiplicar o dividir ambos términos por el mismo número distinto de 0.",
+        "Se obtiene siempre una fracción equivalente.",
+        "Se obtiene la fracción irreducible.",
+        "El resultado siempre vale 1."
+      ],
+      ans: 0,
+      exp: "Solo multiplicando (amplificación) o dividiendo (simplificación) numerador y denominador por un mismo número distinto de cero se conserva el valor de la fracción."
+    },
+    {
+      q: "¿Cuándo sabemos que una fracción es irreducible?",
+      opts: [
+        "Cuando su numerador y su denominador no tienen ningún divisor común distinto de 1 (es decir, M.C.D.(num, den) = 1).",
+        "Cuando el numerador es un número impar.",
+        "Cuando el denominador es mayor que el numerador.",
+        "Cuando el numerador vale 2."
+      ],
+      ans: 0,
+      exp: "Una fracción es irreducible cuando ya no se puede dividir arriba y abajo entre ningún divisor común mayor que 1."
+    },
+    {
+      q: "Si dos fracciones tienen el mismo numerador positivo (por ejemplo, 5/7 y 5/9), ¿cuál de ellas es mayor?",
+      opts: [
+        "5/7, porque al dividir 5 unidades en menos partes iguales (7), cada trozo es más grande.",
+        "5/9, porque 9 es mayor que 7.",
+        "Son iguales porque tienen el mismo numerador.",
+        "No se pueden comparar sin hacer el m.c.m."
+      ],
+      ans: 0,
+      exp: "A igual numerador, es mayor la fracción que tiene menor denominador (trozos más grandes)."
+    },
+    {
+      q: "Para sumar o restar fracciones con distinto denominador, ¿qué denominador común conviene elegir?",
+      opts: [
+        "El mínimo común múltiplo (m.c.m.) de los denominadores.",
+        "El máximo común divisor (M.C.D.) de los denominadores.",
+        "La suma de todos los denominadores.",
+        "El mayor de los numeradores."
+      ],
+      ans: 0,
+      exp: "Reducir a común denominador usando el m.c.m. evita trabajar con números innecesariamente grandes."
+    },
+    {
+      q: "Una vez que dos fracciones tienen el mismo denominador, ¿cómo se suman o restan?",
+      opts: [
+        "Se suman o restan los numeradores y se deja el mismo denominador común.",
+        "Se suman los numeradores y también se suman los denominadores.",
+        "Se multiplican los numeradores y se deja el denominador.",
+        "Se restan ambos denominadores."
+      ],
+      ans: 0,
+      exp: "Con igual denominador se operan únicamente los numeradores y se mantiene el denominador común."
+    },
+    {
+      q: "¿Cómo se multiplican dos fracciones a/b · c/d?",
+      opts: [
+        "En línea: numerador por numerador y denominador por denominador (a · c) / (b · d).",
+        "En cruz: (a · d) / (b · c).",
+        "Reduciendo primero a común denominador.",
+        "Sumando los numeradores y multiplicando denominadores."
+      ],
+      ans: 0,
+      exp: "El producto de fracciones se realiza en línea: se multiplican los numeradores entre sí y los denominadores entre sí."
+    },
+    {
+      q: "¿Qué es la fracción inversa de 3/7 y qué ocurre al multiplicarlas?",
+      opts: [
+        "Es 7/3 (intercambiando numerador y denominador), y su producto siempre da 1.",
+        "Es −3/7, y su producto da 0.",
+        "Es 3/7, y su producto da 9/49.",
+        "Es 1/3, y su producto da 1/7."
+      ],
+      ans: 0,
+      exp: "La fracción inversa de a/b es b/a (con a, b ≠ 0), y al multiplicarlas resulta (a · b)/(b · a) = 1."
+    },
+    {
+      q: "Para dividir dos fracciones a/b : c/d, ¿qué procedimiento es correcto?",
+      opts: [
+        "Multiplicar la primera fracción por la inversa de la segunda (o multiplicar en cruz: (a · d) / (b · c)).",
+        "Dividir numerador entre numerador y denominador entre denominador siempre.",
+        "Multiplicar en línea (a · c) / (b · d).",
+        "Buscar primero el mínimo común múltiplo."
+      ],
+      ans: 0,
+      exp: "Dividir entre c/d equivale a multiplicar por su inversa d/c, lo que coincide con el producto en cruz (a · d)/(b · c)."
+    },
+    {
+      q: "En una clase de 30 alumnos, 2/5 han elegido francés. ¿Cómo calculamos cuántos alumnos son?",
+      opts: [
+        "Dividiendo 30 entre 5 (6 alumnos por quinto) y multiplicando por 2: 12 alumnos.",
+        "Multiplicando 30 por 5 y dividiendo entre 2: 75 alumnos.",
+        "Sumando 30 + 2 + 5 = 37 alumnos.",
+        "Dividiendo 30 entre 2: 15 alumnos."
+      ],
+      ans: 0,
+      exp: "Para hallar la fracción a/b de una cantidad N, dividimos N entre el denominador b y multiplicamos por el numerador a: (30 : 5) · 2 = 12."
+    }
+  ];
+
   /* =========================================================
      CONTROLADOR DE MODO ESTUDIO (7 NIVELES)
      ========================================================= */
@@ -1503,7 +1695,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'Fracciones equivalentes (término que falta)',
     'Suma y resta de fracciones',
     'Multiplicación y división de fracciones',
-    'Operaciones combinadas (jerarquía)'
+    'Operaciones combinadas (jerarquía)',
+    'Teoría y conceptos clave (Tipo test · 12 preguntas)'
   ];
 
   var rowsEl = $('rows'), dotsEl = $('dots'), sel = $('level');
@@ -1518,13 +1711,40 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function randSeed() { return 10000 + Math.floor(Math.random() * 89999); }
 
+  var selectedStudyMcq = null;
+  var LETTERS_FRAC = ['A', 'B', 'C', 'D'];
+  function renderStudyMcqOptions() {
+    selectedStudyMcq = null;
+    var cont = $('studyMcqOptions');
+    cont.innerHTML = '';
+    if (!prob || prob.type !== 'mcq') return;
+    prob.opts.forEach(function(opt, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mcq-opt';
+      btn.innerHTML = '<span class="mcq-letter">' + LETTERS_FRAC[idx] + '</span><span>' + opt.text + '</span>';
+      btn.addEventListener('click', function() {
+        selectedStudyMcq = idx;
+        Array.prototype.forEach.call(cont.children, function(c, j) {
+          c.classList.toggle('selected', j === idx);
+        });
+      });
+      cont.appendChild(btn);
+    });
+  }
+
   function configureInputsForProblem(p) {
     var sol = solveProblem(p);
     $('singleInputWrap').classList.add('hidden');
     $('fracInputWrap').classList.add('hidden');
     $('mixInputWrap').classList.add('hidden');
+    $('mcqStudyWrap').classList.add('hidden');
 
-    if (sol.mode === 'single') {
+    if (sol.mode === 'mcq') {
+      $('mcqStudyWrap').classList.remove('hidden');
+      $('ansLabel').textContent = 'Selecciona la única opción verdadera:';
+      renderStudyMcqOptions();
+    } else if (sol.mode === 'single') {
       $('singleInputWrap').classList.remove('hidden');
       $('ansSingle').value = '';
       $('ansLabel').innerHTML = p.type === 'qty'
@@ -1572,9 +1792,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (trying) {
       var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">' + problemHeaderHTML(prob) + '</span></div>';
-      rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz los cálculos en tu cuaderno y escribe abajo el resultado simplificado.</p>';
+      if (prob.type === 'mcq') {
+        rowsEl.innerHTML = headerHtml + '<div class="mcq-box" style="margin:0;"><p class="mcq-question" style="margin:0;">' + prob.q + '</p></div>';
+      } else {
+        rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz los cálculos en tu cuaderno y escribe abajo el resultado simplificado.</p>';
+      }
     } else {
-      if (prob.type === 'qty' || prob.type === 'mix') {
+      if (prob.type === 'qty' || prob.type === 'mix' || prob.type === 'mcq') {
         var topQ = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">' + problemHeaderHTML(prob) + '</span></div>';
         rowsEl.innerHTML = topQ + steps[si].render();
       } else {
@@ -1585,7 +1809,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var no, txt, det = '';
     if (trying) {
       no = 'Ahora te toca';
-      txt = 'Resuelve el ejercicio en tu cuaderno y comprueba tu resultado abajo.';
+      txt = prob.type === 'mcq' ? 'Lee con atención las 4 opciones, marca la correcta y pulsa «Comprobar respuesta».' : 'Resuelve el ejercicio en tu cuaderno y comprueba tu resultado abajo.';
     } else {
       no = 'Paso ' + (si + 1) + ' de ' + n;
       txt = steps[si].text;
@@ -1630,6 +1854,27 @@ document.addEventListener('DOMContentLoaded', function() {
     if (trying) { trying = false; document.body.classList.remove('trying'); si = 0; updScore(); show(); }
     else { setTrying(true); }
   });
+  
+  $('giveupMcqStudy').addEventListener('click', function() { $('btnTry').click(); });
+  $('checkMcqStudy').addEventListener('click', function() {
+    var fb = $('fb');
+    if (selectedStudyMcq === null) {
+      fb.textContent = 'Selecciona primero una de las cuatro opciones (A, B, C o D).';
+      fb.className = 'fb no';
+      return;
+    }
+    tries++;
+    var chosen = prob.opts[selectedStudyMcq];
+    if (chosen.isCorrect) {
+      if (!scored) { scored = true; total++; if (tries === 1) right++; updScore(); }
+      fb.textContent = '¡Correcto! ' + prob.exp;
+      fb.className = 'fb ok';
+    } else {
+      fb.textContent = 'No es correcta. ' + prob.exp;
+      fb.className = 'fb no';
+    }
+  });
+
   $('giveupSingle').addEventListener('click', function () { $('btnTry').click(); });
   $('giveupFrac').addEventListener('click', function () { $('btnTry').click(); });
   $('giveupMix').addEventListener('click', function () { $('btnTry').click(); });
@@ -2124,7 +2369,7 @@ document.addEventListener('DOMContentLoaded', function() {
   try {
     var q = new URLSearchParams(location.search);
     var ql = parseInt(q.get('nivel'), 10), qs = parseInt(q.get('ej'), 10);
-    if (ql >= 1 && ql <= 7) l0 = ql;
+    if (ql >= 1 && ql <= 8) l0 = ql;
     if (qs > 0) s0 = qs;
   } catch (err) {}
   load(l0, s0);

@@ -223,3 +223,28 @@ body:not(.trying) .try{display:none}
 .mcq-opt.selected{border-color:var(--pri);background:rgba(23,105,90,.12);font-weight:700}
 .mcq-letter{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:.88rem;flex-shrink:0;color:var(--pri)}
 .mcq-opt.selected .mcq-letter{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+
+/* =========================================================
+   POTENCIAS Y RAÍCES (potencias.html) Y ENTEROS SVG/RECTA (enteros.html)
+   ========================================================= */
+.sqrt-box{display:inline-flex;align-items:center;font-family:var(--math);font-size:1.05em}
+.sqrt-rad{border-top:2px solid currentColor;padding:0 4px 0 2px;margin-left:-1px}
+.squares-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.86rem;text-align:center;font-family:var(--math)}
+.squares-table th,.squares-table td{border:1.5px solid var(--line);padding:5px 4px}
+.squares-table th{background:rgba(23,105,90,.12);color:var(--pri);font-weight:800;font-family:var(--ui)}
+
+.theory-warn{margin-top:10px;padding:9px 12px;border-left:4px solid var(--warn);background:rgba(180,69,43,.1);border-radius:0 10px 10px 0;font-size:.92rem}
+
+/* Recta numérica interactiva en enteros.html */
+.nline-box{margin-top:12px;padding:12px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.nline-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:.92rem}
+.nline-ctrl input[type="range"]{flex:1;min-width:160px;accent-color:var(--pri);cursor:pointer}
+.nline-readout{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:.92rem}
+.nline-pill{padding:5px 11px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font-weight:700}
+
+/* Entrada doble (base^exp o raíz entera entre dos números) */
+.dual-input{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dual-input input{width:6ch!important;text-align:center}
+.pow-input-wrap{display:inline-flex;align-items:flex-start;gap:3px}
+.pow-input-wrap input.base-in{width:5.5ch!important;text-align:center}
+.pow-input-wrap input.exp-in{width:4ch!important;font-size:1.05rem!important;padding:4px 6px!important;margin-top:-6px;text-align:center}

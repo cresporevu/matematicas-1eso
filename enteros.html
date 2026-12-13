@@ -47,11 +47,18 @@
   <section class="board" aria-label="Resolución">
     <div id="rows"></div>
     <div class="try">
-      <label for="ans">¿Cuánto da? Escribe el resultado:</label>
-      <div class="line">
+      <label for="ans" id="ansLabel">¿Cuánto da? Escribe el resultado:</label>
+      <div class="line" id="numInputWrap">
         <input id="ans" type="text" inputmode="text" autocomplete="off" placeholder="−7">
         <button class="btn" id="check" type="button">Comprobar</button>
         <button class="link" id="giveup" type="button">Ver la resolución</button>
+      </div>
+      <div id="mcqStudyWrap" class="hidden">
+        <div class="mcq-options" id="studyMcqOptions" style="margin-bottom:12px;"></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <button class="btn" id="checkMcqStudy" type="button">Comprobar respuesta</button>
+          <button class="link" id="giveupMcqStudy" type="button">Ver explicación</button>
+        </div>
       </div>
       <p class="fb" id="fb" role="status"></p>
       <p class="meta" id="score" hidden style="margin-top:10px;"></p>
@@ -476,6 +483,145 @@ document.addEventListener('DOMContentLoaded', function() {
     return last;
   }
 
+
+  /* =========================================================
+     BANCO DE PREGUNTAS TIPO TEST PARA NIVEL 6 (NÚMEROS ENTEROS · 1.º ESO)
+     ========================================================= */
+  var STUDY_MCQ_ENT = [
+    {
+      q: "¿Qué representa el valor absoluto de un número entero, escrito |a|?",
+      opts: [
+        "La distancia de ese número al 0 en la recta numérica, por lo que siempre es positivo o cero.",
+        "El mismo número pero cambiado de signo.",
+        "Siempre un número entero negativo.",
+        "El resultado de dividir el número entre 2."
+      ],
+      ans: 0,
+      exp: "El valor absoluto mide la distancia al cero en la recta numérica: por ejemplo, |−7| = 7 y |+7| = 7."
+    },
+    {
+      q: "¿Cuál de las siguientes desigualdades entre números enteros es verdadera?",
+      opts: [
+        "−8 < −3",
+        "−2 < −9",
+        "0 < −4",
+        "−5 > +1"
+      ],
+      ans: 0,
+      exp: "En la recta numérica, cuanto más a la izquierda está un número negativo, menor es: −8 está a la izquierda de −3, luego −8 < −3."
+    },
+    {
+      q: "¿Cuál es el opuesto del opuesto de −6, es decir, Op(Op(−6))?",
+      opts: [
+        "−6",
+        "+6",
+        "0",
+        "−12"
+      ],
+      ans: 0,
+      exp: "El opuesto de −6 es +6, y el opuesto de +6 vuelve a ser −6."
+    },
+    {
+      q: "Si sumamos dos números enteros negativos, por ejemplo (−5) + (−9), ¿qué obtenemos?",
+      opts: [
+        "Otro número entero negativo (−14), porque sumamos sus valores absolutos y conservamos el signo menos.",
+        "Un número positivo (+14), porque menos por menos es más.",
+        "Un número positivo (+4).",
+        "Siempre cero."
+      ],
+      ans: 0,
+      exp: "Al sumar enteros del mismo signo se suman sus valores absolutos (5 + 9 = 14) y se deja el signo común (−14)."
+    },
+    {
+      q: "Al sumar dos números enteros de distinto signo, como (+4) + (−11), ¿qué signo tiene el resultado?",
+      opts: [
+        "El signo del sumando con mayor valor absoluto: como |−11| > |+4|, el resultado es negativo (−7).",
+        "Siempre positivo (+7).",
+        "Siempre negativo, sin importar los números.",
+        "El signo del número que aparece primero (+7)."
+      ],
+      ans: 0,
+      exp: "Para sumar enteros de distinto signo se restan sus valores absolutos (11 − 4 = 7) y se pone el signo del que tiene mayor valor absoluto (−7)."
+    },
+    {
+      q: "Si multiplicamos o dividimos dos números enteros negativos, ¿qué signo tiene el resultado?",
+      opts: [
+        "Positivo (+), según la regla de los signos (− · − = + y − : − = +).",
+        "Negativo (−), porque ambos factores son negativos.",
+        "Depende de cuál de los dos sea mayor en valor absoluto.",
+        "Siempre da 0."
+      ],
+      ans: 0,
+      exp: "En multiplicación y división de enteros, signos iguales dan resultado positivo (− · − = +) y signos distintos dan resultado negativo."
+    },
+    {
+      q: "¿Cuánto vale el producto (−1) · (−1) · (−1) · (−1) · (−1) (cinco factores iguales a −1)?",
+      opts: [
+        "−1, porque hay un número impar de factores negativos.",
+        "+1, porque menos por menos es más.",
+        "−5",
+        "+5"
+      ],
+      ans: 0,
+      exp: "Cada pareja de signos negativos da positivo (+1), y al haber un número impar de factores negativos (5), el producto final es −1."
+    },
+    {
+      q: "Al quitar un paréntesis precedido de un signo menos, como en 10 − (3 − 8), ¿qué ocurre con los signos de dentro?",
+      opts: [
+        "Cambian todos los signos interiores: queda 10 − 3 + 8 = 15.",
+        "Se mantienen iguales: queda 10 − 3 − 8 = −1.",
+        "Solo cambia el signo del primer número del paréntesis.",
+        "Se multiplican los dos números de dentro."
+      ],
+      ans: 0,
+      exp: "Un signo menos delante de un paréntesis equivale a multiplicar por −1, por lo que cambia el signo de todos los términos de su interior."
+    },
+    {
+      q: "En la expresión combinada 12 − 4 · (−2), ¿qué operación debe realizarse en primer lugar?",
+      opts: [
+        "La multiplicación 4 · (−2), porque tiene prioridad sobre la resta.",
+        "La resta 12 − 4, porque está más a la izquierda.",
+        "Cualquiera de las dos, porque dan el mismo resultado.",
+        "Cambiar el signo del 12."
+      ],
+      ans: 0,
+      exp: "Por jerarquía de operaciones, multiplicaciones y divisiones se calculan antes que sumas y restas: 12 − (−8) = 12 + 8 = 20."
+    },
+    {
+      q: "En la expresión 24 : (−6) · 2, donde solo hay división y multiplicación seguidas, ¿en qué orden se opera?",
+      opts: [
+        "De izquierda a derecha: primero 24 : (−6) = −4, y después (−4) · 2 = −8.",
+        "Siempre la multiplicación antes que la división: (−6) · 2 = −12 y luego 24 : (−12) = −2.",
+        "Primero los números positivos y luego los negativos.",
+        "El orden no altera el resultado."
+      ],
+      ans: 0,
+      exp: "Multiplicaciones y divisiones tienen el mismo nivel de prioridad, así que cuando aparecen seguidas sin paréntesis se resuelven de izquierda a derecha."
+    },
+    {
+      q: "Un ascensor está en el sótano −2, sube 7 plantas y luego baja 6 plantas. ¿En qué planta termina?",
+      opts: [
+        "En la planta −1, porque −2 + 7 − 6 = −1.",
+        "En la planta +1, porque −2 + 7 − 6 = +1.",
+        "En la planta −3.",
+        "En la planta 0."
+      ],
+      ans: 0,
+      exp: "Partiendo de −2: al subir 7 llega a −2 + 7 = +5, y al bajar 6 queda en +5 − 6 = −1."
+    },
+    {
+      q: "¿Qué temperatura hay si a las 6:00 marcaba −4 °C y a mediodía ha subido 11 °C?",
+      opts: [
+        "+7 °C",
+        "−7 °C",
+        "+15 °C",
+        "−15 °C"
+      ],
+      ans: 0,
+      exp: "Subir 11 grados significa sumar +11: (−4) + 11 = +7 °C."
+    }
+  ];
+
   /* =========================================================
      LÓGICA DE MODO ESTUDIO
      ========================================================= */
@@ -484,7 +630,8 @@ document.addEventListener('DOMContentLoaded', function() {
     'Suma y resta de tres números',
     'Multiplicar y dividir (regla de los signos)',
     'Operaciones combinadas',
-    'Combinadas con paréntesis'
+    'Combinadas con paréntesis',
+    'Teoría y conceptos clave (Tipo test · 12 preguntas)'
   ];
   function $(id) { return document.getElementById(id); }
   var rowsEl = $('rows'), dotsEl = $('dots');
@@ -500,19 +647,67 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function randSeed() { return 10000 + Math.floor(Math.random() * 89999); }
 
+  var mcqProb = null;
+  var selectedStudyMcq = null;
+  var LETTERS_ENT = ['A', 'B', 'C', 'D'];
+
+  function renderStudyMcqOptions() {
+    selectedStudyMcq = null;
+    var cont = $('studyMcqOptions');
+    cont.innerHTML = '';
+    if (!mcqProb) return;
+    mcqProb.opts.forEach(function(opt, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mcq-opt';
+      btn.innerHTML = '<span class="mcq-letter">' + LETTERS_ENT[idx] + '</span><span>' + opt.text + '</span>';
+      btn.addEventListener('click', function() {
+        selectedStudyMcq = idx;
+        Array.prototype.forEach.call(cont.children, function(c, j) {
+          c.classList.toggle('selected', j === idx);
+        });
+      });
+      cont.appendChild(btn);
+    });
+  }
+
   function load(l, s) {
     level = l; seed = s; sel.value = l;
-    expr = genExercise(level, seed);
-    var sol = solve(expr);
-    states = sol.states; steps = sol.steps; result = evalN(expr);
     si = 0; tries = 0; scored = false;
     $('seedv').textContent = seed;
+
+    if (level === 6) {
+      var idx = Math.abs(seed * 17 + 5) % STUDY_MCQ_ENT.length;
+      var item = STUDY_MCQ_ENT[idx];
+      var indexed = item.opts.map(function(txt, i) { return { text: txt, isCorrect: i === item.ans }; });
+      var r = (seed * 9301 + 49297) % 233280;
+      for (var k = indexed.length - 1; k > 0; k--) {
+        r = (r * 9301 + 49297) % 233280;
+        var j = r % (k + 1);
+        var tmp = indexed[k]; indexed[k] = indexed[j]; indexed[j] = tmp;
+      }
+      mcqProb = { qIdx: idx, q: item.q, opts: indexed, exp: item.exp };
+      steps = [{ text: 'Análisis', detail: '' }, { text: 'Solución', detail: item.exp }];
+      $('numInputWrap').classList.add('hidden');
+      $('mcqStudyWrap').classList.remove('hidden');
+      $('ansLabel').textContent = 'Selecciona la única opción verdadera:';
+      renderStudyMcqOptions();
+    } else {
+      mcqProb = null;
+      expr = genExercise(level, seed);
+      var sol = solve(expr);
+      states = sol.states; steps = sol.steps; result = evalN(expr);
+      $('numInputWrap').classList.remove('hidden');
+      $('mcqStudyWrap').classList.add('hidden');
+      $('ansLabel').textContent = '¿Cuánto da? Escribe el resultado:';
+    }
+
     dotsEl.innerHTML = '';
     steps.forEach(function (_, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', 'Ir al paso ' + (i + 1));
-      b.addEventListener('click', function () { si = i + 1; show(); });
+      b.addEventListener('click', function () { si = level === 6 ? i : i + 1; show(); });
       dotsEl.appendChild(b);
     });
     $('ans').value = ''; $('fb').textContent = ''; $('fb').className = 'fb';
@@ -523,6 +718,40 @@ document.addEventListener('DOMContentLoaded', function() {
   function show() {
     var n = steps.length;
     if (trying) si = 0;
+    if (level === 6 && mcqProb) {
+      var correctIdx = 0;
+      mcqProb.opts.forEach(function(o, i) { if (o.isCorrect) correctIdx = i; });
+      var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.2rem,2.5vw,1.7rem);">Cuestión teórica (' + (mcqProb.qIdx + 1) + ' de ' + STUDY_MCQ_ENT.length + ')</span></div>';
+      if (trying) {
+        rowsEl.innerHTML = headerHtml + '<div class="mcq-box" style="margin:0;"><p class="mcq-question" style="margin:0;">' + mcqProb.q + '</p></div>';
+        $('no').textContent = 'Ahora te toca';
+        $('txt').textContent = 'Lee las 4 opciones, marca la correcta y pulsa «Comprobar respuesta».';
+        var d0 = $('det'); d0.textContent = ''; d0.hidden = true;
+      } else {
+        var h = '<div class="mcq-box" style="margin:0;"><p class="mcq-question">' + mcqProb.q + '</p><div class="mcq-options">';
+        mcqProb.opts.forEach(function(o, i) {
+          var st = (si === 1) ? (o.isCorrect ? 'border-color:var(--pri);background:rgba(23,105,90,.14);font-weight:700;' : 'opacity:.55;') : '';
+          h += '<div class="mcq-opt" style="cursor:default;' + st + '"><span class="mcq-letter"' + (si === 1 && o.isCorrect ? ' style="background:var(--pri);color:var(--pri-ink);border-color:var(--pri);"' : '') + '>' + LETTERS_ENT[i] + '</span><span>' + o.text + (si === 1 && o.isCorrect ? ' ✔' : '') + '</span></div>';
+        });
+        h += '</div>';
+        if (si === 1) h += '<div class="summary-callout" style="margin-top:12px;"><strong>Explicación:</strong> ' + mcqProb.exp + '</div>';
+        h += '</div>';
+        rowsEl.innerHTML = headerHtml + h;
+        $('no').textContent = 'Paso ' + (si + 1) + ' de 2';
+        $('txt').textContent = si === 0
+          ? 'Lee el enunciado y analiza cada afirmación (o pulsa «Ahora hazlo tú» para responder).'
+          : 'La respuesta correcta es la opción ' + LETTERS_ENT[correctIdx] + ': «' + mcqProb.opts[correctIdx].text + '».';
+        var d1 = $('det'); d1.textContent = mcqProb.exp; d1.hidden = !(detail && si === 1);
+      }
+      $('more').textContent = detail ? 'Ocultar el detalle' : 'Quiero más detalle';
+      var db = dotsEl.children;
+      for (var m = 0; m < db.length; m++) db[m].className = (m === si) ? 'on' : (m < si ? 'done' : '');
+      $('bPrev').disabled = si === 0;
+      $('bNext').disabled = si === 1;
+      $('btnTry').textContent = trying ? 'Ver la resolución' : 'Ahora hazlo tú';
+      return;
+    }
+
     rowsEl.innerHTML = '';
     for (var r = 0; r <= si; r++) {
       var row = document.createElement('div');
@@ -558,7 +787,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $('btnTry').textContent = trying ? 'Ver la resolución' : 'Ahora hazlo tú';
   }
 
-  $('bNext').addEventListener('click', function () { if (si < steps.length) si++; show(); });
+  $('bNext').addEventListener('click', function () { var maxS = (level === 6) ? 1 : steps.length; if (si < maxS) si++; show(); });
   $('bPrev').addEventListener('click', function () { if (si > 0) si--; show(); });
   $('bReset').addEventListener('click', function () { si = 0; show(); });
   $('more').addEventListener('click', function () { detail = !detail; show(); });
@@ -568,10 +797,10 @@ document.addEventListener('DOMContentLoaded', function() {
   function setTrying(on) {
     trying = on;
     document.body.classList.toggle('trying', on);
-    if (on) { si = 0; $('fb').textContent = ''; $('fb').className = 'fb'; $('ans').value = ''; }
+    if (on) { si = 0; $('fb').textContent = ''; $('fb').className = 'fb'; $('ans').value = ''; if (level === 6) renderStudyMcqOptions(); }
     updScore();
     show();
-    if (on) $('ans').focus();
+    if (on && level !== 6) $('ans').focus();
   }
   function updScore() {
     var s = $('score');
@@ -604,6 +833,27 @@ document.addEventListener('DOMContentLoaded', function() {
       fb.className = 'fb no';
     }
   }
+  
+  $('giveupMcqStudy').addEventListener('click', function() { $('btnTry').click(); });
+  $('checkMcqStudy').addEventListener('click', function() {
+    var fb = $('fb');
+    if (selectedStudyMcq === null) {
+      fb.textContent = 'Selecciona primero una de las cuatro opciones (A, B, C o D).';
+      fb.className = 'fb no';
+      return;
+    }
+    tries++;
+    var chosen = mcqProb.opts[selectedStudyMcq];
+    if (chosen.isCorrect) {
+      if (!scored) { scored = true; total++; if (tries === 1) right++; updScore(); }
+      fb.textContent = '¡Correcto! ' + mcqProb.exp;
+      fb.className = 'fb ok';
+    } else {
+      fb.textContent = 'No es correcta. ' + mcqProb.exp;
+      fb.className = 'fb no';
+    }
+  });
+
   $('check').addEventListener('click', check);
   $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
 
@@ -944,7 +1194,7 @@ document.addEventListener('DOMContentLoaded', function() {
   try {
     var q = new URLSearchParams(location.search);
     var ql = parseInt(q.get('nivel'), 10), qs = parseInt(q.get('ej'), 10);
-    if (ql >= 1 && ql <= 5) l0 = ql;
+    if (ql >= 1 && ql <= 6) l0 = ql;
     if (qs > 0) s0 = qs;
   } catch (err) {}
   load(l0, s0);
