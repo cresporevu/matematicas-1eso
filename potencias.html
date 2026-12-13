@@ -175,7 +175,7 @@
     <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Operaciones combinadas con potencias (15 ejercicios)</h2>
     <p style="color:var(--mut);margin:0 0 16px;">Lee atentamente las condiciones antes de comenzar:</p>
     <ul class="rules-list">
-      <li>Consta de <strong>15 operaciones combinadas con potencias</strong> (5 sencillas y 10 con corchetes y varios paréntesis) en las que debes reducir toda la expresión a una única potencia.</li>
+      <li>Consta de <strong>15 operaciones combinadas con potencias</strong> (sin límite de tiempo por pregunta: hazlas con calma en tu cuaderno) en las que debes reducir toda la expresión a una única potencia.</li>
       <li><strong>No se puede volver atrás</strong> ni repetir una pregunta una vez enviada.</li>
       <li><strong>Control de seguridad activo:</strong> Si cambias de pestaña, minimizas la ventana o intentas hacer captura de pantalla, <strong>quedará registrado en el informe final</strong> (y si sales 2 veces en la misma pregunta, se anulará).</li>
     </ul>
@@ -336,26 +336,26 @@ document.addEventListener('DOMContentLoaded', function() {
             {
               prefix: '',
               html: '(' + factorHtml(b, e1) + ' · ' + factorHtml(b, e2) + ')<sup>' + p + '</sup> : ' + factorHtml(b, e3),
-              text: '1.º Resolvemos primero el interior del paréntesis: multiplicamos potencias de la misma base sumando exponentes (' + e1 + ' + ' + e2 + ' = ' + sumIn + ').',
-              detail: e1 === 1 ? 'Recuerda que ' + b + ' tiene exponente 1 (' + b + '¹). aᵐ · aⁿ = aᵐ⁺ⁿ.' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+              text: 'Calcula la operación combinada y exprésala como una única potencia.',
+              detail: 'Empieza resolviendo el interior del paréntesis y aplica las propiedades de las potencias de la misma base.'
             },
             {
               prefix: '=',
               html: '(<span class="hl">' + powHtml(b, sumIn) + '</span>)<sup>' + p + '</sup> : ' + factorHtml(b, e3),
-              text: '2.º Aplicamos potencia de una potencia: dejamos la base ' + b + ' y multiplicamos los exponentes (' + sumIn + ' · ' + p + ' = ' + prodIn + ').',
-              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+              text: 'Resolvemos primero el interior del paréntesis: multiplicamos potencias de la misma base sumando exponentes (' + e1 + ' + ' + e2 + ' = ' + sumIn + ').',
+              detail: e1 === 1 ? 'Recuerda que ' + b + ' tiene exponente 1 (' + b + '¹). aᵐ · aⁿ = aᵐ⁺ⁿ.' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(b, prodIn) + '</span> : ' + factorHtml(b, e3),
-              text: '3.º Dividimos potencias de la misma base: dejamos la base ' + b + ' y restamos los exponentes (' + prodIn + ' − ' + e3 + ' = ' + resE + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+              text: 'Aplicamos potencia de una potencia: dejamos la base ' + b + ' y multiplicamos los exponentes (' + sumIn + ' · ' + p + ' = ' + prodIn + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="res">' + powHtml(b, resE) + '</span>',
-              text: 'Resultado final reducido a una única potencia: ' + b + toSup(resE) + ' (base ' + b + ' y exponente ' + resE + ').',
-              detail: 'Ejercicio completado.'
+              text: 'Dividimos potencias de la misma base restando los exponentes (' + prodIn + ' − ' + e3 + ' = ' + resE + '). Resultado final: ' + b + toSup(resE) + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
           ]
         };
@@ -379,26 +379,26 @@ document.addEventListener('DOMContentLoaded', function() {
             {
               prefix: '',
               html: '(' + factorHtml(b, e1_2) + ' : ' + factorHtml(b, e2_2) + ')<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
-              text: '1.º Dentro del paréntesis dividimos potencias de la misma base: restamos exponentes (' + e1_2 + ' − ' + e2_2 + ' = ' + diffIn + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+              text: 'Calcula la operación combinada y exprésala como una única potencia.',
+              detail: 'Empieza resolviendo el interior del paréntesis y aplica las propiedades de las potencias de la misma base.'
             },
             {
               prefix: '=',
               html: '(<span class="hl">' + powHtml(b, diffIn) + '</span>)<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
-              text: '2.º Elevamos la potencia resultante a ' + p2 + ': multiplicamos los exponentes (' + diffIn + ' · ' + p2 + ' = ' + prodIn2 + ').',
-              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+              text: 'Dentro del paréntesis dividimos potencias de la misma base: restamos exponentes (' + e1_2 + ' − ' + e2_2 + ' = ' + diffIn + ').',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(b, prodIn2) + '</span> · ' + factorHtml(b, e3_2),
-              text: '3.º Multiplicamos potencias de la misma base: sumamos los exponentes (' + prodIn2 + ' + ' + e3_2 + ' = ' + resE2 + ').',
-              detail: e3_2 === 1 ? 'Recuerda que ' + b + ' tiene exponente 1 (' + b + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+              text: 'Elevamos la potencia resultante a ' + p2 + ': multiplicamos los exponentes (' + diffIn + ' · ' + p2 + ' = ' + prodIn2 + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="res">' + powHtml(b, resE2) + '</span>',
-              text: 'Resultado final: ' + b + toSup(resE2) + ' (base ' + b + ' y exponente ' + resE2 + ').',
-              detail: 'Ejercicio completado.'
+              text: 'Multiplicamos potencias de la misma base sumando los exponentes (' + prodIn2 + ' + ' + e3_2 + ' = ' + resE2 + '). Resultado final: ' + b + toSup(resE2) + '.',
+              detail: e3_2 === 1 ? 'Recuerda que ' + b + ' tiene exponente 1 (' + b + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             }
           ]
         };
@@ -422,26 +422,26 @@ document.addEventListener('DOMContentLoaded', function() {
             {
               prefix: '',
               html: '(' + powHtml(b, p1_3) + ')<sup>' + p2_3 + '</sup> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
-              text: '1.º Calculamos primero la potencia de una potencia: multiplicamos exponentes (' + p1_3 + ' · ' + p2_3 + ' = ' + prodP3 + ').',
-              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+              text: 'Calcula la operación combinada y exprésala como una única potencia.',
+              detail: 'Calcula primero la potencia de una potencia y después opera de izquierda a derecha.'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(b, prodP3) + '</span> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
-              text: '2.º Operamos de izquierda a derecha: multiplicamos ' + b + toSup(prodP3) + ' · ' + b + toSup(e3_3) + ' sumando exponentes (' + prodP3 + ' + ' + e3_3 + ' = ' + sum3 + ').',
-              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+              text: 'Calculamos primero la potencia de una potencia: multiplicamos exponentes (' + p1_3 + ' · ' + p2_3 + ' = ' + prodP3 + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(b, sum3) + '</span> : ' + powHtml(b, e4_3),
-              text: '3.º Dividimos potencias de la misma base restando exponentes (' + sum3 + ' − ' + e4_3 + ' = ' + resE3 + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+              text: 'Operamos de izquierda a derecha: multiplicamos ' + b + toSup(prodP3) + ' · ' + b + toSup(e3_3) + ' sumando exponentes (' + prodP3 + ' + ' + e3_3 + ' = ' + sum3 + ').',
+              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="res">' + powHtml(b, resE3) + '</span>',
-              text: 'Resultado final: ' + b + toSup(resE3) + ' (base ' + b + ' y exponente ' + resE3 + ').',
-              detail: 'Ejercicio completado.'
+              text: 'Dividimos potencias de la misma base restando exponentes (' + sum3 + ' − ' + e4_3 + ' = ' + resE3 + '). Resultado final: ' + b + toSup(resE3) + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
           ]
         };
@@ -464,20 +464,20 @@ document.addEventListener('DOMContentLoaded', function() {
           {
             prefix: '',
             html: '(' + powHtml(b, e1_4) + ' · ' + powHtml(b, e2_4) + ') : (' + powHtml(b, p1_4) + ')<sup>' + p2_4 + '</sup>',
-            text: '1.º Resolvemos los dos paréntesis: en el primero sumamos exponentes (' + e1_4 + ' + ' + e2_4 + ' = ' + sumA4 + ') y en el segundo multiplicamos exponentes (' + p1_4 + ' · ' + p2_4 + ' = ' + prodB4 + ').',
-            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y (aᵐ)ⁿ = aᵐ·ⁿ'
+            text: 'Calcula la operación combinada y exprésala como una única potencia.',
+            detail: 'Resuelve primero cada paréntesis por separado y después divide los resultados.'
           },
           {
             prefix: '=',
             html: '<span class="hl">' + powHtml(b, sumA4) + '</span> : <span class="hl">' + powHtml(b, prodB4) + '</span>',
-            text: '2.º Dividimos potencias de la misma base: dejamos la base ' + b + ' y restamos exponentes (' + sumA4 + ' − ' + prodB4 + ' = ' + resE4 + ').',
-            detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            text: 'Resolvemos los dos paréntesis: en el primero sumamos exponentes (' + e1_4 + ' + ' + e2_4 + ' = ' + sumA4 + ') y en el segundo multiplicamos exponentes (' + p1_4 + ' · ' + p2_4 + ' = ' + prodB4 + ').',
+            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ y (aᵐ)ⁿ = aᵐ·ⁿ'
           },
           {
             prefix: '=',
             html: '<span class="res">' + powHtml(b, resE4) + '</span>',
-            text: 'Resultado final: ' + b + toSup(resE4) + ' (base ' + b + ' y exponente ' + resE4 + ').',
-            detail: 'Ejercicio completado.'
+            text: 'Dividimos potencias de la misma base: dejamos la base ' + b + ' y restamos exponentes (' + sumA4 + ' − ' + prodB4 + ' = ' + resE4 + '). Resultado final: ' + b + toSup(resE4) + '.',
+            detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           }
         ]
       };
@@ -508,20 +508,20 @@ document.addEventListener('DOMContentLoaded', function() {
             {
               prefix: '',
               html: '(' + factorHtml(bC, e1_a) + ' · ' + factorHtml(bC, e2_a) + ') : (' + factorHtml(bC, e3_a) + ' · ' + bC + ')',
-              text: '1.º Resolvemos los dos paréntesis sumando exponentes (recuerda que ' + bC + ' equivale a ' + bC + '¹): en el primero ' + e1_a + ' + ' + e2_a + ' = ' + sumLeft + ', y en el segundo ' + e3_a + ' + 1 = ' + sumRight + '.',
-              detail: 'Cuando un factor no lleva exponente escrito, su exponente es 1: ' + bC + ' = ' + bC + '¹.'
+              text: 'Calcula la operación combinada y exprésala como una única potencia.',
+              detail: 'Resuelve primero cada paréntesis; recuerda que ' + bC + ' tiene exponente 1 (' + bC + '¹).'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(bC, sumLeft) + '</span> : <span class="hl">' + powHtml(bC, sumRight) + '</span>',
-              text: '2.º Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + sumLeft + ' − ' + sumRight + ' = ' + resA + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+              text: 'Resolvemos los dos paréntesis sumando exponentes (recuerda que ' + bC + ' equivale a ' + bC + '¹): en el primero ' + e1_a + ' + ' + e2_a + ' = ' + sumLeft + ', y en el segundo ' + e3_a + ' + 1 = ' + sumRight + '.',
+              detail: 'Cuando un factor no lleva exponente escrito, su exponente es 1: ' + bC + ' = ' + bC + '¹.'
             },
             {
               prefix: '=',
               html: '<span class="res">' + powHtml(bC, resA) + '</span>',
-              text: 'Resultado final: ' + bC + toSup(resA) + ' (base ' + bC + ' y exponente ' + resA + ').',
-              detail: 'Ejercicio completado.'
+              text: 'Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + sumLeft + ' − ' + sumRight + ' = ' + resA + '). Resultado final: ' + bC + toSup(resA) + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
           ]
         };
@@ -551,26 +551,26 @@ document.addEventListener('DOMContentLoaded', function() {
             {
               prefix: '',
               html: '[(' + powHtml(bC, p1_b) + ')<sup>' + p2_b + '</sup> · ' + powHtml(bC, e3_b) + '] : (' + factorHtml(bC, e4_b) + ' · ' + factorHtml(bC, e5_b) + ')',
-              text: '1.º Dentro del corchete calculamos potencia de una potencia (' + p1_b + ' · ' + p2_b + ' = ' + prodP_b + '), y en el paréntesis de la derecha sumamos exponentes (' + e4_b + ' + ' + e5_b + ' = ' + rightSum + ').',
-              detail: '(aᵐ)ⁿ = aᵐ·ⁿ y aᵐ · aⁿ = aᵐ⁺ⁿ'
+              text: 'Calcula la operación combinada y exprésala como una única potencia.',
+              detail: 'Resuelve primero el interior del corchete y el paréntesis de la derecha.'
             },
             {
               prefix: '=',
               html: '[<span class="hl">' + powHtml(bC, prodP_b) + '</span> · ' + powHtml(bC, e3_b) + '] : <span class="hl">' + powHtml(bC, rightSum) + '</span>',
-              text: '2.º Terminamos el corchete multiplicando potencias de la misma base: sumamos exponentes (' + prodP_b + ' + ' + e3_b + ' = ' + bracketSum + ').',
-              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+              text: 'Dentro del corchete calculamos potencia de una potencia (' + p1_b + ' · ' + p2_b + ' = ' + prodP_b + '), y en el paréntesis de la derecha sumamos exponentes (' + e4_b + ' + ' + e5_b + ' = ' + rightSum + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ y aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(bC, bracketSum) + '</span> : ' + powHtml(bC, rightSum),
-              text: '3.º Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + bracketSum + ' − ' + rightSum + ' = ' + resB + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+              text: 'Terminamos el corchete multiplicando potencias de la misma base: sumamos exponentes (' + prodP_b + ' + ' + e3_b + ' = ' + bracketSum + ').',
+              detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="res">' + powHtml(bC, resB) + '</span>',
-              text: 'Resultado final: ' + bC + toSup(resB) + ' (base ' + bC + ' y exponente ' + resB + ').',
-              detail: 'Ejercicio completado.'
+              text: 'Dividimos potencias de la misma base: dejamos base ' + bC + ' y restamos exponentes (' + bracketSum + ' − ' + rightSum + ' = ' + resB + '). Resultado final: ' + bC + toSup(resB) + '.',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             }
           ]
         };
@@ -594,26 +594,26 @@ document.addEventListener('DOMContentLoaded', function() {
             {
               prefix: '',
               html: '[(' + powHtml(bC, p1_c) + ')<sup>' + p2_c + '</sup> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
-              text: '1.º Empezamos por el interior del corchete calculando potencia de una potencia: multiplicamos exponentes (' + p1_c + ' · ' + p2_c + ' = ' + prodP_c + ').',
-              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+              text: 'Calcula la operación combinada y exprésala como una única potencia.',
+              detail: 'Resuelve primero el interior del corchete de dentro hacia fuera.'
             },
             {
               prefix: '=',
               html: '[<span class="hl">' + powHtml(bC, prodP_c) + '</span> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
-              text: '2.º Resolvemos la división del corchete restando exponentes (' + prodP_c + ' − ' + e3_c + ' = ' + bracketDiff + ').',
-              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+              text: 'Empezamos por el interior del corchete calculando potencia de una potencia: multiplicamos exponentes (' + p1_c + ' · ' + p2_c + ' = ' + prodP_c + ').',
+              detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="hl">' + powHtml(bC, bracketDiff) + '</span> · ' + factorHtml(bC, e4_c),
-              text: '3.º Multiplicamos potencias de la misma base sumando exponentes (' + bracketDiff + ' + ' + e4_c + ' = ' + resC + ').',
-              detail: e4_c === 1 ? 'Recuerda que ' + bC + ' tiene exponente 1 (' + bC + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+              text: 'Resolvemos la división del corchete restando exponentes (' + prodP_c + ' − ' + e3_c + ' = ' + bracketDiff + ').',
+              detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
             },
             {
               prefix: '=',
               html: '<span class="res">' + powHtml(bC, resC) + '</span>',
-              text: 'Resultado final: ' + bC + toSup(resC) + ' (base ' + bC + ' y exponente ' + resC + ').',
-              detail: 'Ejercicio completado.'
+              text: 'Multiplicamos potencias de la misma base sumando exponentes (' + bracketDiff + ' + ' + e4_c + ' = ' + resC + '). Resultado final: ' + bC + toSup(resC) + '.',
+              detail: e4_c === 1 ? 'Recuerda que ' + bC + ' tiene exponente 1 (' + bC + '¹).' : 'aᵐ · aⁿ = aᵐ⁺ⁿ'
             }
           ]
         };
@@ -637,32 +637,32 @@ document.addEventListener('DOMContentLoaded', function() {
           {
             prefix: '',
             html: '[(' + powHtml(bC, e1_d) + ' : ' + powHtml(bC, e2_d) + ') · (' + powHtml(bC, e3_d) + ')]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
-            text: '1.º Resolvemos primero el paréntesis de la división dentro del corchete: restamos exponentes (' + e1_d + ' − ' + e2_d + ' = ' + diff_d + ').',
-            detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
+            text: 'Calcula la operación combinada y exprésala como una única potencia.',
+            detail: 'Empieza por el paréntesis interior, sigue con el corchete y termina con la división final.'
           },
           {
             prefix: '=',
             html: '[<span class="hl">' + powHtml(bC, diff_d) + '</span> · ' + powHtml(bC, e3_d) + ']<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
-            text: '2.º Multiplicamos dentro del corchete sumando exponentes (' + diff_d + ' + ' + e3_d + ' = ' + sumIn_d + ').',
-            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
-          },
-          {
-            prefix: '=',
-            html: '[<span class="hl">' + powHtml(bC, sumIn_d) + '</span>]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
-            text: '3.º Elevamos el corchete a ' + p_d + ': multiplicamos los exponentes (' + sumIn_d + ' · ' + p_d + ' = ' + powBr_d + ').',
-            detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
-          },
-          {
-            prefix: '=',
-            html: '<span class="hl">' + powHtml(bC, powBr_d) + '</span> : ' + powHtml(bC, e4_d),
-            text: '4.º Dividimos potencias de la misma base restando exponentes (' + powBr_d + ' − ' + e4_d + ' = ' + resD + ').',
+            text: 'Resolvemos primero el paréntesis de la división dentro del corchete: restamos exponentes (' + e1_d + ' − ' + e2_d + ' = ' + diff_d + ').',
             detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           },
           {
             prefix: '=',
+            html: '[<span class="hl">' + powHtml(bC, sumIn_d) + '</span>]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            text: 'Multiplicamos dentro del corchete sumando exponentes (' + diff_d + ' + ' + e3_d + ' = ' + sumIn_d + ').',
+            detail: 'aᵐ · aⁿ = aᵐ⁺ⁿ'
+          },
+          {
+            prefix: '=',
+            html: '<span class="hl">' + powHtml(bC, powBr_d) + '</span> : ' + powHtml(bC, e4_d),
+            text: 'Elevamos el corchete a ' + p_d + ': multiplicamos los exponentes (' + sumIn_d + ' · ' + p_d + ' = ' + powBr_d + ').',
+            detail: '(aᵐ)ⁿ = aᵐ·ⁿ'
+          },
+          {
+            prefix: '=',
             html: '<span class="res">' + powHtml(bC, resD) + '</span>',
-            text: 'Resultado final: ' + bC + toSup(resD) + ' (base ' + bC + ' y exponente ' + resD + ').',
-            detail: 'Ejercicio completado.'
+            text: 'Dividimos potencias de la misma base restando exponentes (' + powBr_d + ' − ' + e4_d + ' = ' + resD + '). Resultado final: ' + bC + toSup(resD) + '.',
+            detail: 'aᵐ : aⁿ = aᵐ⁻ⁿ'
           }
         ]
       };
@@ -702,7 +702,6 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
       var low = ri(2, 14), high = low + 1;
       var numInt = ri(low * low + 1, high * high - 1);
-      var rem = numInt - low * low;
       return {
         canvasText: '¿Entre qué dos números está √' + numInt + '?',
         plainExpr: 'Raíz no exacta: √' + numInt,
@@ -725,8 +724,8 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           {
             prefix: '⇒',
-            html: '<span class="res">Entre ' + low + ' y ' + high + '</span> <span style="font-size:.65em;color:var(--mut);">(raíz entera ' + low + ', resto ' + rem + ')</span>',
-            text: '√' + numInt + ' está entre ' + low + ' y ' + high + ' (raíz entera ' + low + ' y resto ' + numInt + ' − ' + (low*low) + ' = ' + rem + ').',
+            html: '<span class="res">Entre ' + low + ' y ' + high + '</span>',
+            text: 'Por tanto, √' + numInt + ' está entre ' + low + ' y ' + high + '.',
             detail: 'Queda comprendida entre dos números naturales consecutivos.'
           }
         ]
@@ -738,8 +737,8 @@ document.addEventListener('DOMContentLoaded', function() {
      NAVEGACIÓN DE VISTAS Y MODO ESTUDIO (3 NIVELES)
      ========================================================= */
   var LEVELS = [
-    'Nivel 1 · Operaciones combinadas con potencias (sencillas)',
-    'Nivel 2 · Operaciones combinadas con corchetes y paréntesis',
+    'Nivel 1 · Operaciones combinadas con potencias (Nivel inicial)',
+    'Nivel 2 · Operaciones combinadas con potencias (Nivel examen)',
     'Nivel 3 · Raíces cuadradas exactas y no exactas'
   ];
 
@@ -1081,6 +1080,25 @@ document.addEventListener('DOMContentLoaded', function() {
     $('repTime').textContent = timeStr;
     $('repIncidents').textContent = exam.incidents;
     $('repIncidentsTile').classList.toggle('warn', exam.incidents > 0);
+
+    try {
+      fetch('https://script.google.com/macros/s/AKfycbz2qEFpFC-_LbHDSwCi8fBKkvHKSymI0PLZMLEzM3qxcerzYG1cVU6ge56Y1WGAX_tdAw/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          fecha: exam.startTimeStr,
+          alumno: exam.student,
+          curso: exam.course,
+          tema: 'Potencias y raíces',
+          aciertos: hits + ' / ' + EXAM_TOTAL,
+          nota: grade,
+          tiempo: timeStr,
+          alertas: exam.incidents,
+          codigo: verifyCode
+        })
+      });
+    } catch (e) {}
 
     var tbody = $('repTableBody');
     tbody.innerHTML = '';
