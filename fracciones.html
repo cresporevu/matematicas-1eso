@@ -217,6 +217,29 @@
   color: var(--mut);
   margin-top: 6px;
 }
+
+/* Sombreado azul que cubre toda la fracción vertical sin cortar ni pisar paréntesis */
+.row .hl,
+.row .res {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22em 0.34em;
+  margin: 0 0.08em;
+  border-radius: 0.38em;
+  vertical-align: middle;
+}
+
+.row .hl {
+  background-color: rgba(2, 132, 199, 0.16);
+  box-shadow: inset 0 0 0 1.5px rgba(2, 132, 199, 0.42);
+}
+
+@media (prefers-color-scheme: dark) {
+  .row .hl {
+    background-color: rgba(56, 189, 248, 0.22);
+    box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.48);
+  }
+}
 </style>
 </head>
 <body>
@@ -853,60 +876,107 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* =========================================================
-     GENERADOR DE OPERACIONES COMBINADAS DIFÍCILES (NIVEL 7 Y EXAMEN)
-     Suma, resta, multiplicación y división combinadas y con paréntesis
+     GENERADOR DE OPERACIONES COMBINADAS (NIVEL 7 Y EXAMEN)
+     Números bajitos y denominadores pequeños incluso sin simplificar pasos intermedios
      ========================================================= */
+  function checkCombinedDifficulty(root) {
+    // Simula paso a paso SIN simplificar fracciones intermedias para garantizar
+    // que ningún denominador intermedio ni m.c.m. sea grande si el alumno no simplifica antes.
+    var cur = cloneF(root);
+    var maxDenSeen = 1;
+    var maxNumSeen = 1;
+    var guard = 0;
+
+    while (cur.t !== 'frac' && guard++ < 20) {
+      var g = firstInnerGroupF(cur);
+      var scope = g ? g.e : cur;
+      var cand = [];
+      collectLeafBinsF(scope, cand);
+      var t = null;
+      for (var i = 0; i < cand.length; i++) {
+        if (!isAddOp(cand[i].op)) { t = cand[i]; break; }
+      }
+      if (!t) t = cand[0];
+      if (!t) break;
+
+      var L = t.l, R = t.r, op = t.op;
+      var rawN, rawD;
+
+      if (op === '·' || op === ':') {
+        rawN = (op === '·') ? (L.n * R.n) : (L.n * R.d);
+        rawD = (op === '·') ? (L.d * R.d) : (L.d * R.n);
+      } else {
+        var M = lcm(L.d, R.d);
+        rawN = (op === '+')
+          ? (L.n * (M / L.d) + R.n * (M / R.d))
+          : (L.n * (M / L.d) - R.n * (M / R.d));
+        rawD = M;
+      }
+
+      if (rawD <= 0) return false;
+      if (rawD > maxDenSeen) maxDenSeen = rawD;
+      if (Math.abs(rawN) > maxNumSeen) maxNumSeen = Math.abs(rawN);
+
+      // Si algún paso intermedio sin simplificar pasa de denominador 18 o numerador 36, se descarta
+      if (maxDenSeen > 18 || maxNumSeen > 36) return false;
+
+      var next = cloneF(cur);
+      cur = collapseF(replaceF(next, t.id, fRawNode(rawN, rawD)));
+    }
+
+    var finalSimp = evalF(root);
+    return finalSimp.d >= 1 && finalSimp.d <= 15 && Math.abs(finalSimp.n) >= 1 && Math.abs(finalSimp.n) <= 25;
+  }
+
   function genHardCombinedTree(r) {
     function pick(arr) { return arr[Math.floor(r() * arr.length)]; }
     var simpleFracs = [
-      [1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5],
-      [1, 6], [5, 6], [2, 7], [3, 8], [5, 8], [2, 9], [4, 9], [3, 10], [7, 10]
+      [1, 2], [1, 3], [2, 3], [1, 4], [3, 4],
+      [1, 5], [2, 5], [3, 5], [1, 6], [5, 6]
     ];
     function rf() { var p = pick(simpleFracs); return fNode(p[0], p[1]); }
 
-    for (var attempt = 0; attempt < 250; attempt++) {
+    for (var attempt = 0; attempt < 600; attempt++) {
       uid = 0;
       var pat = Math.floor(r() * 5);
       var tree;
 
       if (pat === 0) {
-        // (a/b ± c/d) · e/f ± g/h : i/j   (4 operaciones combinadas con paréntesis)
+        // (a/b ± c/d) · e/f ± g/h : i/j
         var p1 = fGrp(fBin(pick(['+', '-']), rf(), rf()));
         var term1 = fBin(pick(['·', ':']), p1, rf());
         var term2 = fBin(pick(['·', ':']), rf(), rf());
         tree = fBin(pick(['+', '-']), term1, term2);
       } else if (pat === 1) {
-        // a/b ± c/d · (e/f ± g/h) : i/j   (paréntesis intercalado con producto y división)
+        // a/b ± c/d · (e/f ± g/h) : i/j
         var midGrp = fGrp(fBin(pick(['+', '-']), rf(), rf()));
         var prodDiv = fBin(':', fBin('·', rf(), midGrp), rf());
         tree = fBin(pick(['+', '-']), rf(), prodDiv);
       } else if (pat === 2) {
-        // (a/b ± c/d) : (e/f ± g/h) ± i/j  (dos paréntesis divididos/multiplicados + suma/resta)
+        // (a/b ± c/d) : (e/f ± g/h) ± i/j
         var gA = fGrp(fBin(pick(['+', '-']), rf(), rf()));
         var gB = fGrp(fBin(pick(['+', '-']), rf(), rf()));
         var combG = fBin(pick([':', '·']), gA, gB);
         tree = fBin(pick(['+', '-']), combG, rf());
       } else if (pat === 3) {
-        // a/b · c/d ± e/f : g/h ± i/j      (cadena sin paréntesis mezclando ·, :, + y -)
+        // a/b · c/d ± e/f : g/h ± i/j
         var mA = fBin('·', rf(), rf());
         var dB = fBin(':', rf(), rf());
         tree = fBin(pick(['+', '-']), fBin(pick(['+', '-']), mA, dB), rf());
       } else {
-        // a/b : c/d ± (e/f · g/h ± i/j)    (paréntesis con multiplicación y suma/resta dentro)
+        // a/b : c/d ± (e/f · g/h ± i/j)
         var innerProd = fBin('·', rf(), rf());
         var bigGrp = fGrp(fBin(pick(['+', '-']), innerProd, rf()));
         var divLeft = fBin(':', rf(), rf());
         tree = fBin(pick(['+', '-']), divLeft, bigGrp);
       }
 
-      var val = evalF(tree);
-      // Asegurar resultado limpio (denominador <= 45, numerador manejable y distinto de 0)
-      if (val.d >= 1 && val.d <= 45 && Math.abs(val.n) >= 1 && Math.abs(val.n) <= 85) {
+      if (checkCombinedDifficulty(tree)) {
         return tree;
       }
     }
 
-    // Respaldo garantizado
+    // Respaldo garantizado con denominadores muy bajos
     return fBin('+', fBin('·', fGrp(fBin('+', fNode(1, 2), fNode(1, 3))), fNode(3, 5)), fBin(':', fNode(2, 3), fNode(4, 3)));
   }
 
