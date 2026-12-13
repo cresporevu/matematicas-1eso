@@ -104,7 +104,11 @@
           <li><strong>Múltiplo de un número:</strong> un número natural <strong>a</strong> es <strong>múltiplo</strong> de otro número natural <strong>b</strong> cuando se obtiene al multiplicar <em>b</em> por cualquier número natural (<em>a = b · n</em>). Los múltiplos de un número son <strong>infinitos</strong>.</li>
           <li><strong>Divisor de un número:</strong> un número natural <strong>b</strong> es <strong>divisor</strong> de otro número natural <strong>a</strong> cuando al dividir <em>a</em> entre <em>b</em> la división es <strong>exacta</strong> (tiene resto 0). Los divisores de un número mayor que 0 son <strong>finitos</strong>.</li>
         </ul>
-        <p style="margin-top:8px;">Cuando la división <em>a : b</em> es exacta, se cumplen a la vez estas tres expresiones equivalentes:</p>
+      </div>
+
+      <div class="theory-box">
+        <h3>2. Relación entre múltiplo, divisor y divisible</h3>
+        <p>Cuando la división <em>a : b</em> es exacta, se cumplen a la vez estas tres expresiones equivalentes:</p>
         <ul>
           <li><strong>a es múltiplo de b</strong>.</li>
           <li><strong>b es divisor de a</strong>.</li>
@@ -119,7 +123,7 @@
       </div>
 
       <div class="theory-box">
-        <h3>2. Números primos y compuestos</h3>
+        <h3>3. Números primos y compuestos</h3>
         <ul>
           <li><strong>Número primo:</strong> solo tiene <strong>dos divisores</strong> distintos: el <strong>1</strong> y <strong>él mismo</strong>.<br>Primeros primos: <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29...</strong></li>
           <li><strong>Número compuesto:</strong> tiene <strong>más de dos divisores</strong> (se puede expresar como producto de números primos).</li>
@@ -132,7 +136,7 @@
       </div>
 
       <div class="theory-box">
-        <h3>3. Criterios de divisibilidad (2, 3, 5, 10 y 11)</h3>
+        <h3>4. Criterios de divisibilidad (2, 3, 5, 10 y 11)</h3>
         <ul>
           <li><strong>Divisible por 2:</strong> acaba en cifra par (<strong>0, 2, 4, 6 u 8</strong>).</li>
           <li><strong>Divisible por 3:</strong> la suma de todas sus cifras es múltiplo de 3.</li>
@@ -147,7 +151,7 @@
       </div>
 
       <div class="theory-box">
-        <h3>4. Descomposición en factores primos (Rayita y Árbol)</h3>
+        <h3>5. Descomposición en factores primos (Rayita y Árbol)</h3>
         <p>Factorizar un número compuesto consiste en escribirlo como producto de <strong>números primos</strong>. Se puede hacer de dos formas:</p>
         <ul>
           <li><strong>Método de la rayita:</strong> dividimos el número sucesivamente entre los primos más pequeños (2, 3, 5, 7, 11...) hasta llegar a 1. <strong>¡Muy importante!</strong> A la derecha de la rayita <strong>nunca se pueden poner números compuestos</strong> (como 4, 6, 8 o 9), porque todo número compuesto siempre se puede seguir factorizando en números primos.</li>
@@ -194,7 +198,7 @@
       </div>
 
       <div class="theory-box">
-        <h3>5. Mínimo Común Múltiplo: m.c.m.(a, b)</h3>
+        <h3>6. Mínimo Común Múltiplo: m.c.m.(a, b)</h3>
         <p><strong>Método 1 (Listas de múltiplos):</strong> Escribimos los primeros múltiplos de cada número, rodeamos los comunes y elegimos el <strong>menor</strong>.</p>
         <div class="theory-ex" style="margin-bottom:10px;">
           Múltiplos de 12: 12, 24, <strong>36</strong>, 48, 60, <strong>72</strong>…<br>
@@ -209,7 +213,7 @@
       </div>
 
       <div class="theory-box">
-        <h3>6. Máximo Común Divisor: M.C.D.(a, b)</h3>
+        <h3>7. Máximo Común Divisor: M.C.D.(a, b)</h3>
         <p><strong>Método 1 (Listas de divisores):</strong> Escribimos todos los divisores de cada número, rodeamos los comunes y elegimos el <strong>mayor</strong>.</p>
         <div class="theory-ex" style="margin-bottom:10px;">
           Divisores de 12: <strong>1, 2, 3</strong>, 4, <strong>6</strong>, 12<br>
@@ -1510,7 +1514,7 @@ document.addEventListener('DOMContentLoaded', function() {
     'Descomposición en factores primos (con rayita)',
     'm.c.m. (mínimo común múltiplo)',
     'M.C.D. (máximo común divisor)',
-    'Teoría y conceptos clave (Tipo test · 36 preguntas)'
+    'Teoría y conceptos clave - Tipo test'
   ];
 
   var rowsEl = $('rows'), dotsEl = $('dots'), sel = $('level');
@@ -1528,7 +1532,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function randSeed() { return 10000 + Math.floor(Math.random() * 89999); }
 
   function problemPromptText(p) {
-    if (p.type === 'mcq') return 'Cuestión teórica (' + (p.qIdx + 1) + ' de ' + STUDY_MCQ_BANK.length + ')';
+    if (p.type === 'mcq') return p.q;
     if (p.type === 'fact') return 'Descompón en factores primos el número ' + p.n;
     if (p.type === 'mcm') return 'Calcula m.c.m.(' + p.a + ', ' + p.b + ')';
     return 'Calcula M.C.D.(' + p.a + ', ' + p.b + ')';
@@ -1583,10 +1587,12 @@ document.addEventListener('DOMContentLoaded', function() {
     var n = steps.length;
     if (trying) si = 0;
 
-    var headerHtml = '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.25rem,2.6vw,1.8rem);">' + problemPromptText(prob) + '</span></div>';
+    var headerHtml = prob.type === 'mcq'
+      ? ''
+      : '<div class="row last" style="margin-bottom:8px;white-space:normal;"><span class="eq">→</span><span class="expr" style="font-size:clamp(1.25rem,2.6vw,1.8rem);">' + problemPromptText(prob) + '</span></div>';
     if (trying) {
       if (prob.type === 'mcq') {
-        rowsEl.innerHTML = headerHtml + '<div class="mcq-box" style="margin:0;"><p class="mcq-question" style="margin:0;">' + prob.q + '</p></div>';
+        rowsEl.innerHTML = '<div class="mcq-box" style="margin:0;"><p class="mcq-question" style="margin:0;">' + prob.q + '</p></div>';
       } else {
         rowsEl.innerHTML = headerHtml + '<p style="color:var(--mut);margin:8px 0 0;">Haz la descomposición o los cálculos en tu cuaderno y marca abajo el resultado.</p>';
       }
