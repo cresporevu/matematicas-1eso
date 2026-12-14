@@ -1,4 +1,4 @@
-/* SIEMPRE EN MODO OSCURO (COMO EN TU PRIMERA CAPTURA) */
+/* SIEMPRE EN MODO OSCURO */
 :root{--bg:#14191C;--ink:#E8EEF0;--mut:#9AA8AF;--pri:#3FB59E;--pri-ink:#06231D;--card:#1D2428;--line:#2B353B;--hl:#5A4311;--res:#1F4B38;--dot:#3A454B;--warn:#F29A82;--ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--math:Georgia,'Cambria Math','Times New Roman',serif}
 
 *{box-sizing:border-box}
@@ -102,18 +102,18 @@ body:not(.trying) .try{display:none}
 .tag-fail{color:var(--warn);font-weight:800}
 .hidden{display:none!important}
 
-/* ORDEN EN MÓVIL: 1. Nivel -> 2. Operaciones -> 3. Botonera -> 4. Puntos -> 5. Descripción -> 6. Detalle -> 7. Otro ejercicio */
+/* ORDEN EN MÓVIL: 1. Nivel -> 2. Enunciado/Pasos -> 3. Operación -> 4. Botonera -> 5. Puntos -> 6. Detalle -> 7. Otro ejercicio */
 @media (max-width:860px){
   body{padding-bottom:16px}
   .layout{display:flex;flex-direction:column;gap:8px;padding:8px 12px 24px;width:100%}
   .side{display:contents}
   .lvl{order:1;min-width:0;width:100%}
   .lvl select{width:100%;max-width:100%;text-overflow:ellipsis}
-  .board{order:2;padding:12px 10px;border-radius:16px;min-width:0;width:100%;overflow-x:auto}
-  .ctrl{order:3;justify-content:center;gap:14px;margin:4px 0}
-  .dots{order:4;justify-content:center;gap:9px;margin-bottom:4px}
+  .card{order:2;height:auto;min-height:84px;max-height:220px;padding:11px 14px;min-width:0;width:100%}
+  .board{order:3;padding:12px 10px;border-radius:16px;min-width:0;width:100%;overflow-x:auto}
+  .ctrl{order:4;justify-content:center;gap:14px;margin:4px 0}
+  .dots{order:5;justify-content:center;gap:9px;margin-bottom:4px}
   .dots button{width:18px;height:18px}
-  .card{order:5;height:auto;min-height:84px;max-height:220px;padding:11px 14px;min-width:0;width:100%}
   #more{order:6;margin-top:2px}
   #another{order:7;width:100%;text-align:center;padding:11px 18px;margin-top:4px}
   .side > .meta{order:8;justify-content:center;font-size:.82rem}
