@@ -1,8 +1,8 @@
 :root{--bg:#FBF7EF;--ink:#1E2A32;--mut:#5E6B73;--pri:#17695A;--pri-ink:#fff;--card:#fff;--line:#E4DCCB;--hl:#FFE3A3;--res:#C9EDD6;--dot:#D8D0BF;--warn:#B4452B;--ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--math:Georgia,'Cambria Math','Times New Roman',serif}
 @media (prefers-color-scheme:dark){:root{--bg:#14191C;--ink:#E8EEF0;--mut:#9AA8AF;--pri:#3FB59E;--pri-ink:#06231D;--card:#1D2428;--line:#2B353B;--hl:#5A4311;--res:#1F4B38;--dot:#3A454B;--warn:#F29A82}}
 *{box-sizing:border-box}
-html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.45}
+html,body{width:100%;max-width:100%;min-height:100vh;overflow-x:hidden}
+body{margin:0;padding-bottom:64px;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.45}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px clamp(14px,3vw,32px);background:var(--pri);color:var(--pri-ink)}
@@ -23,12 +23,12 @@ button,select,input{font:inherit;color:inherit}
 .card .no{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);flex-shrink:0}
 .card .txt{margin:6px 0 0;font-size:1.05rem;line-height:1.4}
 .card .det{margin:9px 0 0;padding:9px 12px;border-left:4px solid var(--hl);background:rgba(255,227,163,.35);border-radius:0 10px 10px 0;font-size:.92rem;line-height:1.38}
-.theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:16px}
 .theory-box{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
 .theory-box h3{margin:0 0 8px;color:var(--pri);font-size:1.08rem}
 .theory-box p,.theory-box ul{margin:6px 0;font-size:.96rem;line-height:1.5}
 .theory-box ul{padding-left:20px}
-.theory-ex{margin-top:8px;padding:8px 12px;background:var(--card);border-left:4px solid var(--pri);border-radius:0 10px 10px 0;font-family:var(--math);font-size:1.02rem}
+.theory-ex{margin-top:8px;padding:8px 12px;background:var(--card);border-left:4px solid var(--pri);border-radius:0 10px 10px 0;font-family:var(--math);font-size:1.02rem;overflow-x:auto}
 .link{background:none;border:0;padding:0;color:var(--pri);font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
 .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ib{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
@@ -60,6 +60,11 @@ button,select,input{font:inherit;color:inherit}
 .fb.no{color:var(--warn)}
 body.trying #ctrl,body.trying #dots,body.trying #more,body.trying #det{display:none}
 body:not(.trying) .try{display:none}
+
+/* FRACCIONES APILADAS */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05;font-size:.82em}
+.frac .num{border-bottom:2px solid currentColor;padding:0 5px 2px;text-align:center}
+.frac .den{padding:2px 5px 0;text-align:center}
 
 /* MODO EXAMEN */
 .exam-container{max-width:880px;margin:28px auto;padding:0 16px 48px}
@@ -96,19 +101,20 @@ body:not(.trying) .try{display:none}
 .tag-fail{color:var(--warn);font-weight:800}
 .hidden{display:none!important}
 
+/* ADAPTABILIDAD MÓVIL SIN display:contents */
 @media (max-width:860px){
-  .layout{grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 12px 24px;width:100%}
-  .side{display:contents}
-  .lvl{order:1;min-width:0;width:100%}
+  body{padding-bottom:16px}
+  .layout{display:flex;flex-direction:column;gap:10px;padding:10px 12px 24px;width:100%}
+  .side{display:flex;flex-direction:column;gap:10px;width:100%}
+  .lvl{width:100%}
   .lvl select{width:100%;max-width:100%;text-overflow:ellipsis}
-  .board{order:2;padding:12px 10px;border-radius:16px;min-width:0;width:100%;overflow-x:hidden}
-  .ctrl{order:3;justify-content:center;gap:14px;margin:2px 0}
-  .dots{order:4;justify-content:center;gap:9px}
+  .board{padding:12px 10px;border-radius:16px;min-width:0;width:100%;overflow-x:auto}
+  .ctrl{justify-content:center;gap:14px;margin:2px 0}
+  .dots{justify-content:center;gap:9px}
   .dots button{width:18px;height:18px}
-  .card{order:5;height:auto;min-height:84px;max-height:200px;padding:11px 14px;min-width:0;width:100%}
-  #more{order:6}
-  #another{order:7;width:100%;text-align:center;padding:11px 18px}
-  .side > .meta{order:8;justify-content:center;font-size:.82rem}
+  .card{height:auto;min-height:84px;max-height:220px;padding:11px 14px;min-width:0;width:100%}
+  #another{width:100%;text-align:center;padding:11px 18px}
+  .side > .meta{justify-content:center;font-size:.82rem}
   .top{padding:8px 12px;gap:6px;width:100%}
   .brand-row{width:100%;gap:8px}
   .brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
@@ -116,7 +122,7 @@ body:not(.trying) .try{display:none}
   .brand p{font-size:.76rem}
   .actions{width:100%;gap:6px}
   .actions .pill{flex:1;text-align:center;padding:6px 6px;font-size:.8rem;white-space:nowrap}
-  .row{font-size:clamp(1.25rem,5.5vw,1.8rem);padding:.2em .1em;max-width:100%}
+  .row{font-size:clamp(1.2rem,5vw,1.7rem);padding:.2em .1em;max-width:100%}
   .try input,.exam-input-group input,.name-input,.lvl select{font-size:16px}
   .try input{font-size:1.3rem}
   .factor-builder{gap:6px}
@@ -163,7 +169,6 @@ body:not(.trying) .try{display:none}
   .home-link{padding:4px 10px;font-size:.82rem}
 }
 
-
 /* =========================================================
    TEMA 2: DIVISIBILIDAD (divisibilidad.html)
    ========================================================= */
@@ -199,7 +204,6 @@ body:not(.trying) .try{display:none}
   .fact-box{flex:1;min-width:135px;padding:10px 12px}
   .num-chips{font-size:1.08rem}
 }
-
 
 /* =========================================================
    CONSTRUCTOR VISUAL DE FACTORIZACIÓN Y PREGUNTAS TIPO TEST
@@ -252,7 +256,6 @@ body:not(.trying) .try{display:none}
 /* =========================================================
    PIE DE PÁGINA DE AUTORÍA Y LICENCIAS (.peu)
    ========================================================= */
-body{padding-bottom:64px}
 .peu{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:50;display:inline-flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:6px 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:.82rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .peu-cc{display:inline-flex;align-items:center;flex-shrink:0}
 .peu-cc img{display:block;border-radius:4px}
@@ -261,5 +264,5 @@ body{padding-bottom:64px}
 .peu a{color:var(--pri);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:760px){
   .peu-dept,.peu-llicencies{display:none}
-  .peu{padding:5px 12px;font-size:.78rem}
+  .peu{position:static;transform:none;display:flex;justify-content:center;margin:16px auto 20px;max-width:calc(100% - 24px);padding:8px 14px;font-size:.78rem;white-space:normal;text-align:center}
 }
