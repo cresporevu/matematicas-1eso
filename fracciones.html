@@ -33,12 +33,12 @@
 .vfrac.sm .den { padding: 1px 3px 0; }
 .vfrac.lg { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
 
-/* Colores distintivos para seguir cada fracción en suma/resta/multiplicación/división */
+/* Colores distintivos para seguir cada fracción (#5B9BD5 y #E07A5F) */
 .f-c1 {
-  color: #38BDF8;
+  color: #5B9BD5;
 }
 .f-c2 {
-  color: #FBBF24;
+  color: #E07A5F;
 }
 .f-c1-pill, .f-c2-pill {
   display: inline-flex;
@@ -48,14 +48,14 @@
   vertical-align: middle;
 }
 .f-c1-pill {
-  background: rgba(56, 189, 248, 0.14);
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
-  color: #7DD3FC;
+  background: rgba(91, 155, 213, 0.14);
+  border: 1.5px solid rgba(91, 155, 213, 0.45);
+  color: #5B9BD5;
 }
 .f-c2-pill {
-  background: rgba(251, 191, 36, 0.14);
-  border: 1.5px solid rgba(251, 191, 36, 0.45);
-  color: #FDE68A;
+  background: rgba(224, 122, 95, 0.14);
+  border: 1.5px solid rgba(224, 122, 95, 0.45);
+  color: #E07A5F;
 }
 
 .theory-box.full-width {
@@ -102,10 +102,10 @@
   color: var(--ink);
 }
 .mcm-card.c1 {
-  border-left-color: #38BDF8;
+  border-left-color: #5B9BD5;
 }
 .mcm-card.c2 {
-  border-left-color: #FBBF24;
+  border-left-color: #E07A5F;
 }
 .mcm-card-head {
   display: flex;
@@ -117,8 +117,8 @@
   color: var(--pri);
   margin-bottom: 8px;
 }
-.mcm-card.c1 .mcm-card-head { color: #7DD3FC; }
-.mcm-card.c2 .mcm-card-head { color: #FDE68A; }
+.mcm-card.c1 .mcm-card-head { color: #5B9BD5; }
+.mcm-card.c2 .mcm-card-head { color: #E07A5F; }
 .mcm-card-head .lbl {
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -127,7 +127,7 @@
   display: inline-block;
   min-width: 24px;
   height: 19px;
-  border: 2px solid #F59E0B;
+  border: 2px solid #E07A5F;
   background: var(--card);
   border-radius: 4px;
   vertical-align: middle;
@@ -148,8 +148,8 @@
   font-weight: 700;
   color: var(--pri);
 }
-.mcm-card.c1 .mcm-step-row .op-line { color: #7DD3FC; }
-.mcm-card.c2 .mcm-step-row .op-line { color: #FDE68A; }
+.mcm-card.c1 .mcm-step-row .op-line { color: #5B9BD5; }
+.mcm-card.c2 .mcm-step-row .op-line { color: #E07A5F; }
 
 /* Barras fraccionarias visuales con divisiones bien nítidas */
 .bar-group {
@@ -201,21 +201,21 @@
   border-right-color: rgba(6, 35, 29, 0.55);
 }
 .frac-cell.fill-c1 {
-  background: #38BDF8;
-  color: #082F49;
-  border-right-color: rgba(8, 47, 73, 0.45);
+  background: #5B9BD5;
+  color: #FFFFFF;
+  border-right-color: rgba(255, 255, 255, 0.45);
 }
 .frac-cell.fill-c2 {
-  background: #FBBF24;
-  color: #451A03;
-  border-right-color: rgba(69, 26, 3, 0.45);
+  background: #E07A5F;
+  color: #FFFFFF;
+  border-right-color: rgba(255, 255, 255, 0.45);
 }
 .frac-cell.fill-full:last-child,
 .frac-cell.fill-c1:last-child,
 .frac-cell.fill-c2:last-child { border-right: none; }
 .frac-cell.fill-acc {
-  background: rgba(251, 191, 36, 0.35);
-  color: #FDE68A;
+  background: rgba(224, 122, 95, 0.35);
+  color: #E07A5F;
 }
 
 .theory-two-col {
@@ -594,19 +594,35 @@
           <strong>m.c.m.(3, 4) = 12</strong>:<br>
           • <span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></span> → 12 : 3 = 4 → 4 · 2 = 8 ⇒ <strong><span class="f-c1"><span class="vfrac sm"><span class="num">8</span><span class="den">12</span></span></span></strong><br>
           • <span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">4</span></span></span> → 12 : 4 = 3 → 3 · 1 = 3 ⇒ <strong><span class="f-c2"><span class="vfrac sm"><span class="num">3</span><span class="den">12</span></span></span></strong>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="min-width:86px;text-align:center;font-size:0.9rem;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> = <span class="vfrac sm"><span class="num">8</span><span class="den">12</span></span></span></strong></span>
-              <div class="frac-bar wide" style="height:26px;">
-                <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div>
-                <div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;">
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;">
+                  <div class="frac-cell fill-c1">1/3</div><div class="frac-cell fill-c1">1/3</div><div class="frac-cell">1/3</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">8</span><span class="den">12</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;">
+                  <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div>
+                  <div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                </div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="min-width:86px;text-align:center;font-size:0.9rem;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">4</span></span> = <span class="vfrac sm"><span class="num">3</span><span class="den">12</span></span></span></strong></span>
-              <div class="frac-bar wide" style="height:26px;">
-                <div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div>
-                <div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">4</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;">
+                  <div class="frac-cell fill-c2">1/4</div><div class="frac-cell">1/4</div><div class="frac-cell">1/4</div><div class="frac-cell">1/4</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">3</span><span class="den">12</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;">
+                  <div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div>
+                  <div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -635,13 +651,38 @@
               <div class="frac-bar mini"><div class="frac-cell fill-c2">1/5</div><div class="frac-cell fill-c2">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
             </div>
           </div>
-          <div class="theory-subcard">
+          <div class="theory-subcard" style="grid-column: 1 / -1;">
             <h4>Distinto numerador y denominador</h4>
-            <p>Pasamos a <strong>común denominador</strong> con el m.c.m. y comparamos los numeradores.</p>
-            <p><strong><span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span> = <span class="vfrac sm"><span class="num">9</span><span class="den">12</span></span> &lt; <span class="vfrac sm"><span class="num">10</span><span class="den">12</span></span> = <span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong></p>
-            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
-              <div class="frac-bar mini"><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
-              <div class="frac-bar mini"><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+            <p>Comparamos <span class="f-c2"><strong><span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span></strong></span> y <span class="f-c1"><strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong></span>. No podemos compararlas directamente porque tienen diferente numerador y denominador: los trozos no son del mismo tamaño y tampoco tenemos el mismo número de trozos:</p>
+            <div style="display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;">
+                  <div class="frac-cell fill-c2">1/4</div><div class="frac-cell fill-c2">1/4</div><div class="frac-cell fill-c2">1/4</div><div class="frac-cell">1/4</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;">
+                  <div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell">1/6</div>
+                </div>
+              </div>
+            </div>
+            <p>Por eso tenemos que pasarlas a <strong>común denominador</strong> con <strong>m.c.m.(4, 6) = 12</strong>:</p>
+            <p style="margin:6px 0;">
+              • <span class="f-c2"><strong><span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span></strong></span> → 12 : 4 = 3 → 3 · 3 = 9 ⇒ <span class="f-c2"><strong><span class="vfrac sm"><span class="num">9</span><span class="den">12</span></span></strong></span><br>
+              • <span class="f-c1"><strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong></span> → 12 : 6 = 2 → 2 · 5 = 10 ⇒ <span class="f-c1"><strong><span class="vfrac sm"><span class="num">10</span><span class="den">12</span></span></strong></span>
+            </p>
+            <p>Ahora que los trozos tienen el mismo tamaño (doceavos), comparamos los numeradores: <strong><span class="f-c2"><span class="vfrac sm"><span class="num">9</span><span class="den">12</span></span></span> &lt; <span class="f-c1"><span class="vfrac sm"><span class="num">10</span><span class="den">12</span></span></span></strong>, por tanto <strong><span class="f-c2"><span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span></span> &lt; <span class="f-c1"><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></span></strong>.</p>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">9</span><span class="den">12</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;"><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">10</span><span class="den">12</span></span></span></strong></span>
+                <div class="frac-bar wide" style="height:26px;"><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -650,33 +691,77 @@
       <!-- 8: ANCHO COMPLETO -->
       <div class="theory-box full-width">
         <h3>8. Suma y resta de fracciones</h3>
-        <div class="theory-two-col">
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:10px;">
           <div class="theory-subcard">
             <h4>Con igual denominador</h4>
             <p>Como todas las porciones son del <strong>mismo tamaño</strong>, se suman o restan los numeradores directamente y se deja el mismo denominador.</p>
             <div class="theory-ex" style="margin-top:8px;">
-              <span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">5</span></span></span> + <span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">5</span></span></span> = <strong><span class="vfrac sm"><span class="num">3</span><span class="den">5</span></span></strong>
-              <div class="frac-bar mini" style="margin-top:8px;">
-                <div class="frac-cell fill-c1">1/5</div>
-                <div class="frac-cell fill-c1">1/5</div>
-                <div class="frac-cell fill-c2">1/5</div>
-                <div class="frac-cell"></div>
-                <div class="frac-cell"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">5</span></span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c1">1/5</div><div class="frac-cell fill-c1">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">5</span></span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c2">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                  </div>
+                </div>
+                <div style="margin:4px 0 2px;font-weight:700;">
+                  <span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">5</span></span></span> + <span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">5</span></span></span> = <strong><span class="vfrac sm"><span class="num">3</span><span class="den">5</span></span></strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">3</span><span class="den">5</span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c1">1/5</div><div class="frac-cell fill-c1">1/5</div><div class="frac-cell fill-c2">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
           <div class="theory-subcard">
             <h4>Con distinto denominador</h4>
-            <p><strong>No podemos sumar porciones de diferente tamaño</strong> (un medio y un tercio no son trozos iguales). Por eso primero las convertimos al <strong>mismo tamaño</strong> pasando a común denominador con el <strong>m.c.m.</strong> y ajustando sus numeradores.</p>
+            <p><strong>No podemos sumar porciones de diferente tamaño</strong> (un medio y un tercio no son trozos iguales):</p>
             <div class="theory-ex" style="margin-top:8px;">
-              <span class="f-c1"><span class="vfrac sm"><span class="num">1</span><span class="den">2</span></span></span> + <span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></span> = <span class="f-c1"><span class="vfrac sm"><span class="num">3</span><span class="den">6</span></span></span> + <span class="f-c2"><span class="vfrac sm"><span class="num">2</span><span class="den">6</span></span></span> = <strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong>
-              <div class="frac-bar mini" style="margin-top:8px;">
-                <div class="frac-cell fill-c1">1/6</div>
-                <div class="frac-cell fill-c1">1/6</div>
-                <div class="frac-cell fill-c1">1/6</div>
-                <div class="frac-cell fill-c2">1/6</div>
-                <div class="frac-cell fill-c2">1/6</div>
-                <div class="frac-cell"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">1</span><span class="den">2</span></span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c1">1/2</div><div class="frac-cell">1/2</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c2">1/3</div><div class="frac-cell">1/3</div><div class="frac-cell">1/3</div>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:6px 0;">Por eso primero las pasamos a <strong>común denominador</strong> con <strong>m.c.m.(2, 3) = 6</strong>: <span class="f-c1"><strong><span class="vfrac sm"><span class="num">1</span><span class="den">2</span></span></strong></span> = <span class="f-c1"><strong><span class="vfrac sm"><span class="num">3</span><span class="den">6</span></span></strong></span> y <span class="f-c2"><strong><span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></strong></span> = <span class="f-c2"><strong><span class="vfrac sm"><span class="num">2</span><span class="den">6</span></span></strong></span>.</p>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">3</span><span class="den">6</span></span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">2</span><span class="den">6</span></span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c2">1/6</div><div class="frac-cell fill-c2">1/6</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                  </div>
+                </div>
+                <div style="margin:4px 0 2px;font-weight:700;">
+                  <span class="f-c1"><span class="vfrac sm"><span class="num">1</span><span class="den">2</span></span></span> + <span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></span> = <span class="f-c1"><span class="vfrac sm"><span class="num">3</span><span class="den">6</span></span></span> + <span class="f-c2"><span class="vfrac sm"><span class="num">2</span><span class="den">6</span></span></span> = <strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong></span>
+                  <div class="frac-bar wide" style="height:28px;">
+                    <div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c2">1/6</div><div class="frac-cell fill-c2">1/6</div><div class="frac-cell"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -690,21 +775,53 @@
           <div class="theory-subcard">
             <h4>Multiplicación (en línea)</h4>
             <p>No hace falta común denominador. Multiplicamos <strong>numerador por numerador</strong> y <strong>denominador por denominador</strong>:</p>
-            <p style="font-family:var(--math);margin-top:8px;">
-              <span class="f-c1"><span class="vfrac sm"><span class="num">a</span><span class="den">b</span></span></span> · <span class="f-c2"><span class="vfrac sm"><span class="num">c</span><span class="den">d</span></span></span> = <span class="vfrac sm"><span class="num">a · c</span><span class="den">b · d</span></span>
-            </p>
+            <div style="display:flex;align-items:center;gap:10px;font-family:var(--math);margin:10px 0;">
+              <svg width="96" height="58" viewBox="0 0 96 58" aria-label="Multiplicación en línea" style="vertical-align:middle;flex-shrink:0;">
+                <defs>
+                  <marker id="arrLine" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="currentColor"/>
+                  </marker>
+                </defs>
+                <text x="16" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">a</text>
+                <line x1="6" y1="27" x2="26" y2="27" stroke="currentColor" stroke-width="2"/>
+                <text x="16" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">b</text>
+                <text x="48" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">·</text>
+                <text x="80" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">c</text>
+                <line x1="70" y1="27" x2="90" y2="27" stroke="currentColor" stroke-width="2"/>
+                <text x="80" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">d</text>
+                <line x1="27" y1="14" x2="67" y2="14" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrLine)"/>
+                <line x1="27" y1="40" x2="67" y2="40" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrLine)"/>
+              </svg>
+              <span>= <span class="vfrac sm"><span class="num">a · c</span><span class="den">b · d</span></span></span>
+            </div>
             <div class="theory-ex">
-              <strong>Ejemplo:</strong> <span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></span> · <span class="f-c2"><span class="vfrac sm"><span class="num">4</span><span class="den">5</span></span></span> = <span class="vfrac sm"><span class="num">2 · 4</span><span class="den">3 · 5</span></span> = <strong><span class="vfrac sm"><span class="num">8</span><span class="den">15</span></span></strong>
+              <strong>Ejemplo:</strong> <span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> · <span class="vfrac sm"><span class="num">4</span><span class="den">5</span></span> = <span class="vfrac sm"><span class="num">2 · 4</span><span class="den">3 · 5</span></span> = <strong><span class="vfrac sm"><span class="num">8</span><span class="den">15</span></span></strong>
             </div>
           </div>
           <div class="theory-subcard">
             <h4>División (en cruz / inversa)</h4>
             <p>Multiplicamos el numerador de la primera por el denominador de la segunda (arriba), y el denominador de la primera por el numerador de la segunda (abajo):</p>
-            <p style="font-family:var(--math);margin-top:8px;">
-              <span class="f-c1"><span class="vfrac sm"><span class="num">a</span><span class="den">b</span></span></span> : <span class="f-c2"><span class="vfrac sm"><span class="num">c</span><span class="den">d</span></span></span> = <span class="vfrac sm"><span class="num">a · d</span><span class="den">b · c</span></span>
-            </p>
+            <div style="display:flex;align-items:center;gap:10px;font-family:var(--math);margin:10px 0;">
+              <svg width="96" height="58" viewBox="0 0 96 58" aria-label="División en cruz" style="vertical-align:middle;flex-shrink:0;">
+                <defs>
+                  <marker id="arrCross" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="currentColor"/>
+                  </marker>
+                </defs>
+                <text x="16" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">a</text>
+                <line x1="6" y1="27" x2="26" y2="27" stroke="currentColor" stroke-width="2"/>
+                <text x="16" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">b</text>
+                <text x="48" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">:</text>
+                <text x="80" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">c</text>
+                <line x1="70" y1="27" x2="90" y2="27" stroke="currentColor" stroke-width="2"/>
+                <text x="80" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">d</text>
+                <line x1="27" y1="16" x2="67" y2="38" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrCross)"/>
+                <line x1="27" y1="38" x2="67" y2="16" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrCross)"/>
+              </svg>
+              <span>= <span class="vfrac sm"><span class="num">a · d</span><span class="den">b · c</span></span></span>
+            </div>
             <div class="theory-ex">
-              <strong>Ejemplo:</strong> <span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></span> : <span class="f-c2"><span class="vfrac sm"><span class="num">4</span><span class="den">5</span></span></span> = <span class="vfrac sm"><span class="num">2 · 5</span><span class="den">3 · 4</span></span> = <span class="vfrac sm"><span class="num">10</span><span class="den">12</span></span> = <strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong>
+              <strong>Ejemplo:</strong> <span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> : <span class="vfrac sm"><span class="num">4</span><span class="den">5</span></span> = <span class="vfrac sm"><span class="num">2 · 5</span><span class="den">3 · 4</span></span> = <span class="vfrac sm"><span class="num">10</span><span class="den">12</span></span> = <strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong>
             </div>
           </div>
         </div>
@@ -718,7 +835,7 @@
           <strong>Ejemplo:</strong>
           <span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> + <span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span> · <span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span>
           = <span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> + <span class="vfrac sm"><span class="num">3</span><span class="den">12</span></span>
-          = <span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> + <span class="vfrac sm"><span class="num">1</span><span class="den">4</span></span> <em>(reducimos 3/12 a 1/4)</em>
+          = <span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> + <span class="vfrac sm"><span class="num">1</span><span class="den">4</span></span>
           = <span class="vfrac sm"><span class="num">8</span><span class="den">12</span></span> + <span class="vfrac sm"><span class="num">3</span><span class="den">12</span></span>
           = <strong><span class="vfrac sm"><span class="num">11</span><span class="den">12</span></span></strong>
         </div>
@@ -1371,13 +1488,13 @@ document.addEventListener('DOMContentLoaded', function() {
       return { type: 'simp', num: s[0], den: s[1] };
     }
 
-    if (level === 5) { // Común denominador (nuevo)
+    if (level === 5) { // Común denominador
       var cdPool = [[1,2,1,3],[2,3,1,4],[3,4,1,6],[2,5,3,10],[5,6,1,4],[3,5,1,2],[1,3,3,4],[2,5,2,3],[1,4,5,6],[3,8,1,4],[5,6,2,3],[1,2,4,5]];
       var cp = pick(cdPool);
       return { type: 'comden', a: cp[0], b: cp[1], c: cp[2], d: cp[3] };
     }
 
-    if (level === 6) { // Comparación de fracciones (nuevo: igual den, igual num y distintos)
+    if (level === 6) { // Comparación de fracciones
       var caseKind = seed % 3;
       if (caseKind === 0) {
         var sd = pick([5, 6, 7, 8, 9, 10]);
@@ -1458,8 +1575,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (p.type === 'qty') return 'Calcula ' + vfracForce(p.num, p.den) + ' de ' + p.total;
     if (p.type === 'mix') return 'Escribe ' + vfracForce(p.num, p.den) + ' como suma de entero más fracción propia';
     if (p.type === 'equiv') {
-      var rightTop = p.unknown === 'n2' ? '<span style="color:#FBBF24;border:2px dashed #FBBF24;padding:0 6px;border-radius:6px;">?</span>' : p.n2;
-      var rightBot = p.unknown === 'd2' ? '<span style="color:#FBBF24;border:2px dashed #FBBF24;padding:0 6px;border-radius:6px;">?</span>' : p.d2;
+      var rightTop = p.unknown === 'n2' ? '<span style="color:#E07A5F;border:2px dashed #E07A5F;padding:0 6px;border-radius:6px;">?</span>' : p.n2;
+      var rightBot = p.unknown === 'd2' ? '<span style="color:#E07A5F;border:2px dashed #E07A5F;padding:0 6px;border-radius:6px;">?</span>' : p.d2;
       return 'Calcula el término que falta: ' + vfracForce(p.n1, p.d1) + ' = ' + vfracForce(rightTop, rightBot);
     }
     if (p.type === 'simp') return 'Calcula la fracción irreducible de: ' + vfracForce(p.num, p.den);
@@ -1583,7 +1700,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 5: COMÚN DENOMINADOR (NUEVO)
+    // NIVEL 5: COMÚN DENOMINADOR
     if (p.type === 'comden') {
       var Mcd = lcm(p.b, p.d);
       var f1cd = Mcd / p.b, f2cd = Mcd / p.d;
@@ -1627,7 +1744,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 6: COMPARACIÓN DE FRACCIONES (NUEVO)
+    // NIVEL 6: COMPARACIÓN DE FRACCIONES
     if (p.type === 'compare') {
       var lVal = p.a * p.d, rVal = p.c * p.b;
       var cmpSym = lVal < rVal ? '&lt;' : (lVal > rVal ? '&gt;' : '=');
@@ -1715,7 +1832,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       steps.push({
         no: 'Enunciado',
-        text: 'Como ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' (azul) y ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + ' (amarilla) tienen distinto denominador, calculamos <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong>.',
+        text: 'Como ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' (azul) y ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + ' (terracota) tienen distinto denominador, calculamos <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong>.',
         detail: 'Cada color te permite seguir fácilmente su fracción equivalente en el siguiente paso.',
         render: function() { return s0_clean; }
       });
@@ -1761,7 +1878,7 @@ document.addEventListener('DOMContentLoaded', function() {
         text: isMul
           ? ('Para multiplicar ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' · ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + ' multiplicamos en línea (numerador por numerador y denominador por denominador).')
           : ('Para dividir ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' : ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + ' multiplicamos en cruz.'),
-        detail: 'Sigue los colores azul y amarillo para ver de dónde sale cada producto.',
+        detail: 'Sigue los colores azul y terracota para ver de dónde sale cada producto.',
         render: function() { return m0_clean; }
       });
       steps.push({
