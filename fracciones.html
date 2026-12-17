@@ -572,19 +572,57 @@
           <div class="theory-subcard">
             <h4>Método 1: Dividiendo por factores primos</h4>
             <p>Igual que en la factorización, vamos dividiendo numerador y denominador por los números primos comunes de menor a mayor (2, 3, 5, 7…) hasta que no se pueda dividir más.</p>
-            <p style="font-family:var(--math);margin-top:8px;">
-              <span class="vfrac sm"><span class="num">12</span><span class="den">18</span></span>
-              <sup>:2</sup>= <span class="vfrac sm"><span class="num">6</span><span class="den">9</span></span>
-              <sup>:3</sup>= <strong><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></strong>
-            </p>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-family:var(--math);">
+              <svg width="118" height="84" viewBox="0 0 118 84" aria-label="12/18 dividido entre 2 es 6/9" style="vertical-align:middle;flex-shrink:0;">
+                <defs><marker id="arrT5a" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto"><path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="#5B9BD5"/></marker></defs>
+                <text x="59" y="13" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B9BD5">:2</text>
+                <path d="M 28 24 Q 59 10 88 24" fill="none" stroke="#5B9BD5" stroke-width="1.3" marker-end="url(#arrT5a)"/>
+                <text x="24" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">12</text>
+                <line x1="12" y1="43" x2="36" y2="43" stroke="#5B9BD5" stroke-width="1.8"/>
+                <text x="24" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">18</text>
+                <text x="59" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">=</text>
+                <text x="94" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">6</text>
+                <line x1="82" y1="43" x2="106" y2="43" stroke="#5B9BD5" stroke-width="1.8"/>
+                <text x="94" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">9</text>
+                <path d="M 28 62 Q 59 76 88 62" fill="none" stroke="#5B9BD5" stroke-width="1.3" marker-end="url(#arrT5a)"/>
+                <text x="59" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B9BD5">:2</text>
+              </svg>
+              <svg width="118" height="84" viewBox="0 0 118 84" aria-label="6/9 dividido entre 3 es 2/3" style="vertical-align:middle;flex-shrink:0;">
+                <defs><marker id="arrT5b" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto"><path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="#5B9BD5"/></marker></defs>
+                <text x="59" y="13" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B9BD5">:3</text>
+                <path d="M 28 24 Q 59 10 88 24" fill="none" stroke="#5B9BD5" stroke-width="1.3" marker-end="url(#arrT5b)"/>
+                <text x="24" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">6</text>
+                <line x1="12" y1="43" x2="36" y2="43" stroke="#5B9BD5" stroke-width="1.8"/>
+                <text x="24" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">9</text>
+                <text x="59" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">=</text>
+                <text x="94" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">2</text>
+                <line x1="82" y1="43" x2="106" y2="43" stroke="#5B9BD5" stroke-width="1.8"/>
+                <text x="94" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#5B9BD5">3</text>
+                <path d="M 28 62 Q 59 76 88 62" fill="none" stroke="#5B9BD5" stroke-width="1.3" marker-end="url(#arrT5b)"/>
+                <text x="59" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B9BD5">:3</text>
+              </svg>
+            </div>
           </div>
           <div class="theory-subcard">
             <h4>Método 2: Dividiendo entre el M.C.D.</h4>
             <p>Calculamos el <strong>M.C.D.</strong> del numerador y el denominador y dividimos ambos directamente una sola vez entre ese número.</p>
-            <p style="font-family:var(--math);margin-top:8px;">
-              M.C.D.(12, 18) = <strong>6</strong><br>
-              <span class="vfrac sm"><span class="num">12 : 6</span><span class="den">18 : 6</span></span> = <strong><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></strong>
-            </p>
+            <div style="margin-top:8px;font-family:var(--math);">
+              <div style="margin-bottom:4px;">M.C.D.(12, 18) = <strong>6</strong></div>
+              <svg width="118" height="84" viewBox="0 0 118 84" aria-label="12/18 dividido entre 6 es 2/3" style="vertical-align:middle;flex-shrink:0;">
+                <defs><marker id="arrT5c" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto"><path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="#E07A5F"/></marker></defs>
+                <text x="59" y="13" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E07A5F">:6</text>
+                <path d="M 28 24 Q 59 10 88 24" fill="none" stroke="#E07A5F" stroke-width="1.3" marker-end="url(#arrT5c)"/>
+                <text x="24" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#E07A5F">12</text>
+                <line x1="12" y1="43" x2="36" y2="43" stroke="#E07A5F" stroke-width="1.8"/>
+                <text x="24" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#E07A5F">18</text>
+                <text x="59" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">=</text>
+                <text x="94" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#E07A5F">2</text>
+                <line x1="82" y1="43" x2="106" y2="43" stroke="#E07A5F" stroke-width="1.8"/>
+                <text x="94" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#E07A5F">3</text>
+                <path d="M 28 62 Q 59 76 88 62" fill="none" stroke="#E07A5F" stroke-width="1.3" marker-end="url(#arrT5c)"/>
+                <text x="59" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E07A5F">:6</text>
+              </svg>
+            </div>
           </div>
         </div>
         <div class="theory-ex">
@@ -1917,9 +1955,12 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       steps.push({
-        text: 'Comprobamos con el M.C.D.: <strong>M.C.D.(' + p.num + ', ' + p.den + ') = ' + g + '</strong>. Por tanto, ' + vfracSmart(curN, curD, 'sm') + ' es irreducible.',
-        detail: 'Ambas fracciones representan la misma porción.',
-        render: (function(rowsSnap, fn, fd) { return function() { return rowsSnap.join('') + renderEquivBarsVisual(p.num, p.den, fn, fd); }; })(historyRows.slice(), curN, curD)
+        text: 'Comprobamos con el M.C.D.: <strong>M.C.D.(' + p.num + ', ' + p.den + ') = ' + g + '</strong>. Dividiendo directamente entre ' + g + ' llegamos al mismo resultado: ' + vfracSmart(curN, curD, 'sm') + '.',
+        detail: 'Ambas fracciones representan la misma porción. Da igual ir dividiendo por factores primos paso a paso que dividir una sola vez entre el M.C.D.',
+        render: (function(rowsSnap, fn, fd, gVal) {
+          var mcdRow = '<div class="row last" style="margin-top:8px;"><span class="eq" style="font-size:0.78rem;width:auto;padding-right:6px;color:#E07A5F;">M.C.D.</span><span class="expr">' + renderEqArrowSVG(p.num, p.den, fn, fd, ':', gVal, '#E07A5F') + ' &nbsp;<span class="res">' + vfrac(fn, fd) + '</span></span></div>';
+          return function() { return rowsSnap.join('') + mcdRow + renderEquivBarsVisual(p.num, p.den, fn, fd); };
+        })(historyRows.slice(), curN, curD, g)
       });
       return steps;
     }
