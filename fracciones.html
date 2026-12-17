@@ -458,12 +458,15 @@
         </ul>
         <div class="theory-ex">
           Representación visual de <span class="vfrac sm"><span class="num">3</span><span class="den">5</span></span> (dividimos la unidad en <strong>5</strong> partes iguales y tomamos <strong>3</strong>):
-          <div class="frac-bar wide" style="margin-top:8px;height:32px;">
-            <div class="frac-cell fill-full">1/5</div>
-            <div class="frac-cell fill-full">1/5</div>
-            <div class="frac-cell fill-full">1/5</div>
-            <div class="frac-cell"></div>
-            <div class="frac-cell"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+            <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">3</span><span class="den">5</span></span></strong></span>
+            <div class="frac-bar wide" style="height:32px;">
+              <div class="frac-cell fill-full">1/5</div>
+              <div class="frac-cell fill-full">1/5</div>
+              <div class="frac-cell fill-full">1/5</div>
+              <div class="frac-cell"></div>
+              <div class="frac-cell"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -506,10 +509,13 @@
           </ul>
           <strong>Ejemplo:</strong> Expresar <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> como entero + fracción propia.<br>
           Dividimos <strong>7 : 3</strong> → cociente = <strong>2</strong> y resto = <strong>1</strong> → <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> = <strong>2 + <span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></strong>
-          <div class="bar-group" style="margin-top:10px;">
-            <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
-            <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
-            <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span></strong></span>
+            <div class="bar-group">
+              <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
+              <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
+              <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+            </div>
           </div>
           <p style="margin:8px 0 0;font-size:0.9rem;color:var(--mut);">Comprobación: 2 · 3 + 1 = 7 tercios.</p>
         </div>
@@ -595,8 +601,8 @@
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></strong></span>
               <div class="frac-bar wide" style="height:26px;">
-                <div class="frac-cell fill-full">1/3</div>
-                <div class="frac-cell fill-full">1/3</div>
+                <div class="frac-cell fill-full"></div>
+                <div class="frac-cell fill-full"></div>
                 <div class="frac-cell"></div>
               </div>
             </div>
@@ -660,7 +666,7 @@
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></span></strong></span>
                 <div class="frac-bar wide" style="height:26px;">
-                  <div class="frac-cell fill-c1">1/3</div><div class="frac-cell fill-c1">1/3</div><div class="frac-cell"></div>
+                  <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div>
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:10px;">
@@ -675,7 +681,7 @@
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">4</span></span></span></strong></span>
                 <div class="frac-bar wide" style="height:26px;">
-                  <div class="frac-cell fill-c2">1/4</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                  <div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:10px;">
@@ -698,18 +704,18 @@
             <h4>Igual denominador</h4>
             <p>Es mayor la que tiene <strong>mayor numerador</strong>.</p>
             <p><strong><span class="vfrac sm"><span class="num">5</span><span class="den">7</span></span> &gt; <span class="vfrac sm"><span class="num">3</span><span class="den">7</span></span></strong></p>
-            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
-              <div class="frac-bar mini"><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
-              <div class="frac-bar mini"><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+              <div style="display:flex;align-items:center;gap:10px;"><span style="min-width:34px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">5</span><span class="den">7</span></span></span></strong></span><div class="frac-bar mini"><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div><div class="frac-cell"></div></div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><span style="min-width:34px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">3</span><span class="den">7</span></span></span></strong></span><div class="frac-bar mini"><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div></div>
             </div>
           </div>
           <div class="theory-subcard">
             <h4>Igual numerador</h4>
             <p>Es mayor la que tiene <strong>menor denominador</strong> (trozos más grandes).</p>
             <p><strong><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span> &gt; <span class="vfrac sm"><span class="num">2</span><span class="den">5</span></span></strong></p>
-            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
-              <div class="frac-bar mini"><div class="frac-cell fill-c1">1/3</div><div class="frac-cell fill-c1">1/3</div><div class="frac-cell"></div></div>
-              <div class="frac-bar mini"><div class="frac-cell fill-c2">1/5</div><div class="frac-cell fill-c2">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+              <div style="display:flex;align-items:center;gap:10px;"><span style="min-width:34px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">3</span></span></span></strong></span><div class="frac-bar mini"><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div></div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><span style="min-width:34px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">2</span><span class="den">5</span></span></span></strong></span><div class="frac-bar mini"><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div></div></div>
             </div>
           </div>
           <div class="theory-subcard" style="grid-column: 1 / -1;">
@@ -719,13 +725,13 @@
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">3</span><span class="den">4</span></span></span></strong></span>
                 <div class="frac-bar wide" style="height:26px;">
-                  <div class="frac-cell fill-c2">1/4</div><div class="frac-cell fill-c2">1/4</div><div class="frac-cell fill-c2">1/4</div><div class="frac-cell"></div>
+                  <div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div>
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:10px;">
                 <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></span></strong></span>
                 <div class="frac-bar wide" style="height:26px;">
-                  <div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell"></div>
+                  <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div>
                 </div>
               </div>
             </div>
@@ -797,13 +803,13 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">2</span><span class="den">5</span></span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c1">1/5</div><div class="frac-cell fill-c1">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">5</span></span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c2">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                   </div>
                 </div>
                 <div style="margin:4px 0 2px;font-weight:700;">
@@ -812,7 +818,7 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">3</span><span class="den">5</span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c1">1/5</div><div class="frac-cell fill-c1">1/5</div><div class="frac-cell fill-c2">1/5</div><div class="frac-cell"></div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                   </div>
                 </div>
               </div>
@@ -826,13 +832,13 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">1</span><span class="den">2</span></span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c1">1/2</div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c1"></div><div class="frac-cell"></div>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c2">1/3</div><div class="frac-cell"></div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                   </div>
                 </div>
               </div>
@@ -881,13 +887,13 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="f-c1"><span class="vfrac sm"><span class="num">3</span><span class="den">6</span></span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="f-c2"><span class="vfrac sm"><span class="num">2</span><span class="den">6</span></span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c2">1/6</div><div class="frac-cell fill-c2">1/6</div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div><div class="frac-cell"></div>
                   </div>
                 </div>
                 <div style="margin:4px 0 2px;font-weight:700;">
@@ -896,7 +902,7 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">5</span><span class="den">6</span></span></strong></span>
                   <div class="frac-bar wide" style="height:28px;">
-                    <div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c1">1/6</div><div class="frac-cell fill-c2">1/6</div><div class="frac-cell fill-c2">1/6</div><div class="frac-cell"></div>
+                    <div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c1"></div><div class="frac-cell fill-c2"></div><div class="frac-cell fill-c2"></div><div class="frac-cell"></div>
                   </div>
                 </div>
               </div>
@@ -1249,7 +1255,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var filled = Math.round((num / den) * cap);
     if (den <= 18) {
       for (var i = 0; i < den; i++) {
-        html += '<div class="frac-cell' + (i < num ? ' ' + fillClass : '') + '">' + (i < num ? '1/' + den : '') + '</div>';
+        html += '<div class="frac-cell' + (i < num ? ' ' + fillClass : '') + '"></div>';
       }
     } else {
       for (var j = 0; j < cap; j++) {
@@ -1627,7 +1633,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var whole = Math.floor(num / den);
     var rem = num % den;
     var totalBars = whole + (rem > 0 ? 1 : 0);
-    var html = '<div class="vis-panel"><div class="vis-title">Apoyo visual · Unidades completas y partes sobrantes</div><div class="bar-group">';
+    var html = '<div class="vis-panel"><div class="vis-title">Apoyo visual · Unidades completas y partes sobrantes</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="min-width:44px;text-align:center;"><strong>' + vfracForce(num, den, 'sm') + '</strong></span><div class="bar-group">';
     var cellW = den <= 4 ? 36 : 28;
     for (var b = 0; b < totalBars; b++) {
       html += '<div class="frac-bar" style="min-width:' + (den * cellW) + 'px;height:34px;">';
@@ -1637,7 +1643,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       html += '</div>';
     }
-    html += '</div>';
+    html += '</div></div>';
     if (stage === 0) {
       html += '<div class="vis-caption">Tenemos <strong>' + num + '</strong> porciones de tamaño ' + vfracForce(1, den, 'sm') + '. Cada unidad completa necesita <strong>' + den + '</strong> porciones.</div>';
     } else {
@@ -1939,7 +1945,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 '2. Multiplicamos el numerador por ' + f1cd + ':<br><strong>' + p.a + ' · ' + f1cd + ' = ' + n1cd + '</strong> (flecha de arriba: <strong>×' + f1cd + '</strong>).' +
               '</div>' +
             '</div>' +
-            '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1cd, Mcd, 'fill-c1') + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(p.a, p.b, 'f-c1', 'sm') + '</strong></span>' + renderMiniBar(p.a, p.b, 'fill-c1') + '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(n1cd, Mcd, 'f-c1', 'sm') + '</strong></span>' + renderMiniBar(n1cd, Mcd, 'fill-c1') + '</div>' +
+            '</div>' +
           '</div>' +
           '<div class="mcm-card c2">' +
             '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(numBox2, Mcd, 'sm') + '</div>' +
@@ -1950,7 +1959,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 '2. Multiplicamos el numerador por ' + f2cd + ':<br><strong>' + p.c + ' · ' + f2cd + ' = ' + n2cd + '</strong> (flecha de arriba: <strong>×' + f2cd + '</strong>).' +
               '</div>' +
             '</div>' +
-            '<div style="margin-top:6px;">' + renderMiniBar(p.c, p.d, 'fill-c2') + '<div style="height:4px;"></div>' + renderMiniBar(n2cd, Mcd, 'fill-c2') + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(p.c, p.d, 'f-c2', 'sm') + '</strong></span>' + renderMiniBar(p.c, p.d, 'fill-c2') + '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(n2cd, Mcd, 'f-c2', 'sm') + '</strong></span>' + renderMiniBar(n2cd, Mcd, 'fill-c2') + '</div>' +
+            '</div>' +
           '</div>' +
         '</div>';
 
@@ -2073,7 +2085,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 '2. Multiplicamos el numerador por ' + f1 + ':<br><strong>' + p.a + ' · ' + f1 + ' = ' + n1 + '</strong> (flecha de arriba: <strong>×' + f1 + '</strong>).' +
               '</div>' +
             '</div>' +
-            '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1, M, 'fill-c1') + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(p.a, p.b, 'f-c1', 'sm') + '</strong></span>' + renderMiniBar(p.a, p.b, 'fill-c1') + '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(n1, M, 'f-c1', 'sm') + '</strong></span>' + renderMiniBar(n1, M, 'fill-c1') + '</div>' +
+            '</div>' +
           '</div>' +
           '<div class="mcm-card c2">' +
             '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(nb2, M, 'sm') + '</div>' +
@@ -2084,7 +2099,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 '2. Multiplicamos el numerador por ' + f2 + ':<br><strong>' + p.c + ' · ' + f2 + ' = ' + n2 + '</strong> (flecha de arriba: <strong>×' + f2 + '</strong>).' +
               '</div>' +
             '</div>' +
-            '<div style="margin-top:6px;">' + renderMiniBar(p.c, p.d, 'fill-c2') + '<div style="height:4px;"></div>' + renderMiniBar(n2, M, 'fill-c2') + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(p.c, p.d, 'f-c2', 'sm') + '</strong></span>' + renderMiniBar(p.c, p.d, 'fill-c2') + '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span style="min-width:34px;text-align:center;"><strong>' + vfracCol(n2, M, 'f-c2', 'sm') + '</strong></span>' + renderMiniBar(n2, M, 'fill-c2') + '</div>' +
+            '</div>' +
           '</div>' +
         '</div>';
 
