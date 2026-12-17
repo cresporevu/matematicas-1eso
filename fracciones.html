@@ -1121,11 +1121,12 @@
       <button class="link" id="btnBackToStudy" type="button">← Volver al modo estudio</button>
     </div>
     <h2 style="margin:0 0 8px;font-family:var(--math);">Examen de Fracciones (15 ejercicios)</h2>
-    <p style="color:var(--mut);margin:0 0 16px;">Consta de <strong>15 ejercicios prácticos</strong> divididos en dos bloques:</p>
+    <p style="color:var(--mut);margin:0 0 16px;">Consta de <strong>15 ejercicios prácticos</strong> divididos en tres bloques:</p>
     <ul class="rules-list">
-      <li><strong>Parte 1 (5 ejercicios de conceptos base):</strong> fracción de una cantidad, número mixto y reducción a fracción irreducible.</li>
-      <li><strong>Parte 2 (10 operaciones combinadas con fracciones):</strong> sumas, restas, multiplicaciones, divisiones y paréntesis combinados.</li>
-      <li>Escribe siempre las fracciones simplificadas hasta la <strong>fracción irreducible</strong>. <strong>No se puede volver atrás</strong> una vez enviada una pregunta.</li>
+      <li><strong>Parte 1 (5 ejercicios de conceptos base):</strong> fracción de una cantidad, número mixto, fracciones equivalentes, fracción irreducible y comparación de fracciones.</li>
+      <li><strong>Parte 2 (4 operaciones directas):</strong> una suma, una resta, una multiplicación y una división.</li>
+      <li><strong>Parte 3 (6 operaciones combinadas):</strong> sumas, restas, multiplicaciones, divisiones y paréntesis combinados.</li>
+      <li>En las preguntas que requieran simplificar, escribe siempre la <strong>fracción irreducible</strong> (si el valor es equivalente pero no está simplificado, contará <strong>medio punto</strong>). <strong>No se puede volver atrás</strong> una vez enviada una pregunta.</li>
     </ul>
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px;">
       <div style="flex:1;min-width:240px;">
@@ -1160,8 +1161,10 @@
     <div class="anti-cheat-banner" id="cheatBanner"></div>
 
     <div id="examPracticeWrap">
-      <div class="exam-canvas-wrap" oncontextmenu="return false;">
-        <canvas id="examCanvas" width="760" height="150"></canvas>
+      <div id="examQuestionBox" style="background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0 18px;text-align:center;">
+        <div id="examQuestionPrompt" style="font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.45;"></div>
+        <div id="examQuestionExpr" style="font-family:var(--math);font-size:clamp(1.25rem,2.5vw,1.65rem);color:var(--ink);line-height:1.5;"></div>
+        <div id="examQuestionHint" style="font-size:0.86rem;color:var(--mut);margin-top:10px;"></div>
       </div>
 
       <div class="exam-input-group" id="examSingleGroup">
@@ -1190,6 +1193,12 @@
           <input id="examMixDenInput" type="text" inputmode="numeric" autocomplete="off" placeholder="den" aria-label="Denominador fracción propia">
         </div>
         <button class="btn" id="btnSubmitExamMix" type="button">Siguiente pregunta →</button>
+      </div>
+
+      <div class="exam-input-group hidden" id="examCmpGroup" style="flex-wrap:wrap;justify-content:center;">
+        <button class="btn" type="button" data-exam-cmp="&lt;" style="font-size:1.25rem;padding:10px 24px;">&lt; (Menor)</button>
+        <button class="btn" type="button" data-exam-cmp="=" style="font-size:1.25rem;padding:10px 24px;">= (Igual)</button>
+        <button class="btn" type="button" data-exam-cmp="&gt;" style="font-size:1.25rem;padding:10px 24px;">&gt; (Mayor)</button>
       </div>
     </div>
 
@@ -2527,66 +2536,79 @@ document.addEventListener('DOMContentLoaded', function() {
   var EXAM_TOTAL = 15;
   var exam = { active: false, student: '', course: '', questions: [], currentIndex: 0, records: [], incidents: 0, questionLeaves: 0, qSeconds: 0, totalSeconds: 0, interval: null, startTimeStr: '' };
 
-  function drawFracCanvas(ctx, x, y, num, den, unknownSide) {
-    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var topTxt = (unknownSide === 'top') ? '?' : String(num);
-    var botTxt = (unknownSide === 'bot') ? '?' : String(den);
-    ctx.fillStyle = (unknownSide === 'top') ? '#B45309' : '#1E2A32';
-    ctx.fillText(topTxt, x, y - 16);
-    ctx.strokeStyle = '#1E2A32'; ctx.lineWidth = 2.2;
-    var w = Math.max(ctx.measureText(topTxt).width, ctx.measureText(botTxt).width, 22) + 8;
-    ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.stroke();
-    ctx.fillStyle = (unknownSide === 'bot') ? '#B45309' : '#1E2A32';
-    ctx.fillText(botTxt, x, y + 18);
-    ctx.restore();
-  }
-  function measureTreeCanvas(ctx, node, lead) {
-    if (node.t === 'frac') { var wFrac = Math.max(ctx.measureText(String(node.n)).width, ctx.measureText(String(node.d)).width, 22) + 12; if (node.n < 0 && !lead) wFrac += 22; return wFrac; }
-    if (node.t === 'grp') return measureTreeCanvas(ctx, node.e, true) + 26;
-    return measureTreeCanvas(ctx, node.l, isAddOp(node.op) ? lead : false) + 28 + measureTreeCanvas(ctx, node.r, false);
-  }
-  function drawTreeCanvas(ctx, node, leftX, cy, lead) {
-    if (node.t === 'frac') {
-      var wFrac = Math.max(ctx.measureText(String(node.n)).width, ctx.measureText(String(node.d)).width, 22) + 12, curX = leftX;
-      if (node.n < 0 && !lead) { ctx.fillText('(', curX + 6, cy); curX += 11; }
-      drawFracCanvas(ctx, curX + wFrac / 2, cy, node.n, node.d, ''); curX += wFrac;
-      if (node.n < 0 && !lead) { ctx.fillText(')', curX + 5, cy); curX += 11; }
-      return curX - leftX;
+  function examQuestionHTML(q) {
+    if (q.type === 'qty') {
+      return {
+        prompt: 'Calcula la fracción de la siguiente cantidad:',
+        expr: vfracForce(q.num, q.den) + ' de ' + q.total,
+        hint: 'Escribe el número entero resultante.'
+      };
     }
-    if (node.t === 'grp') {
-      ctx.fillText('(', leftX + 7, cy);
-      var innerW = drawTreeCanvas(ctx, node.e, leftX + 13, cy, true);
-      ctx.fillText(')', leftX + 13 + innerW + 6, cy);
-      return innerW + 26;
+    if (q.type === 'mix') {
+      return {
+        prompt: 'Expresa esta fracción impropia como suma de un número entero más una fracción propia:',
+        expr: vfracForce(q.num, q.den),
+        hint: 'Completa la parte entera y la fracción propia.'
+      };
     }
-    var lw = drawTreeCanvas(ctx, node.l, leftX, cy, isAddOp(node.op) ? lead : false);
-    ctx.fillText(node.op, leftX + lw + 14, cy);
-    var rw = drawTreeCanvas(ctx, node.r, leftX + lw + 28, cy, false);
-    return lw + 28 + rw;
-  }
-  function drawProtectedFracQuestion(q, studentName, qNum) {
-    var canvas = $('examCanvas'), ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#FBF7EF'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(23, 105, 90, 0.08)'; ctx.lineWidth = 1;
-    for (var x = -h; x < w; x += 22) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + h, h); ctx.stroke(); }
-    ctx.save(); ctx.fillStyle = 'rgba(30, 42, 50, 0.08)'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(studentName.toUpperCase() + ' · EJERCICIO ' + qNum + '/' + EXAM_TOTAL, w / 2, h - 9);
-    ctx.restore();
-    ctx.fillStyle = '#1E2A32'; ctx.font = 'bold 24px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var cy = h / 2 + 2;
-    if (q.type === 'qty') { ctx.fillText('Calcula', w / 2 - 110, cy); drawFracCanvas(ctx, w / 2 - 20, cy, q.num, q.den, ''); ctx.fillText('de  ' + q.total, w / 2 + 75, cy); }
-    else if (q.type === 'simp') { ctx.fillText('Simplifica:', w / 2 - 70, cy); drawFracCanvas(ctx, w / 2 + 45, cy, q.num, q.den, ''); }
-    else if (q.type === 'mix') { ctx.fillText('Número mixto:', w / 2 - 90, cy); drawFracCanvas(ctx, w / 2 + 55, cy, q.num, q.den, ''); }
-    else if (q.type === 'combTree') {
-      var totalW = measureTreeCanvas(ctx, q.tree, true);
-      if (totalW > w - 40) { ctx.font = 'bold 20px Georgia, serif'; totalW = measureTreeCanvas(ctx, q.tree, true); }
-      drawTreeCanvas(ctx, q.tree, (w - totalW) / 2, cy, true);
+    if (q.type === 'equiv') {
+      var rightTop = q.unknown === 'n2' ? '<span style="color:#E07A5F;border:2px dashed #E07A5F;padding:0 6px;border-radius:6px;">?</span>' : q.n2;
+      var rightBot = q.unknown === 'd2' ? '<span style="color:#E07A5F;border:2px dashed #E07A5F;padding:0 6px;border-radius:6px;">?</span>' : q.d2;
+      return {
+        prompt: 'Calcula el número que falta para que las fracciones sean equivalentes:',
+        expr: vfracForce(q.n1, q.d1) + ' = ' + vfracForce(rightTop, rightBot),
+        hint: 'Escribe únicamente el número que falta.'
+      };
     }
+    if (q.type === 'simp') {
+      return {
+        prompt: 'Reduce esta fracción hasta su fracción irreducible:',
+        expr: vfracForce(q.num, q.den),
+        hint: 'Debes simplificar siempre hasta la fracción irreducible (si es equivalente pero no está simplificada, contará medio punto).'
+      };
+    }
+    if (q.type === 'compare') {
+      return {
+        prompt: 'Compara las dos fracciones y elige el signo correcto (<, = o >):',
+        expr: vfracCol(q.a, q.b, 'f-c1') + ' &nbsp;?&nbsp; ' + vfracCol(q.c, q.d, 'f-c2'),
+        hint: 'Pulsa el botón correspondiente al signo correcto.'
+      };
+    }
+    if (q.type === 'addsub') {
+      var opName = q.op === '+' ? 'suma' : 'resta';
+      return {
+        prompt: 'Calcula esta ' + opName + ' de fracciones y simplifica el resultado hasta la fracción irreducible:',
+        expr: vfracCol(q.a, q.b, 'f-c1') + ' ' + q.op + ' ' + vfracCol(q.c, q.d, 'f-c2'),
+        hint: 'Recuerda simplificar hasta la fracción irreducible (si el resultado es entero, pon 1 abajo). Sin simplificar contará medio punto.'
+      };
+    }
+    if (q.type === 'muldiv') {
+      var mdName = q.op === '·' ? 'multiplicación' : 'división';
+      return {
+        prompt: 'Calcula esta ' + mdName + ' de fracciones y simplifica el resultado hasta la fracción irreducible:',
+        expr: vfracCol(q.a, q.b, 'f-c1') + ' ' + q.op + ' ' + vfracCol(q.c, q.d, 'f-c2'),
+        hint: 'Recuerda simplificar hasta la fracción irreducible (si el resultado es entero, pon 1 abajo). Sin simplificar contará medio punto.'
+      };
+    }
+    return {
+      prompt: 'Resuelve la operación combinada y simplifica el resultado hasta la fracción irreducible:',
+      expr: renderF(q.tree, true, null, ''),
+      hint: 'Recuerda seguir la jerarquía de operaciones y simplificar hasta la fracción irreducible (si es entero, pon 1 abajo). Sin simplificar contará medio punto.'
+    };
   }
+
   function plainProblemText(q) {
     if (q.type === 'qty') return q.num + '/' + q.den + ' de ' + q.total;
-    if (q.type === 'simp') return 'Simplificar ' + q.num + '/' + q.den;
     if (q.type === 'mix') return 'Mixto de ' + q.num + '/' + q.den;
+    if (q.type === 'equiv') {
+      var rt = q.unknown === 'n2' ? '?' : q.n2;
+      var rb = q.unknown === 'd2' ? '?' : q.d2;
+      return 'Equiv: ' + q.n1 + '/' + q.d1 + ' = ' + rt + '/' + rb;
+    }
+    if (q.type === 'simp') return 'Simplificar ' + q.num + '/' + q.den;
+    if (q.type === 'compare') return 'Comparar ' + q.a + '/' + q.b + ' y ' + q.c + '/' + q.d;
+    if (q.type === 'addsub') return q.a + '/' + q.b + ' ' + q.op + ' ' + q.c + '/' + q.d;
+    if (q.type === 'muldiv') return q.a + '/' + q.b + ' ' + q.op + ' ' + q.c + '/' + q.d;
     return renderFPlain(q.tree, true);
   }
 
@@ -2610,8 +2632,22 @@ document.addEventListener('DOMContentLoaded', function() {
     var now = new Date(); exam.startTimeStr = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
     var baseSeed = Date.now() % 100000;
-    var plan = [4, 4, 1, 1, 2, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9];
-    plan.forEach(function(lvl, i) { exam.questions.push(createProblem(lvl, baseSeed + i * 53)); });
+    // 5 base (niveles 1, 2, 3, 4, 6) + 4 operaciones directas (+, -, ·, :) + 6 combinadas (nivel 9)
+    exam.questions.push(createProblem(1, baseSeed + 11));
+    exam.questions.push(createProblem(2, baseSeed + 23));
+    exam.questions.push(createProblem(3, baseSeed + 37));
+    exam.questions.push(createProblem(4, baseSeed + 53));
+    exam.questions.push(createProblem(6, baseSeed + 71));
+
+    var qAdd = createProblem(7, baseSeed + 89); qAdd.op = '+';
+    var qSub = createProblem(7, baseSeed + 107); qSub.op = '-';
+    var qMul = createProblem(8, baseSeed + 127); qMul.op = '·';
+    var qDiv = createProblem(8, baseSeed + 149); qDiv.op = ':';
+    exam.questions.push(qAdd, qSub, qMul, qDiv);
+
+    for (var i = 0; i < 6; i++) {
+      exam.questions.push(createProblem(9, baseSeed + 200 + i * 59));
+    }
 
     $('examSetup').classList.add('hidden'); $('examRunning').classList.remove('hidden');
     $('examStudentTag').textContent = exam.student + ' · ' + exam.course;
@@ -2627,29 +2663,49 @@ document.addEventListener('DOMContentLoaded', function() {
     $('examProgressFill').style.width = (((idx + 1) / EXAM_TOTAL) * 100) + '%';
     $('examInputError').textContent = '';
     $('examPracticeWrap').classList.remove('hidden');
-    drawProtectedFracQuestion(q, exam.student + ' (' + exam.course + ')', idx + 1);
+
+    var qh = examQuestionHTML(q);
+    $('examQuestionPrompt').innerHTML = qh.prompt;
+    $('examQuestionExpr').innerHTML = qh.expr;
+    $('examQuestionHint').innerHTML = qh.hint;
 
     var sol = solveProblem(q);
-    $('examSingleGroup').classList.add('hidden'); $('examFracGroup').classList.add('hidden'); $('examMixGroup').classList.add('hidden');
+    $('examSingleGroup').classList.add('hidden');
+    $('examFracGroup').classList.add('hidden');
+    $('examMixGroup').classList.add('hidden');
+    $('examCmpGroup').classList.add('hidden');
+
     if (sol.mode === 'single') { $('examSingleGroup').classList.remove('hidden'); $('examSingleInput').value = ''; $('examSingleInput').focus(); }
     else if (sol.mode === 'mix') { $('examMixGroup').classList.remove('hidden'); $('examMixIntInput').value = ''; $('examMixNumInput').value = ''; $('examMixDenInput').value = ''; $('examMixIntInput').focus(); }
+    else if (sol.mode === 'cmp') { $('examCmpGroup').classList.remove('hidden'); }
     else { $('examFracGroup').classList.remove('hidden'); $('examNumInput').value = ''; $('examDenInput').value = ''; $('examNumInput').focus(); }
   }
 
-  function submitCurrentExamAnswer(forced, reasonTag) {
+  function submitCurrentExamAnswer(forced, reasonTag, cmpValue) {
     var idx = exam.currentIndex, q = exam.questions[idx], sol = solveProblem(q);
     if (sol.mode === 'single') {
       var raw = $('examSingleInput').value.trim(), v = Number(raw);
       if (!forced && (raw === '' || !Number.isInteger(v) || v <= 0)) { $('examInputError').textContent = 'Introduce un número entero positivo.'; return; }
-      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : String(v), correctAns: String(sol.val), timeSpent: formatDuration(exam.qSeconds), ok: !forced && (v === sol.val) });
+      var okS = !forced && (v === sol.val);
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : String(v), correctAns: String(sol.val), timeSpent: formatDuration(exam.qSeconds), score: okS ? 1 : 0, status: okS ? 'ok' : 'fail' });
     } else if (sol.mode === 'mix') {
       var uW = Number($('examMixIntInput').value.trim()), uMN = Number($('examMixNumInput').value.trim()), uMD = Number($('examMixDenInput').value.trim());
       if (!forced && (!Number.isInteger(uW) || !Number.isInteger(uMN) || !Number.isInteger(uMD) || uW <= 0 || uMN <= 0 || uMD <= 0)) { $('examInputError').textContent = 'Completa la parte entera y la fracción propia.'; return; }
-      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : (uW + ' + ' + uMN + '/' + uMD), correctAns: sol.whole + ' + ' + sol.n + '/' + sol.d, timeSpent: formatDuration(exam.qSeconds), ok: !forced && (uW === sol.whole && uMN === sol.n && uMD === sol.d) });
+      var okM = !forced && (uW === sol.whole && uMN === sol.n && uMD === sol.d);
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : (uW + ' + ' + uMN + '/' + uMD), correctAns: sol.whole + ' + ' + sol.n + '/' + sol.d, timeSpent: formatDuration(exam.qSeconds), score: okM ? 1 : 0, status: okM ? 'ok' : 'fail' });
+    } else if (sol.mode === 'cmp') {
+      if (!forced && !cmpValue) { $('examInputError').textContent = 'Pulsa uno de los botones (<, = o >).'; return; }
+      var okC = !forced && (cmpValue === sol.val);
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : cmpValue, correctAns: sol.val, timeSpent: formatDuration(exam.qSeconds), score: okC ? 1 : 0, status: okC ? 'ok' : 'fail' });
     } else {
       var rawN = $('examNumInput').value.replace(/−/g, '-').trim(), rawD = $('examDenInput').value.trim(), uN = Number(rawN), uD = Number(rawD);
       if (!forced && (rawN === '' || rawD === '' || !Number.isInteger(uN) || !Number.isInteger(uD) || uD <= 0)) { $('examInputError').textContent = 'Completa numerador y denominador (si es entero, pon 1 abajo).'; return; }
-      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : plainFrac(uN, uD), correctAns: plainFrac(sol.n, sol.d), timeSpent: formatDuration(exam.qSeconds), ok: !forced && (uN === sol.n && uD === sol.d) });
+      var scoreF = 0, statusF = 'fail';
+      if (!forced) {
+        if (uN === sol.n && uD === sol.d) { scoreF = 1; statusF = 'ok'; }
+        else if (uN * sol.d === uD * sol.n) { scoreF = 0.5; statusF = 'half'; }
+      }
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : plainFrac(uN, uD), correctAns: plainFrac(sol.n, sol.d), timeSpent: formatDuration(exam.qSeconds), score: scoreF, status: statusF });
     }
     exam.currentIndex++;
     if (exam.currentIndex >= EXAM_TOTAL) finishExam(); else renderExamQuestion();
@@ -2659,6 +2715,9 @@ document.addEventListener('DOMContentLoaded', function() {
   $('btnSubmitExamSingle').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
   $('btnSubmitExamFrac').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
   $('btnSubmitExamMix').addEventListener('click', function () { submitCurrentExamAnswer(false, ''); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-exam-cmp]'), function (btn) {
+    btn.addEventListener('click', function () { submitCurrentExamAnswer(false, '', btn.getAttribute('data-exam-cmp')); });
+  });
   $('examSingleInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
   $('examDenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
   $('examMixDenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCurrentExamAnswer(false, ''); });
@@ -2666,15 +2725,16 @@ document.addEventListener('DOMContentLoaded', function() {
   function finishExam() {
     exam.active = false; if (exam.interval) { clearInterval(exam.interval); exam.interval = null; }
     $('examRunning').classList.add('hidden'); $('examFinished').classList.remove('hidden');
-    var hits = exam.records.filter(function(r){ return r.ok; }).length;
-    var grade = ((hits / EXAM_TOTAL) * 10).toFixed(2).replace('.', ',');
+    var totalPts = exam.records.reduce(function(acc, r){ return acc + r.score; }, 0);
+    var ptsStr = (totalPts % 1 === 0) ? String(totalPts) : totalPts.toFixed(1).replace('.', ',');
+    var grade = ((totalPts / EXAM_TOTAL) * 10).toFixed(2).replace('.', ',');
     var timeStr = formatDuration(exam.totalSeconds);
-    var verifyCode = 'FRA1-' + Math.abs((exam.student + hits + exam.totalSeconds).split('').reduce(function(a,b){return ((a<<5)-a)+b.charCodeAt(0)|0;},0)).toString(36).toUpperCase().slice(0,6);
+    var verifyCode = 'FRA1-' + Math.abs((exam.student + ptsStr + exam.totalSeconds).split('').reduce(function(a,b){return ((a<<5)-a)+b.charCodeAt(0)|0;},0)).toString(36).toUpperCase().slice(0,6);
 
     $('repTimestamp').textContent = exam.startTimeStr;
     $('repStudentName').textContent = exam.student + ' (' + exam.course + ')';
     $('repHash').textContent = verifyCode;
-    $('repScore').textContent = hits + ' / ' + EXAM_TOTAL;
+    $('repScore').textContent = ptsStr + ' / ' + EXAM_TOTAL;
     $('repGrade').textContent = grade + ' / 10';
     $('repTime').textContent = timeStr;
     $('repIncidents').textContent = exam.incidents;
@@ -2683,7 +2743,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var tbody = $('repTableBody'); tbody.innerHTML = '';
     exam.records.forEach(function (rec) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + rec.num + '</td><td style="font-family:var(--math);font-weight:600;">' + rec.expr + '</td><td>' + rec.userAns + '</td><td>' + rec.correctAns + '</td><td style="color:var(--mut);font-variant-numeric:tabular-nums;">' + rec.timeSpent + '</td><td class="' + (rec.ok ? 'tag-ok' : 'tag-fail') + '">' + (rec.ok ? '✔ Bien' : '✘ Mal') + '</td>';
+      var statusLabel = rec.status === 'ok' ? '✔ Bien' : (rec.status === 'half' ? '½ Sin simplificar' : '✘ Mal');
+      var statusCls = rec.status === 'ok' ? 'tag-ok' : (rec.status === 'half' ? 'tag-half' : 'tag-fail');
+      var statusStyle = rec.status === 'half' ? ' style="color:#B45309;font-weight:700;"' : '';
+      tr.innerHTML = '<td>' + rec.num + '</td><td style="font-family:var(--math);font-weight:600;">' + rec.expr + '</td><td>' + rec.userAns + '</td><td>' + rec.correctAns + '</td><td style="color:var(--mut);font-variant-numeric:tabular-nums;">' + rec.timeSpent + '</td><td class="' + statusCls + '"' + statusStyle + '>' + statusLabel + '</td>';
       tbody.appendChild(tr);
     });
   }
