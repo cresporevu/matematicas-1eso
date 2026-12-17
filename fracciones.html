@@ -151,6 +151,23 @@
 .mcm-card.c1 .mcm-step-row .op-line { color: #5B9BD5; }
 .mcm-card.c2 .mcm-step-row .op-line { color: #E07A5F; }
 
+
+/* Diagrama con flechas curvas para pasar a común denominador */
+.cd-arrow-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.cd-arrow-explain {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink);
+  flex: 1;
+  min-width: 210px;
+}
+
 /* Barras fraccionarias visuales con divisiones bien nítidas */
 .bar-group {
   display: flex;
@@ -184,8 +201,8 @@
   align-items: center;
   justify-content: center;
   font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--ink);
+  font-weight: 400;
+  color: #000000;
   transition: background 0.2s;
   overflow: hidden;
   white-space: nowrap;
@@ -197,18 +214,21 @@
 }
 .frac-cell.fill-full {
   background: var(--pri);
-  color: var(--pri-ink);
-  border-right-color: rgba(6, 35, 29, 0.55);
+  color: #000000;
+  font-weight: 400;
+  border-right-color: rgba(0, 0, 0, 0.25);
 }
 .frac-cell.fill-c1 {
   background: #5B9BD5;
-  color: #FFFFFF;
-  border-right-color: rgba(255, 255, 255, 0.45);
+  color: #000000;
+  font-weight: 400;
+  border-right-color: rgba(0, 0, 0, 0.25);
 }
 .frac-cell.fill-c2 {
   background: #E07A5F;
-  color: #FFFFFF;
-  border-right-color: rgba(255, 255, 255, 0.45);
+  color: #000000;
+  font-weight: 400;
+  border-right-color: rgba(0, 0, 0, 0.25);
 }
 .frac-cell.fill-full:last-child,
 .frac-cell.fill-c1:last-child,
@@ -778,19 +798,19 @@
             <div style="display:flex;align-items:center;gap:10px;font-family:var(--math);margin:10px 0;">
               <svg width="96" height="58" viewBox="0 0 96 58" aria-label="Multiplicación en línea" style="vertical-align:middle;flex-shrink:0;">
                 <defs>
-                  <marker id="arrLine" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L6,3 L0,6 Z" fill="currentColor"/>
+                  <marker id="arrLine" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto">
+                    <path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="currentColor"/>
                   </marker>
                 </defs>
                 <text x="16" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">a</text>
-                <line x1="6" y1="27" x2="26" y2="27" stroke="currentColor" stroke-width="2"/>
+                <line x1="6" y1="27" x2="26" y2="27" stroke="currentColor" stroke-width="1.8"/>
                 <text x="16" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">b</text>
                 <text x="48" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">·</text>
                 <text x="80" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">c</text>
-                <line x1="70" y1="27" x2="90" y2="27" stroke="currentColor" stroke-width="2"/>
+                <line x1="70" y1="27" x2="90" y2="27" stroke="currentColor" stroke-width="1.8"/>
                 <text x="80" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">d</text>
-                <line x1="27" y1="14" x2="67" y2="14" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrLine)"/>
-                <line x1="27" y1="40" x2="67" y2="40" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrLine)"/>
+                <line x1="28" y1="14" x2="66" y2="14" stroke="currentColor" stroke-width="1" marker-end="url(#arrLine)"/>
+                <line x1="28" y1="40" x2="66" y2="40" stroke="currentColor" stroke-width="1" marker-end="url(#arrLine)"/>
               </svg>
               <span>= <span class="vfrac sm"><span class="num">a · c</span><span class="den">b · d</span></span></span>
             </div>
@@ -802,21 +822,22 @@
             <h4>División (en cruz / inversa)</h4>
             <p>Multiplicamos el numerador de la primera por el denominador de la segunda (arriba), y el denominador de la primera por el numerador de la segunda (abajo):</p>
             <div style="display:flex;align-items:center;gap:10px;font-family:var(--math);margin:10px 0;">
-              <svg width="96" height="58" viewBox="0 0 96 58" aria-label="División en cruz" style="vertical-align:middle;flex-shrink:0;">
+              <svg width="106" height="58" viewBox="0 0 106 58" aria-label="División en cruz" style="vertical-align:middle;flex-shrink:0;">
                 <defs>
-                  <marker id="arrCross" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L6,3 L0,6 Z" fill="currentColor"/>
+                  <marker id="arrCross" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto">
+                    <path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="currentColor"/>
                   </marker>
                 </defs>
                 <text x="16" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">a</text>
-                <line x1="6" y1="27" x2="26" y2="27" stroke="currentColor" stroke-width="2"/>
+                <line x1="6" y1="27" x2="26" y2="27" stroke="currentColor" stroke-width="1.8"/>
                 <text x="16" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">b</text>
-                <text x="48" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">:</text>
-                <text x="80" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">c</text>
-                <line x1="70" y1="27" x2="90" y2="27" stroke="currentColor" stroke-width="2"/>
-                <text x="80" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">d</text>
-                <line x1="27" y1="16" x2="67" y2="38" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrCross)"/>
-                <line x1="27" y1="38" x2="67" y2="16" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrCross)"/>
+                <text x="90" y="19" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">c</text>
+                <line x1="80" y1="27" x2="100" y2="27" stroke="currentColor" stroke-width="1.8"/>
+                <text x="90" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">d</text>
+                <line x1="28" y1="16" x2="77" y2="39" stroke="currentColor" stroke-width="0.95" stroke-opacity="0.78" marker-end="url(#arrCross)"/>
+                <line x1="28" y1="39" x2="77" y2="16" stroke="currentColor" stroke-width="0.95" stroke-opacity="0.78" marker-end="url(#arrCross)"/>
+                <circle cx="53" cy="27.5" r="7.5" fill="var(--card)"/>
+                <text x="53" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">:</text>
               </svg>
               <span>= <span class="vfrac sm"><span class="num">a · d</span><span class="den">b · c</span></span></span>
             </div>
@@ -1028,6 +1049,28 @@ document.addEventListener('DOMContentLoaded', function() {
   function vfracCol(n, d, colorCls, sizeCls) {
     return '<span class="' + colorCls + '">' + vfracForce(n, d, sizeCls || '') + '</span>';
   }
+
+  function renderFracArrowSVG(n1, d1, n2, d2, factor, colorHex) {
+    return '<svg width="118" height="84" viewBox="0 0 118 84" aria-label="Equivalencia con flechas" style="vertical-align:middle;flex-shrink:0;">' +
+      '<defs>' +
+        '<marker id="arrCd_' + colorHex.replace('#','') + '" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto">' +
+          '<path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="' + colorHex + '"/>' +
+        '</marker>' +
+      '</defs>' +
+      '<text x="59" y="13" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + colorHex + '">×' + factor + '</text>' +
+      '<path d="M 28 24 Q 59 10 88 24" fill="none" stroke="' + colorHex + '" stroke-width="1.2" marker-end="url(#arrCd_' + colorHex.replace('#','') + ')"/>' +
+      '<text x="24" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="' + colorHex + '">' + n1 + '</text>' +
+      '<line x1="12" y1="43" x2="36" y2="43" stroke="' + colorHex + '" stroke-width="1.8"/>' +
+      '<text x="24" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="' + colorHex + '">' + d1 + '</text>' +
+      '<text x="59" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">=</text>' +
+      '<text x="94" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="' + colorHex + '">' + n2 + '</text>' +
+      '<line x1="82" y1="43" x2="106" y2="43" stroke="' + colorHex + '" stroke-width="1.8"/>' +
+      '<text x="94" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="' + colorHex + '">' + d2 + '</text>' +
+      '<path d="M 28 62 Q 59 76 88 62" fill="none" stroke="' + colorHex + '" stroke-width="1.2" marker-end="url(#arrCd_' + colorHex.replace('#','') + ')"/>' +
+      '<text x="59" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + colorHex + '">×' + factor + '</text>' +
+    '</svg>';
+  }
+
   function renderMiniBar(num, den, fillClass) {
     var html = '<div class="frac-bar mini">';
     var cap = Math.min(den, 24);
@@ -1713,19 +1756,25 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="mcm-cards">' +
           '<div class="mcm-card c1">' +
             '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(numBox, Mcd, 'sm') + '</div>' +
-            '<div class="mcm-step-list">' +
-              '<div class="mcm-step-row">1. Dividimos: <span class="op-line">' + Mcd + ' : ' + p.b + ' = ' + f1cd + '</span></div>' +
-              '<div class="mcm-step-row">2. Multiplicamos: <span class="op-line">' + f1cd + ' · ' + p.a + ' = ' + n1cd + ' ⇒ ' + vfracForce(n1cd, Mcd, 'sm') + '</span></div>' +
-              '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1cd, Mcd, 'fill-c1') + '</div>' +
+            '<div class="cd-arrow-row">' +
+              renderFracArrowSVG(p.a, p.b, n1cd, Mcd, f1cd, '#5B9BD5') +
+              '<div class="cd-arrow-explain">' +
+                '1. Dividimos el m.c.m. entre el denominador: <strong>' + Mcd + ' : ' + p.b + ' = ' + f1cd + '</strong> (flecha de abajo: <strong>×' + f1cd + '</strong>).<br>' +
+                '2. Multiplicamos el numerador por ' + f1cd + ': <strong>' + p.a + ' · ' + f1cd + ' = ' + n1cd + '</strong> (flecha de arriba: <strong>×' + f1cd + '</strong>).' +
+              '</div>' +
             '</div>' +
+            '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1cd, Mcd, 'fill-c1') + '</div>' +
           '</div>' +
           '<div class="mcm-card c2">' +
             '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(numBox, Mcd, 'sm') + '</div>' +
-            '<div class="mcm-step-list">' +
-              '<div class="mcm-step-row">1. Dividimos: <span class="op-line">' + Mcd + ' : ' + p.d + ' = ' + f2cd + '</span></div>' +
-              '<div class="mcm-step-row">2. Multiplicamos: <span class="op-line">' + f2cd + ' · ' + p.c + ' = ' + n2cd + ' ⇒ ' + vfracForce(n2cd, Mcd, 'sm') + '</span></div>' +
-              '<div style="margin-top:6px;">' + renderMiniBar(p.c, p.d, 'fill-c2') + '<div style="height:4px;"></div>' + renderMiniBar(n2cd, Mcd, 'fill-c2') + '</div>' +
+            '<div class="cd-arrow-row">' +
+              renderFracArrowSVG(p.c, p.d, n2cd, Mcd, f2cd, '#E07A5F') +
+              '<div class="cd-arrow-explain">' +
+                '1. Dividimos el m.c.m. entre el denominador: <strong>' + Mcd + ' : ' + p.d + ' = ' + f2cd + '</strong> (flecha de abajo: <strong>×' + f2cd + '</strong>).<br>' +
+                '2. Multiplicamos el numerador por ' + f2cd + ': <strong>' + p.c + ' · ' + f2cd + ' = ' + n2cd + '</strong> (flecha de arriba: <strong>×' + f2cd + '</strong>).' +
+              '</div>' +
             '</div>' +
+            '<div style="margin-top:6px;">' + renderMiniBar(p.c, p.d, 'fill-c2') + '<div style="height:4px;"></div>' + renderMiniBar(n2cd, Mcd, 'fill-c2') + '</div>' +
           '</div>' +
         '</div>';
 
@@ -1814,19 +1863,25 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="mcm-cards">' +
           '<div class="mcm-card c1">' +
             '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(nb, M, 'sm') + '</div>' +
-            '<div class="mcm-step-list">' +
-              '<div class="mcm-step-row">1. ' + M + ' : ' + p.b + ' = <strong>' + f1 + '</strong></div>' +
-              '<div class="mcm-step-row">2. ' + f1 + ' · ' + p.a + ' = <strong>' + n1 + '</strong> ⇒ ' + vfracForce(n1, M, 'sm') + '</div>' +
-              '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1, M, 'fill-c1') + '</div>' +
+            '<div class="cd-arrow-row">' +
+              renderFracArrowSVG(p.a, p.b, n1, M, f1, '#5B9BD5') +
+              '<div class="cd-arrow-explain">' +
+                '1. Dividimos el m.c.m. entre el denominador: <strong>' + M + ' : ' + p.b + ' = ' + f1 + '</strong> (flecha de abajo: <strong>×' + f1 + '</strong>).<br>' +
+                '2. Multiplicamos el numerador por ' + f1 + ': <strong>' + p.a + ' · ' + f1 + ' = ' + n1 + '</strong> (flecha de arriba: <strong>×' + f1 + '</strong>).' +
+              '</div>' +
             '</div>' +
+            '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1, M, 'fill-c1') + '</div>' +
           '</div>' +
           '<div class="mcm-card c2">' +
             '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(nb, M, 'sm') + '</div>' +
-            '<div class="mcm-step-list">' +
-              '<div class="mcm-step-row">1. ' + M + ' : ' + p.d + ' = <strong>' + f2 + '</strong></div>' +
-              '<div class="mcm-step-row">2. ' + f2 + ' · ' + p.c + ' = <strong>' + n2 + '</strong> ⇒ ' + vfracForce(n2, M, 'sm') + '</div>' +
-              '<div style="margin-top:6px;">' + renderMiniBar(p.c, p.d, 'fill-c2') + '<div style="height:4px;"></div>' + renderMiniBar(n2, M, 'fill-c2') + '</div>' +
+            '<div class="cd-arrow-row">' +
+              renderFracArrowSVG(p.c, p.d, n2, M, f2, '#E07A5F') +
+              '<div class="cd-arrow-explain">' +
+                '1. Dividimos el m.c.m. entre el denominador: <strong>' + M + ' : ' + p.d + ' = ' + f2 + '</strong> (flecha de abajo: <strong>×' + f2 + '</strong>).<br>' +
+                '2. Multiplicamos el numerador por ' + f2 + ': <strong>' + p.c + ' · ' + f2 + ' = ' + n2 + '</strong> (flecha de arriba: <strong>×' + f2 + '</strong>).' +
+              '</div>' +
             '</div>' +
+            '<div style="margin-top:6px;">' + renderMiniBar(p.c, p.d, 'fill-c2') + '<div style="height:4px;"></div>' + renderMiniBar(n2, M, 'fill-c2') + '</div>' +
           '</div>' +
         '</div>';
 
