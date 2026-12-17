@@ -133,6 +133,9 @@
   vertical-align: middle;
   margin-bottom: 1px;
 }
+.num-placeholder-box.c1 {
+  border-color: #5B9BD5;
+}
 .mcm-step-list {
   display: flex;
   flex-direction: column;
@@ -1246,7 +1249,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var filled = Math.round((num / den) * cap);
     if (den <= 18) {
       for (var i = 0; i < den; i++) {
-        html += '<div class="frac-cell' + (i < num ? ' ' + fillClass : '') + '">' + ((i < num && den <= 8) ? '1/' + den : '') + '</div>';
+        html += '<div class="frac-cell' + (i < num ? ' ' + fillClass : '') + '">' + (i < num ? '1/' + den : '') + '</div>';
       }
     } else {
       for (var j = 0; j < cap; j++) {
@@ -1923,11 +1926,12 @@ document.addEventListener('DOMContentLoaded', function() {
       var rowInitCd = '<div class="row"><span class="eq">→</span><span class="expr">' + vfracCol(p.a, p.b, 'f-c1') + ' &nbsp;y&nbsp; ' + vfracCol(p.c, p.d, 'f-c2') + '</span></div>';
       var rowResCd = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfracCol(n1cd, Mcd, 'f-c1') + '</span> &nbsp;y&nbsp; <span class="res">' + vfracCol(n2cd, Mcd, 'f-c2') + '</span></span></div>';
 
-      var numBox = '<span class="num-placeholder-box" title="Nuevo numerador"></span>';
+      var numBox1 = '<span class="num-placeholder-box c1" title="Nuevo numerador"></span>';
+      var numBox2 = '<span class="num-placeholder-box" title="Nuevo numerador"></span>';
       var cardsCd =
         '<div class="mcm-cards">' +
           '<div class="mcm-card c1">' +
-            '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(numBox, Mcd, 'sm') + '</div>' +
+            '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(numBox1, Mcd, 'sm') + '</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.a, p.b, n1cd, Mcd, f1cd, '#5B9BD5') +
               '<div class="cd-arrow-explain">' +
@@ -1938,7 +1942,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1cd, Mcd, 'fill-c1') + '</div>' +
           '</div>' +
           '<div class="mcm-card c2">' +
-            '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(numBox, Mcd, 'sm') + '</div>' +
+            '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(numBox2, Mcd, 'sm') + '</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.c, p.d, n2cd, Mcd, f2cd, '#E07A5F') +
               '<div class="cd-arrow-explain">' +
@@ -2026,12 +2030,13 @@ document.addEventListener('DOMContentLoaded', function() {
             return rowCmpInit + cardsCmp;
           }
         });
+        var rowCmpCommon = '<div class="row"><span class="eq">=</span><span class="expr">' + vfracCol(n1c, Mcmp, 'f-c1') + ' ' + cmpSym + ' ' + vfracCol(n2c, Mcmp, 'f-c2') + '</span></div>';
         steps.push({
           no: 'Paso 2 de 2',
-          text: 'Comparamos los nuevos numeradores (' + n1c + ' y ' + n2c + '): <strong>' + vfracCol(n1c, Mcmp, 'f-c1', 'sm') + ' ' + cmpSym + ' ' + vfracCol(n2c, Mcmp, 'f-c2', 'sm') + '</strong>.',
-          detail: 'Por tanto, ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' ' + cmpSym + ' ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + '.',
+          text: 'Primero comparamos las fracciones con común denominador (' + n1c + ' vs ' + n2c + '): <strong>' + vfracCol(n1c, Mcmp, 'f-c1', 'sm') + ' ' + cmpSym + ' ' + vfracCol(n2c, Mcmp, 'f-c2', 'sm') + '</strong>.<br>Por consecuencia, con las fracciones originales se cumple que: <strong>' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' ' + cmpSym + ' ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + '</strong>.',
+          detail: 'Como las fracciones con denominador ' + Mcmp + ' son equivalentes a las originales, la relación de orden es exactamente la misma.',
           render: function() {
-            return rowCmpInit + rowCmpFinal + renderTwoColoredBars(n1c, Mcmp, n2c, Mcmp, vfracCol(n1c, Mcmp, 'f-c1', 'sm'), vfracCol(n2c, Mcmp, 'f-c2', 'sm'), 'Con denominador común ' + Mcmp + ' se ve claramente cuál es mayor.');
+            return rowCmpInit + rowCmpCommon + rowCmpFinal + renderTwoColoredBars(n1c, Mcmp, n2c, Mcmp, vfracCol(n1c, Mcmp, 'f-c1', 'sm'), vfracCol(n2c, Mcmp, 'f-c2', 'sm'), 'Con denominador común ' + Mcmp + ' se ve claramente cuál es mayor.');
           }
         });
       }
@@ -2055,11 +2060,12 @@ document.addEventListener('DOMContentLoaded', function() {
       var s2_hl = '<div class="row"><span class="eq">=</span><span class="expr"><span class="hl">' + vfracForce(rawN, M) + '</span></span></div>';
       var s3 = '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + vfrac(simp.n, simp.d) + '</span></span></div>';
 
-      var nb = '<span class="num-placeholder-box" title="Nuevo numerador"></span>';
+      var nb1 = '<span class="num-placeholder-box c1" title="Nuevo numerador"></span>';
+      var nb2 = '<span class="num-placeholder-box" title="Nuevo numerador"></span>';
       var mcmCardsHtml =
         '<div class="mcm-cards">' +
           '<div class="mcm-card c1">' +
-            '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(nb, M, 'sm') + '</div>' +
+            '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(nb1, M, 'sm') + '</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.a, p.b, n1, M, f1, '#5B9BD5') +
               '<div class="cd-arrow-explain">' +
@@ -2070,7 +2076,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '<div style="margin-top:6px;">' + renderMiniBar(p.a, p.b, 'fill-c1') + '<div style="height:4px;"></div>' + renderMiniBar(n1, M, 'fill-c1') + '</div>' +
           '</div>' +
           '<div class="mcm-card c2">' +
-            '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(nb, M, 'sm') + '</div>' +
+            '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(nb2, M, 'sm') + '</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.c, p.d, n2, M, f2, '#E07A5F') +
               '<div class="cd-arrow-explain">' +
