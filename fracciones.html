@@ -519,25 +519,42 @@
           <li><strong>Fracción igual a la unidad:</strong> numerador = denominador (ej. <span class="vfrac sm"><span class="num">4</span><span class="den">4</span></span> = 1).</li>
           <li><strong>Fracción impropia:</strong> numerador &gt; denominador. Vale <strong>más que 1</strong> y puede escribirse como suma de un <strong>número entero más una fracción propia</strong> (número mixto).</li>
         </ul>
-        <div class="theory-ex">
-          <strong>¿Cómo pasar de una fracción impropia a un número entero más una fracción propia?</strong><br>
-          Hacemos la división entera <em>numerador : denominador</em>:
-          <ul style="margin:6px 0 8px;">
-            <li>El <strong>cociente</strong> es el <strong>número entero</strong> (cuántas unidades completas llenamos).</li>
-            <li>El <strong>resto</strong> es el <strong>nuevo numerador</strong> (cuántas partes sobran de la siguiente unidad).</li>
-            <li>El <strong>denominador</strong> se mantiene igual.</li>
-          </ul>
-          <strong>Ejemplo:</strong> Expresar <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> como entero + fracción propia.<br>
-          Dividimos <strong>7 : 3</strong> → cociente = <strong>2</strong> y resto = <strong>1</strong> → <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> = <strong>2 + <span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></strong>
-          <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
-            <span style="min-width:44px;text-align:center;"><strong><span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span></strong></span>
-            <div class="bar-group">
-              <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
-              <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
-              <div class="frac-bar" style="min-width:110px;height:30px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+        <p style="margin-top:10px;"><strong>Dos métodos con el mismo valor para pasar de fracción impropia a entero + fracción propia:</strong></p>
+        <div class="theory-two-col">
+          <div class="theory-subcard">
+            <h4>Método 1: Visual (agrupando unidades)</h4>
+            <p>Representamos tantas barras divididas en <em>b</em> partes como necesitemos para colorear <em>a</em> trozos:</p>
+            <ul style="margin:6px 0 8px;">
+              <li>Cada <strong>barra llena</strong> es <strong>1 unidad entera</strong>.</li>
+              <li>Los <strong>trozos sueltos</strong> de la última barra forman la <strong>fracción propia</strong>.</li>
+            </ul>
+            <div style="margin-top:8px;">
+              <strong>Ejemplo:</strong> <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> (coloreamos <strong>7</strong> trozos de <span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span>):
+              <div class="bar-group" style="margin-top:8px;">
+                <div class="frac-bar" style="min-width:96px;height:28px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
+                <div class="frac-bar" style="min-width:96px;height:28px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div><div class="frac-cell fill-full">1/3</div></div>
+                <div class="frac-bar" style="min-width:96px;height:28px;"><div class="frac-cell fill-full">1/3</div><div class="frac-cell"></div><div class="frac-cell"></div></div>
+              </div>
+              <p style="margin:8px 0 0;font-size:0.92rem;"><strong>2</strong> unidades llenas + <strong><span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></strong> → <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> = <strong>2 + <span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></strong></p>
             </div>
           </div>
-          <p style="margin:8px 0 0;font-size:0.9rem;color:var(--mut);">Comprobación: 2 · 3 + 1 = 7 tercios.</p>
+          <div class="theory-subcard">
+            <h4>Método 2: División entera (num : den)</h4>
+            <p>Hacemos la división entera <em>numerador : denominador</em>:</p>
+            <ul style="margin:6px 0 8px;">
+              <li>El <strong>cociente</strong> es el <strong>número entero</strong> (unidades completas).</li>
+              <li>El <strong>resto</strong> es el <strong>nuevo numerador</strong> (partes que sobran).</li>
+              <li>El <strong>denominador</strong> se mantiene igual.</li>
+            </ul>
+            <div style="margin-top:8px;">
+              <strong>Ejemplo:</strong> <span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> → dividimos <strong>7 : 3</strong>:
+              <p style="margin:8px 0 4px;font-family:var(--math);font-size:0.98rem;">
+                7 : 3 = <strong>2</strong> (cociente), resto = <strong>1</strong>
+              </p>
+              <p style="margin:6px 0 0;font-size:0.92rem;"><span class="vfrac sm"><span class="num">7</span><span class="den">3</span></span> = <strong>2 + <span class="vfrac sm"><span class="num">1</span><span class="den">3</span></span></strong></p>
+              <p style="margin:8px 0 0;font-size:0.88rem;color:var(--mut);">Comprobación: 2 · 3 + 1 = 7 tercios.</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1922,24 +1939,37 @@ document.addEventListener('DOMContentLoaded', function() {
       return steps;
     }
 
-    // NIVEL 2: Fracción impropia -> número mixto
+    // NIVEL 2: Fracción impropia -> número mixto (visual y división con el mismo peso)
     if (p.type === 'mix') {
       var whole = Math.floor(p.num / p.den), rem = p.num % p.den;
+      var twoColMix =
+        '<div class="theory-two-col" style="margin-top:12px;">' +
+          '<div class="theory-subcard">' +
+            '<h4>Método 1: Visual</h4>' +
+            '<p style="margin:0 0 6px;">Coloreamos <strong>' + p.num + '</strong> trozos de tamaño ' + vfracForce(1, p.den, 'sm') + ':</p>' +
+            '<p style="margin:0;">Llenamos <strong>' + whole + '</strong> barras completas (' + whole + ' · ' + p.den + ' = ' + (whole * p.den) + ' trozos) y nos sobran <strong>' + rem + '</strong> trozos de la siguiente unidad.</p>' +
+          '</div>' +
+          '<div class="theory-subcard">' +
+            '<h4>Método 2: División entera</h4>' +
+            '<p style="margin:0 0 6px;">Dividimos <strong>' + p.num + ' : ' + p.den + '</strong>:</p>' +
+            '<p style="margin:0;">Cociente = <strong>' + whole + '</strong> (entero) · Resto = <strong>' + rem + '</strong> (numerador) · Denominador = <strong>' + p.den + '</strong>.</p>' +
+          '</div>' +
+        '</div>';
       steps.push({
-        text: 'Como el numerador (' + p.num + ') es mayor que el denominador (' + p.den + '), ' + vfracForce(p.num, p.den, 'sm') + ' es una fracción impropia (> 1). Hacemos la división entera ' + p.num + ' : ' + p.den + '.',
+        text: 'Como el numerador (' + p.num + ') es mayor que el denominador (' + p.den + '), ' + vfracForce(p.num, p.den, 'sm') + ' es una fracción impropia (> 1). Podemos resolverla de dos formas: <strong>visualmente</strong> (agrupando unidades) o mediante la <strong>división entera</strong>.',
         detail: 'Cada grupo de ' + p.den + ' partes forma 1 unidad completa.',
         render: function() { return renderImproperVisual(p.num, p.den, 0); }
       });
       steps.push({
-        text: 'Al dividir ' + p.num + ' entre ' + p.den + ', el cociente es ' + whole + ' (unidades enteras) y el resto es ' + rem + ' (partes de la última unidad).',
+        text: '<strong>Método visual:</strong> completamos <strong>' + whole + '</strong> unidades enteras y sobran <strong>' + rem + '</strong> partes.<br><strong>Método de división:</strong> ' + p.num + ' : ' + p.den + ' da cociente <strong>' + whole + '</strong> y resto <strong>' + rem + '</strong>.',
         detail: 'Comprobación: ' + whole + ' · ' + p.den + ' + ' + rem + ' = ' + p.num + '.',
-        render: function() { return renderImproperVisual(p.num, p.den, 1); }
+        render: function() { return twoColMix + renderImproperVisual(p.num, p.den, 1); }
       });
       steps.push({
-        text: 'Escribimos ' + vfracForce(p.num, p.den, 'sm') + ' como suma de la parte entera más la fracción propia restante:<span class="step-op-line">' + vfracForce(p.num, p.den, 'sm') + ' = ' + whole + ' + ' + vfracForce(rem, p.den, 'sm') + '</span>',
+        text: 'Con ambos métodos llegamos al mismo resultado:<span class="step-op-line">' + vfracForce(p.num, p.den, 'sm') + ' = ' + whole + ' + ' + vfracForce(rem, p.den, 'sm') + '</span>',
         detail: 'En el gráfico ves las ' + whole + ' unidades completas y ' + vfracForce(rem, p.den, 'sm') + ' de la última unidad.',
         render: function() {
-          return '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + whole + ' + ' + vfracForce(rem, p.den) + '</span></span></div>' + renderImproperVisual(p.num, p.den, 1);
+          return '<div class="row last"><span class="eq">=</span><span class="expr"><span class="res">' + whole + ' + ' + vfracForce(rem, p.den) + '</span></span></div>' + twoColMix + renderImproperVisual(p.num, p.den, 1);
         }
       });
       return steps;
