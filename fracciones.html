@@ -135,13 +135,18 @@
   font-size: 0.82rem;
   font-weight: 800;
   color: var(--pri);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .mcm-card.c1 .mcm-card-head { color: #5B9BD5; }
 .mcm-card.c2 .mcm-card-head { color: #E07A5F; }
 .mcm-card-head .lbl {
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+.mcm-card-sub {
+  font-size: 0.86rem;
+  color: var(--ink);
+  margin-bottom: 6px;
 }
 .num-placeholder-box {
   display: inline-block;
@@ -174,7 +179,6 @@
 .mcm-card.c1 .mcm-step-row .op-line { color: #5B9BD5; }
 .mcm-card.c2 .mcm-step-row .op-line { color: #E07A5F; }
 
-
 /* Diagrama con flechas curvas para pasar a común denominador */
 .cd-arrow-row {
   display: flex;
@@ -191,7 +195,7 @@
   min-width: 210px;
 }
 
-/* Barras fraccionarias visuales con divisiones bien nítidas */
+/* Barras fraccionarias visuales con divisiones bien nítidas del mismo color que el contorno */
 .bar-group {
   display: flex;
   flex-wrap: wrap;
@@ -218,8 +222,9 @@
   min-width: 120px;
 }
 .frac-cell {
-  flex: 1;
-  border-right: 1.5px solid var(--line);
+  flex: 1 0 0;
+  min-width: 0;
+  border-right: 1.5px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -239,19 +244,19 @@
   background: var(--pri);
   color: #000000;
   font-weight: 400;
-  border-right-color: rgba(0, 0, 0, 0.25);
+  border-right: 1.5px solid var(--ink);
 }
 .frac-cell.fill-c1 {
   background: #5B9BD5;
   color: #000000;
   font-weight: 400;
-  border-right-color: rgba(0, 0, 0, 0.25);
+  border-right: 1.5px solid var(--ink);
 }
 .frac-cell.fill-c2 {
   background: #E07A5F;
   color: #000000;
   font-weight: 400;
-  border-right-color: rgba(0, 0, 0, 0.25);
+  border-right: 1.5px solid var(--ink);
 }
 .frac-cell.fill-full:last-child,
 .frac-cell.fill-c1:last-child,
@@ -1386,16 +1391,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function renderMiniBar(num, den, fillClass) {
     var html = '<div class="frac-bar mini">';
-    var cap = Math.min(den, 24);
-    var filled = Math.round((num / den) * cap);
-    if (den <= 18) {
-      for (var i = 0; i < den; i++) {
-        html += '<div class="frac-cell' + (i < num ? ' ' + fillClass : '') + '"></div>';
-      }
-    } else {
-      for (var j = 0; j < cap; j++) {
-        html += '<div class="frac-cell' + (j < filled ? ' ' + fillClass : '') + '"></div>';
-      }
+    for (var i = 0; i < den; i++) {
+      html += '<div class="frac-cell' + (i < num ? ' ' + fillClass : '') + '"></div>';
     }
     html += '</div>';
     return html;
@@ -1574,12 +1571,12 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
           var conv1 = (L.d === M)
             ? ('<div style="margin:4px 0;">• ' + exprLeft + ' ya tiene denominador <strong>' + M + '</strong>.</div>')
-            : ('<div class="cd-arrow-row">' + renderFracArrowSVG(L.n, L.d, n1, M, f1, '#5B9BD5') + '<div class="cd-arrow-explain">1) Dividimos el m.c.m. entre el denominador:<br><strong>' + M + ' : ' + L.d + ' = ' + f1 + '</strong>.<br>2) Multiplicamos el numerador por ' + f1 + ':<br><strong>' + L.n + ' · ' + f1 + ' = ' + n1 + '</strong> (flecha de arriba: <strong>×' + f1 + '</strong>).</div></div>');
+            : ('<div class="cd-arrow-row">' + renderFracArrowSVG(L.n, L.d, n1, M, f1, '#5B9BD5') + '<div class="cd-arrow-explain">Buscamos una fracción equivalente con denominador <strong>' + M + '</strong>:<br>1) Dividimos el m.c.m. entre el denominador: <strong>' + M + ' : ' + L.d + ' = ' + f1 + '</strong>.<br>2) Multiplicamos el numerador por ' + f1 + ': <strong>' + L.n + ' · ' + f1 + ' = ' + n1 + '</strong> (flecha de arriba: <strong>×' + f1 + '</strong>).</div></div>');
           var conv2 = (R.d === M)
             ? ('<div style="margin:4px 0;">• ' + exprRightInner + ' ya tiene denominador <strong>' + M + '</strong>.</div>')
-            : ('<div class="cd-arrow-row">' + renderFracArrowSVG(R.n, R.d, n2, M, f2, '#E07A5F') + '<div class="cd-arrow-explain">1) Dividimos el m.c.m. entre el denominador:<br><strong>' + M + ' : ' + R.d + ' = ' + f2 + '</strong>.<br>2) Multiplicamos el numerador por ' + f2 + ':<br><strong>' + R.n + ' · ' + f2 + ' = ' + n2 + '</strong> (flecha de arriba: <strong>×' + f2 + '</strong>).</div></div>');
+            : ('<div class="cd-arrow-row">' + renderFracArrowSVG(R.n, R.d, n2, M, f2, '#E07A5F') + '<div class="cd-arrow-explain">Buscamos una fracción equivalente con denominador <strong>' + M + '</strong>:<br>1) Dividimos el m.c.m. entre el denominador: <strong>' + M + ' : ' + R.d + ' = ' + f2 + '</strong>.<br>2) Multiplicamos el numerador por ' + f2 + ': <strong>' + R.n + ' · ' + f2 + ' = ' + n2 + '</strong> (flecha de arriba: <strong>×' + f2 + '</strong>).</div></div>');
 
-          descText = signNote + prefixWhere + 'como tienen distinto denominador, calculamos <strong>m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + '</strong> y reducimos a común denominador:' +
+          descText = signNote + prefixWhere + 'como tienen distinto denominador, pasamos a común denominador:<br><strong>Primer paso:</strong> calculamos el <strong>m.c.m.(' + L.d + ', ' + R.d + ') = ' + M + '</strong>.<br><strong>Segundo paso:</strong> ajustamos los numeradores buscando fracciones equivalentes con denominador <strong>' + M + '</strong>:' +
             conv1 + conv2 +
             '<div style="margin-top:6px;">Ahora ' + (op === '+' ? 'sumamos' : 'restamos') + ' los numeradores:' +
             '<span class="step-op-line">' + pairHtml + ' = <span class="f-c1">' + vfracForce(n1, M, 'sm') + '</span> ' + op + ' <span class="f-c2">' + vfracForce(n2, M, 'sm') + '</span> = ' + vfracForce(rawN, M, 'sm') + '</span></div>';
@@ -1751,14 +1748,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var html = '<div class="vis-panel"><div class="vis-title">Apoyo visual · Misma porción sombreada</div>';
     html += '<div style="display:flex;flex-direction:column;gap:8px;">';
     html += '<div style="display:flex;align-items:center;gap:10px;"><span style="min-width:44px;text-align:center;">' + vfracForce(n1, d1, 'sm') + '</span><div class="frac-bar wide" style="height:30px;">';
-    var cap1 = d1 <= 20 ? d1 : 20;
-    var f1 = Math.round((n1 / d1) * cap1);
-    for (var i = 0; i < cap1; i++) html += '<div class="frac-cell' + (i < (d1 <= 20 ? n1 : f1) ? ' fill-full' : '') + '"></div>';
+    for (var i = 0; i < d1; i++) html += '<div class="frac-cell' + (i < n1 ? ' fill-full' : '') + '"></div>';
     html += '</div></div>';
     html += '<div style="display:flex;align-items:center;gap:10px;"><span style="min-width:44px;text-align:center;">' + vfracForce(n2, d2, 'sm') + '</span><div class="frac-bar wide" style="height:30px;">';
-    var cap2 = d2 <= 20 ? d2 : 20;
-    var f2 = Math.round((n2 / d2) * cap2);
-    for (var j = 0; j < cap2; j++) html += '<div class="frac-cell' + (j < (d2 <= 20 ? n2 : f2) ? ' fill-full' : '') + '"></div>';
+    for (var j = 0; j < d2; j++) html += '<div class="frac-cell' + (j < n2 ? ' fill-full' : '') + '"></div>';
     html += '</div></div></div>';
     html += '<div class="vis-caption">Observa que ambas barras tienen sombreada <strong>exactamente la misma longitud</strong>.</div></div>';
     return html;
@@ -1955,7 +1948,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (p.type === 'qty') {
       var unit = p.total / p.den, ans = unit * p.num, prodTop = p.total * p.num;
       steps.push({
-        text: 'El denominador (' + p.den + ') indica que dividimos el total (' + p.total + ') en ' + p.den + ' partes iguales.',
+        text: 'Para calcular ' + vfracForce(p.num, p.den, 'sm') + ' de <strong>' + p.total + '</strong>, dividimos el total en <strong>' + p.den + ' partes iguales</strong> (lo que indica el denominador) y después cogemos <strong>' + p.num + '</strong> (lo que indica el numerador). Como el total vale <strong>' + p.total + '</strong>, primero lo dividimos en <strong>' + p.den + ' partes iguales</strong>.',
         detail: 'Cada parte representa ' + vfracForce(1, p.den, 'sm') + ' de ' + p.total + '.',
         render: function() { return renderQtyVisual(p.num, p.den, p.total, 0); }
       });
@@ -2091,6 +2084,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="mcm-cards">' +
           '<div class="mcm-card c1">' +
             '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(numBox1, Mcd, 'sm') + '</div>' +
+            '<div class="mcm-card-sub">Buscamos una fracción equivalente con denominador <strong>' + Mcd + '</strong>:</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.a, p.b, n1cd, Mcd, f1cd, '#5B9BD5') +
               '<div class="cd-arrow-explain">' +
@@ -2105,6 +2099,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '</div>' +
           '<div class="mcm-card c2">' +
             '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(numBox2, Mcd, 'sm') + '</div>' +
+            '<div class="mcm-card-sub">Buscamos una fracción equivalente con denominador <strong>' + Mcd + '</strong>:</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.c, p.d, n2cd, Mcd, f2cd, '#E07A5F') +
               '<div class="cd-arrow-explain">' +
@@ -2138,14 +2133,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
       steps.push({
         no: 'Paso 1 de 3',
-        text: 'Para pasar ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' y ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + ' a común denominador, calculamos el mínimo común múltiplo de los denominadores: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + Mcd + '</strong>.',
-        detail: 'Ambas fracciones se dividirán ahora en ' + Mcd + ' partes iguales.',
+        text: 'Como tienen distinto denominador, pasaremos las fracciones a común denominador.',
+        detail: 'Ambas fracciones se dividirán en partes del mismo tamaño.',
         render: function() { return rowInitCd + renderTwoColoredBars(p.a, p.b, p.c, p.d, vfracCol(p.a, p.b, 'f-c1', 'sm'), vfracCol(p.c, p.d, 'f-c2', 'sm'), 'Originalmente tienen trozos de diferente tamaño.'); }
       });
       steps.push({
         no: 'Paso 2 de 3',
-        text: 'Hacemos el común denominador: primero colocamos el <strong>m.c.m. (' + Mcd + ')</strong> abajo y dejamos los numeradores en cajitas vacías mientras los ajustamos:',
-        detail: 'En cada tarjeta ves la explicación de cómo calcular el nuevo numerador.',
+        text: 'Para pasar a común denominador seguimos dos pasos:<br><strong>Primer paso:</strong> calculamos el <strong>m.c.m.</strong> de los denominadores, que será nuestro nuevo denominador: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + Mcd + '</strong>.<br><strong>Segundo paso:</strong> ajustamos los numeradores buscando, para cada fracción, una nueva <strong>fracción equivalente</strong> con el nuevo denominador (lo tienes explicado abajo en las tarjetas de la <strong>1.ª fracción</strong> y la <strong>2.ª fracción</strong>).',
+        detail: 'En cada tarjeta ves paso a paso cómo calcular el nuevo numerador.',
         render: function() { return rowInitCd + rowBoxCd + cardsCd; }
       });
       steps.push({
@@ -2191,6 +2186,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '<div class="mcm-cards">' +
             '<div class="mcm-card c1">' +
               '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(nbCmp, Mcmp, 'sm') + '</div>' +
+              '<div class="mcm-card-sub">Buscamos una fracción equivalente con denominador <strong>' + Mcmp + '</strong>:</div>' +
               '<div class="cd-arrow-row">' +
                 renderFracArrowSVG(p.a, p.b, n1c, Mcmp, f1cmp, '#5B9BD5') +
                 '<div class="cd-arrow-explain">' +
@@ -2201,6 +2197,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '</div>' +
             '<div class="mcm-card c2">' +
               '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(nbCmp, Mcmp, 'sm') + '</div>' +
+              '<div class="mcm-card-sub">Buscamos una fracción equivalente con denominador <strong>' + Mcmp + '</strong>:</div>' +
               '<div class="cd-arrow-row">' +
                 renderFracArrowSVG(p.c, p.d, n2c, Mcmp, f2cmp, '#E07A5F') +
                 '<div class="cd-arrow-explain">' +
@@ -2212,7 +2209,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '</div>';
         steps.push({
           no: 'Paso 1 de 2',
-          text: 'Tienen distinto numerador y denominador. Calculamos <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + Mcmp + '</strong> para pasarlas a común denominador:',
+          text: 'Como tienen distinto denominador y numerador, pasamos las fracciones a común denominador:<br><strong>Primer paso:</strong> calculamos el <strong>m.c.m.</strong> de los denominadores, que será nuestro nuevo denominador: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + Mcmp + '</strong>.<br><strong>Segundo paso:</strong> ajustamos los numeradores buscando, para cada fracción, una nueva <strong>fracción equivalente</strong> con el nuevo denominador (lo tienes explicado abajo en las tarjetas de la <strong>1.ª fracción</strong> y la <strong>2.ª fracción</strong>).',
           detail: 'Al tener ahora el mismo denominador (' + Mcmp + '), ya podemos comparar sus numeradores.',
           render: function() {
             return rowCmpInit + cardsCmp;
@@ -2257,6 +2254,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="mcm-cards">' +
           '<div class="mcm-card c1">' +
             '<div class="mcm-card-head"><span class="lbl">1.ª fracción:</span> ' + vfracForce(p.a, p.b, 'sm') + ' → ' + vfracForce(nb1, M, 'sm') + '</div>' +
+            '<div class="mcm-card-sub">Buscamos una fracción equivalente con denominador <strong>' + M + '</strong>:</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.a, p.b, n1, M, f1, '#5B9BD5') +
               '<div class="cd-arrow-explain">' +
@@ -2271,6 +2269,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '</div>' +
           '<div class="mcm-card c2">' +
             '<div class="mcm-card-head"><span class="lbl">2.ª fracción:</span> ' + vfracForce(p.c, p.d, 'sm') + ' → ' + vfracForce(nb2, M, 'sm') + '</div>' +
+            '<div class="mcm-card-sub">Buscamos una fracción equivalente con denominador <strong>' + M + '</strong>:</div>' +
             '<div class="cd-arrow-row">' +
               renderFracArrowSVG(p.c, p.d, n2, M, f2, '#E07A5F') +
               '<div class="cd-arrow-explain">' +
@@ -2321,14 +2320,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
       steps.push({
         no: 'Enunciado',
-        text: 'Queremos ' + opVerb7 + ' las fracciones ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' y ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + '. Como tienen distinto denominador, <strong>no podemos ' + opVerb7 + ' trozos de diferente tamaño</strong>, así que tendremos que pasarlas a común denominador.',
+        text: 'Queremos ' + opVerb7 + ' las fracciones ' + vfracCol(p.a, p.b, 'f-c1', 'sm') + ' y ' + vfracCol(p.c, p.d, 'f-c2', 'sm') + '. Como tienen distinto denominador, <strong>no podemos ' + opVerb7 + ' trozos de diferente tamaño</strong>, así que pasaremos las fracciones a común denominador.',
         detail: 'Observa en el apoyo visual que cada fracción está dividida en partes de distinto tamaño.',
         render: function() { return s0_clean + renderTwoColoredBars(p.a, p.b, p.c, p.d, vfracCol(p.a, p.b, 'f-c1', 'sm'), vfracCol(p.c, p.d, 'f-c2', 'sm'), 'Los trozos no son del mismo tamaño, por eso no se pueden ' + opVerb7 + ' directamente.'); }
       });
       steps.push({
         no: 'Paso 1 de ' + (canSimp ? 3 : 2),
-        text: 'Hacemos el común denominador: primero calculamos <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong> y lo ponemos abajo dejando los numeradores en cajitas vacías mientras los ajustamos:',
-        detail: 'En cada tarjeta ves la explicación de cómo calcular el nuevo numerador.',
+        text: 'Para pasar a común denominador seguimos dos pasos:<br><strong>Primer paso:</strong> calculamos el <strong>m.c.m.</strong> de los denominadores, que será nuestro nuevo denominador: <strong>m.c.m.(' + p.b + ', ' + p.d + ') = ' + M + '</strong>.<br><strong>Segundo paso:</strong> ajustamos los numeradores buscando, para cada fracción, una nueva <strong>fracción equivalente</strong> con el nuevo denominador (lo tienes explicado abajo en las tarjetas de la <strong>1.ª fracción</strong> y la <strong>2.ª fracción</strong>).',
+        detail: 'En cada tarjeta ves paso a paso cómo calcular el nuevo numerador.',
         render: function() { return s0_hl + s1_box + mcmCardsHtml; }
       });
       steps.push({
