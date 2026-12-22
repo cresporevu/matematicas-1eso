@@ -13,6 +13,28 @@
     min-width: 0;
     overflow-wrap: break-word;
   }
+  .exam-question-box {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin: 18px 0;
+    text-align: center;
+  }
+  .exam-question-prompt {
+    font-size: 1rem;
+    color: var(--mut);
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .exam-question-expr {
+    font-family: var(--math);
+    font-size: clamp(1.35rem, 3.2vw, 2rem);
+    font-weight: 700;
+    color: var(--ink, inherit);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
 </style>
 </head>
 <body>
@@ -174,17 +196,17 @@
   </div>
 </section>
 
-<!-- VISTA 2: MODO EXAMEN REAL (15 PREGUNTAS · ANTI-TRAMPAS) -->
+<!-- VISTA 2: MODO EXAMEN REAL (25 PREGUNTAS · ANTI-TRAMPAS) -->
 <section class="exam-container hidden" id="examView">
   <div class="exam-card" id="examSetup">
     <div class="exam-header">
       <span class="exam-badge">EVALUACIÓN · 1.º ESO</span>
       <button class="link" id="btnBackToStudy" type="button">← Volver al modo estudio</button>
     </div>
-    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Operaciones combinadas con potencias (15 ejercicios)</h2>
+    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Potencias y raíces (25 ejercicios)</h2>
     <p style="color:var(--mut);margin:0 0 16px;">Lee atentamente las condiciones antes de comenzar:</p>
     <ul class="rules-list">
-      <li>Consta de <strong>15 operaciones combinadas con potencias</strong> (sin límite de tiempo por pregunta: hazlas con calma en tu cuaderno) en las que debes reducir toda la expresión a una única potencia.</li>
+      <li>Consta de <strong>25 ejercicios</strong> (sin límite de tiempo por pregunta: hazlos con calma en tu cuaderno): 20 operaciones combinadas con potencias (inicial, medio y alto) y 5 raíces cuadradas (3 exactas y 2 no exactas).</li>
       <li><strong>No se puede volver atrás</strong> ni repetir una pregunta una vez enviada.</li>
       <li><strong>Control de seguridad activo:</strong> Si cambias de pestaña, minimizas la ventana o intentas hacer captura de pantalla, <strong>quedará registrado en el informe final</strong> (y si sales 2 veces en la misma pregunta, se anulará).</li>
     </ul>
@@ -201,13 +223,13 @@
         </div>
       </div>
     </div>
-    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 15 preguntas</button>
+    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 25 preguntas</button>
     <p class="fb no" id="setupError"></p>
   </div>
 
   <div class="exam-card hidden" id="examRunning">
     <div class="exam-header">
-      <span class="exam-badge" id="examCounter">Pregunta 1 de 15</span>
+      <span class="exam-badge" id="examCounter">Pregunta 1 de 25</span>
       <div class="exam-stats">
         <span id="examStudentTag" style="color:var(--mut);"></span>
         <span class="timer-pill" id="examElapsed" title="Tiempo transcurrido">⏱ 00:00</span>
@@ -215,22 +237,42 @@
     </div>
 
     <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" id="examProgressFill" style="width:6.67%;"></div>
+      <div class="progress-bar-fill" id="examProgressFill" style="width:4%;"></div>
     </div>
 
     <div class="anti-cheat-banner" id="cheatBanner"></div>
 
-    <div class="exam-canvas-wrap" oncontextmenu="return false;">
-      <canvas id="examCanvas" width="760" height="135"></canvas>
+    <div class="exam-question-box">
+      <p class="exam-question-prompt" id="examPromptText"></p>
+      <div class="exam-question-expr" id="examQuestionHtml"></div>
     </div>
 
+    <!-- Entrada de potencia -->
     <div id="examPowArea" class="exam-input-group">
       <span style="font-family:var(--math);font-size:1.5rem;font-weight:700;">Potencia:</span>
       <span class="pow-input-wrap">
-        <input type="text" id="examBaseInput" class="base-in" placeholder="base" autocomplete="off">
-        <input type="text" id="examExpInput" class="exp-in" placeholder="exp" autocomplete="off">
+        <input type="text" id="examBaseInput" class="base-in" inputmode="numeric" placeholder="base" autocomplete="off" aria-label="Base">
+        <input type="text" id="examExpInput" class="exp-in" inputmode="numeric" placeholder="exp" autocomplete="off" aria-label="Exponente">
       </span>
       <button class="btn" id="btnSubmitExamPow" type="button">Siguiente pregunta →</button>
+    </div>
+
+    <!-- Entrada numérica simple (raíz exacta) -->
+    <div id="examSingleArea" class="exam-input-group hidden">
+      <span style="font-family:var(--math);font-size:1.4rem;font-weight:700;">Resultado:</span>
+      <input type="text" id="examSingleInput" inputmode="numeric" placeholder="Ej.: 9" autocomplete="off" style="width:110px;text-align:center;" aria-label="Resultado">
+      <button class="btn" id="btnSubmitExamSingle" type="button">Siguiente pregunta →</button>
+    </div>
+
+    <!-- Entrada aproximación (raíz no exacta) -->
+    <div id="examApproxArea" class="exam-input-group hidden">
+      <span class="dual-input">
+        <span>Entre</span>
+        <input type="text" id="examLowInput" inputmode="numeric" placeholder="6" autocomplete="off" aria-label="Número menor">
+        <span>y</span>
+        <input type="text" id="examHighInput" inputmode="numeric" placeholder="7" autocomplete="off" aria-label="Número mayor">
+      </span>
+      <button class="btn" id="btnSubmitExamApprox" type="button">Siguiente pregunta →</button>
     </div>
 
     <p class="fb no" id="examInputError" style="text-align:center;"></p>
@@ -248,7 +290,7 @@
       <div class="report-grid">
         <div class="stat-tile">
           <div class="lbl">Aciertos</div>
-          <div class="val" id="repScore">0 / 15</div>
+          <div class="val" id="repScore">0 / 25</div>
         </div>
         <div class="stat-tile">
           <div class="lbl">Calificación</div>
@@ -269,7 +311,7 @@
       </div>
     </div>
 
-    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 15 preguntas</h3>
+    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 25 preguntas</h3>
     <div style="overflow-x:auto;">
       <table class="review-table">
         <thead>
@@ -310,10 +352,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function factorPlain(b, e) { return e === 1 ? String(b) : b + toSup(e); }
 
   /* =========================================================
-     GENERADORES DE EJERCICIOS (3 NIVELES)
-     Nivel 1: Operaciones combinadas con potencias (sencillas)
-     Nivel 2: Operaciones combinadas con potencias (con corchetes y paréntesis)
-     Nivel 3: Raíces cuadradas exactas y no exactas
+     GENERADORES DE EJERCICIOS (3 NIVELES DE ESTUDIO + EXAMEN)
      ========================================================= */
   function buildExercise(level, seed) {
     var r = mulberry(seed * 17 + level * 31);
@@ -326,7 +365,6 @@ document.addEventListener('DOMContentLoaded', function() {
       var tpl = ri(1, 4);
 
       if (tpl === 1) {
-        // (b^e1 * b^e2)^p : b^e3
         var e1 = ri(1, 4), e2 = ri(2, 5), p = ri(2, 3);
         var sumIn = e1 + e2;
         var prodIn = sumIn * p;
@@ -334,8 +372,10 @@ document.addEventListener('DOMContentLoaded', function() {
         var resE = prodIn - e3;
 
         var exprPlain = '(' + factorPlain(b, e1) + ' · ' + factorPlain(b, e2) + ')' + toSup(p) + ' : ' + factorPlain(b, e3);
+        var exprHtml = '(' + factorHtml(b, e1) + ' · ' + factorHtml(b, e2) + ')<sup>' + p + '</sup> : ' + factorHtml(b, e3);
         return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlain,
+          prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+          htmlExpr: exprHtml,
           plainExpr: exprPlain,
           ansType: 'pow',
           expectedBase: b,
@@ -344,7 +384,7 @@ document.addEventListener('DOMContentLoaded', function() {
           steps: [
             {
               prefix: '',
-              html: '(' + factorHtml(b, e1) + ' · ' + factorHtml(b, e2) + ')<sup>' + p + '</sup> : ' + factorHtml(b, e3),
+              html: exprHtml,
               text: 'Calcula la operación combinada y exprésala como una única potencia.',
               detail: 'Empieza resolviendo el interior del paréntesis y aplica las propiedades de las potencias de la misma base.'
             },
@@ -377,14 +417,15 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       if (tpl === 2) {
-        // (b^e1 : b^e2)^p * b^e3
         var e2_2 = ri(2, 4), diffIn = ri(2, 4), e1_2 = e2_2 + diffIn;
         var p2 = ri(2, 3), prodIn2 = diffIn * p2;
         var e3_2 = ri(1, 5), resE2 = prodIn2 + e3_2;
 
         var exprPlain2 = '(' + factorPlain(b, e1_2) + ' : ' + factorPlain(b, e2_2) + ')' + toSup(p2) + ' · ' + factorPlain(b, e3_2);
+        var exprHtml2 = '(' + factorHtml(b, e1_2) + ' : ' + factorHtml(b, e2_2) + ')<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2);
         return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlain2,
+          prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+          htmlExpr: exprHtml2,
           plainExpr: exprPlain2,
           ansType: 'pow',
           expectedBase: b,
@@ -393,7 +434,7 @@ document.addEventListener('DOMContentLoaded', function() {
           steps: [
             {
               prefix: '',
-              html: '(' + factorHtml(b, e1_2) + ' : ' + factorHtml(b, e2_2) + ')<sup>' + p2 + '</sup> · ' + factorHtml(b, e3_2),
+              html: exprHtml2,
               text: 'Calcula la operación combinada y exprésala como una única potencia.',
               detail: 'Empieza resolviendo el interior del paréntesis y aplica las propiedades de las potencias de la misma base.'
             },
@@ -426,14 +467,15 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       if (tpl === 3) {
-        // (b^p1)^p2 * b^e3 : b^e4
         var p1_3 = ri(2, 4), p2_3 = ri(2, 3), prodP3 = p1_3 * p2_3;
         var e3_3 = ri(2, 5), sum3 = prodP3 + e3_3;
         var e4_3 = ri(2, sum3 - 1), resE3 = sum3 - e4_3;
 
         var exprPlain3 = '(' + b + toSup(p1_3) + ')' + toSup(p2_3) + ' · ' + b + toSup(e3_3) + ' : ' + b + toSup(e4_3);
+        var exprHtml3 = '(' + powHtml(b, p1_3) + ')<sup>' + p2_3 + '</sup> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3);
         return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlain3,
+          prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+          htmlExpr: exprHtml3,
           plainExpr: exprPlain3,
           ansType: 'pow',
           expectedBase: b,
@@ -442,7 +484,7 @@ document.addEventListener('DOMContentLoaded', function() {
           steps: [
             {
               prefix: '',
-              html: '(' + powHtml(b, p1_3) + ')<sup>' + p2_3 + '</sup> · ' + powHtml(b, e3_3) + ' : ' + powHtml(b, e4_3),
+              html: exprHtml3,
               text: 'Calcula la operación combinada y exprésala como una única potencia.',
               detail: 'Calcula primero la potencia de una potencia y después opera de izquierda a derecha.'
             },
@@ -474,14 +516,15 @@ document.addEventListener('DOMContentLoaded', function() {
         };
       }
 
-      // tpl === 4: (b^e1 * b^e2) : (b^p1)^p2
       var p1_4 = ri(2, 3), p2_4 = ri(2, 3), prodB4 = p1_4 * p2_4;
       var resE4 = ri(1, 5), sumA4 = prodB4 + resE4;
       var e1_4 = ri(2, sumA4 - 2), e2_4 = sumA4 - e1_4;
 
       var exprPlain4 = '(' + b + toSup(e1_4) + ' · ' + b + toSup(e2_4) + ') : (' + b + toSup(p1_4) + ')' + toSup(p2_4);
+      var exprHtml4 = '(' + powHtml(b, e1_4) + ' · ' + powHtml(b, e2_4) + ') : (' + powHtml(b, p1_4) + ')<sup>' + p2_4 + '</sup>';
       return {
-        canvasText: 'Reduce a una potencia:  ' + exprPlain4,
+        prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+        htmlExpr: exprHtml4,
         plainExpr: exprPlain4,
         ansType: 'pow',
         expectedBase: b,
@@ -490,7 +533,7 @@ document.addEventListener('DOMContentLoaded', function() {
         steps: [
           {
             prefix: '',
-            html: '(' + powHtml(b, e1_4) + ' · ' + powHtml(b, e2_4) + ') : (' + powHtml(b, p1_4) + ')<sup>' + p2_4 + '</sup>',
+            html: exprHtml4,
             text: 'Calcula la operación combinada y exprésala como una única potencia.',
             detail: 'Resuelve primero cada paréntesis por separado y después divide los resultados.'
           },
@@ -514,13 +557,12 @@ document.addEventListener('DOMContentLoaded', function() {
       };
     }
 
-    /* ----- NIVEL 2: Operaciones combinadas más complicadas (corchetes y varios paréntesis) ----- */
+    /* ----- NIVEL 2: Operaciones combinadas con corchetes y paréntesis ----- */
     if (level === 2) {
       var bC = pk([2, 3, 5, 7, 10]);
       var typeC = ri(1, 4);
 
       if (typeC === 1) {
-        // Modelo a): (b^e1 * b^e2) : (b^e3 * b)
         var e3_a = ri(3, 6);
         var sumRight = e3_a + 1;
         var resA = ri(1, 5);
@@ -528,8 +570,10 @@ document.addEventListener('DOMContentLoaded', function() {
         var e1_a = ri(2, sumLeft - 2), e2_a = sumLeft - e1_a;
 
         var exprPlainA = '(' + factorPlain(bC, e1_a) + ' · ' + factorPlain(bC, e2_a) + ') : (' + factorPlain(bC, e3_a) + ' · ' + bC + ')';
+        var exprHtmlA = '(' + factorHtml(bC, e1_a) + ' · ' + factorHtml(bC, e2_a) + ') : (' + factorHtml(bC, e3_a) + ' · ' + bC + ')';
         return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlainA,
+          prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+          htmlExpr: exprHtmlA,
           plainExpr: exprPlainA,
           ansType: 'pow',
           expectedBase: bC,
@@ -538,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function() {
           steps: [
             {
               prefix: '',
-              html: '(' + factorHtml(bC, e1_a) + ' · ' + factorHtml(bC, e2_a) + ') : (' + factorHtml(bC, e3_a) + ' · ' + bC + ')',
+              html: exprHtmlA,
               text: 'Calcula la operación combinada y exprésala como una única potencia.',
               detail: 'Resuelve primero cada paréntesis; recuerda que ' + bC + ' tiene exponente 1 (' + bC + '¹).'
             },
@@ -563,7 +607,6 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       if (typeC === 2) {
-        // Modelo b): [(b^p1)^p2 * b^e3] : (b^e4 * b^e5)
         var p1_b = ri(2, 3), p2_b = ri(2, 3), prodP_b = p1_b * p2_b;
         var e3_b = ri(2, 5), bracketSum = prodP_b + e3_b;
         var resB = ri(1, 4), rightSum = bracketSum - resB;
@@ -575,8 +618,10 @@ document.addEventListener('DOMContentLoaded', function() {
         var e4_b = ri(2, rightSum - 1), e5_b = rightSum - e4_b;
 
         var exprPlainB = '[(' + bC + toSup(p1_b) + ')' + toSup(p2_b) + ' · ' + bC + toSup(e3_b) + '] : (' + factorPlain(bC, e4_b) + ' · ' + factorPlain(bC, e5_b) + ')';
+        var exprHtmlB = '[(' + powHtml(bC, p1_b) + ')<sup>' + p2_b + '</sup> · ' + powHtml(bC, e3_b) + '] : (' + factorHtml(bC, e4_b) + ' · ' + factorHtml(bC, e5_b) + ')';
         return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlainB,
+          prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+          htmlExpr: exprHtmlB,
           plainExpr: exprPlainB,
           ansType: 'pow',
           expectedBase: bC,
@@ -585,7 +630,7 @@ document.addEventListener('DOMContentLoaded', function() {
           steps: [
             {
               prefix: '',
-              html: '[(' + powHtml(bC, p1_b) + ')<sup>' + p2_b + '</sup> · ' + powHtml(bC, e3_b) + '] : (' + factorHtml(bC, e4_b) + ' · ' + factorHtml(bC, e5_b) + ')',
+              html: exprHtmlB,
               text: 'Calcula la operación combinada y exprésala como una única potencia.',
               detail: 'Resuelve primero el interior del corchete y el paréntesis de la derecha.'
             },
@@ -618,14 +663,15 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       if (typeC === 3) {
-        // Modelo c): [(b^p1)^p2 : b^e3] * b^e4
         var p1_c = ri(2, 4), p2_c = ri(2, 3), prodP_c = p1_c * p2_c;
         var e3_c = ri(2, prodP_c - 1), bracketDiff = prodP_c - e3_c;
         var e4_c = ri(1, 5), resC = bracketDiff + e4_c;
 
         var exprPlainC = '[(' + bC + toSup(p1_c) + ')' + toSup(p2_c) + ' : ' + bC + toSup(e3_c) + '] · ' + factorPlain(bC, e4_c);
+        var exprHtmlC = '[(' + powHtml(bC, p1_c) + ')<sup>' + p2_c + '</sup> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c);
         return {
-          canvasText: 'Reduce a una potencia:  ' + exprPlainC,
+          prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+          htmlExpr: exprHtmlC,
           plainExpr: exprPlainC,
           ansType: 'pow',
           expectedBase: bC,
@@ -634,7 +680,7 @@ document.addEventListener('DOMContentLoaded', function() {
           steps: [
             {
               prefix: '',
-              html: '[(' + powHtml(bC, p1_c) + ')<sup>' + p2_c + '</sup> : ' + powHtml(bC, e3_c) + '] · ' + factorHtml(bC, e4_c),
+              html: exprHtmlC,
               text: 'Calcula la operación combinada y exprésala como una única potencia.',
               detail: 'Resuelve primero el interior del corchete de dentro hacia fuera.'
             },
@@ -666,15 +712,16 @@ document.addEventListener('DOMContentLoaded', function() {
         };
       }
 
-      // Modelo d): [(b^e1 : b^e2) * (b^e3)]^p : b^e4
       var e2_d = ri(2, 5), diff_d = ri(2, 4), e1_d = e2_d + diff_d;
       var e3_d = ri(2, 4), sumIn_d = diff_d + e3_d;
       var p_d = ri(2, 3), powBr_d = sumIn_d * p_d;
       var e4_d = ri(2, powBr_d - 2), resD = powBr_d - e4_d;
 
       var exprPlainD = '[(' + bC + toSup(e1_d) + ' : ' + bC + toSup(e2_d) + ') · (' + bC + toSup(e3_d) + ')]' + toSup(p_d) + ' : ' + bC + toSup(e4_d);
+      var exprHtmlD = '[(' + powHtml(bC, e1_d) + ' : ' + powHtml(bC, e2_d) + ') · (' + powHtml(bC, e3_d) + ')]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d);
       return {
-        canvasText: 'Reduce a una potencia:  ' + exprPlainD,
+        prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+        htmlExpr: exprHtmlD,
         plainExpr: exprPlainD,
         ansType: 'pow',
         expectedBase: bC,
@@ -683,7 +730,7 @@ document.addEventListener('DOMContentLoaded', function() {
         steps: [
           {
             prefix: '',
-            html: '[(' + powHtml(bC, e1_d) + ' : ' + powHtml(bC, e2_d) + ') · (' + powHtml(bC, e3_d) + ')]<sup>' + p_d + '</sup> : ' + powHtml(bC, e4_d),
+            html: exprHtmlD,
             text: 'Calcula la operación combinada y exprésala como una única potencia.',
             detail: 'Empieza por el paréntesis interior, sigue con el corchete y termina con la división final.'
           },
@@ -725,75 +772,158 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* ----- NIVEL 3: Raíces cuadradas exactas y no exactas ----- */
     var isExact = r() < 0.5;
-    if (isExact) {
-      var root = ri(1, 15), sq = root * root;
-      return {
-        canvasText: 'Raíz exacta:  √' + sq,
-        plainExpr: '√' + sq,
-        ansType: 'single',
-        expected: String(root),
-        expectedDisplay: String(root),
-        steps: [
-          {
-            prefix: '',
-            html: sqHtml(sq),
-            text: 'Buscamos un número natural que, al multiplicarlo por sí mismo, nos dé ' + sq + '.',
-            detail: 'Consulta la tabla de cuadrados perfectos hasta 15² = 225.'
-          },
-          {
-            prefix: '→',
-            prevHlHtml: '<span class="hl">' + sqHtml(sq) + '</span>',
-            resHtml: '<span class="res">' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq + '</span>',
-            html: 'Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq,
-            text: 'Comprobamos que ' + root + ' · ' + root + ' = ' + root + '² = ' + sq + '.',
-            detail: 'No escribimos "=" entre √' + sq + ' y ' + sq + ', porque √' + sq + ' vale ' + root + ', no ' + sq + '.'
-          },
-          {
-            prefix: '=',
-            prevHlHtml: 'Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq,
-            resHtml: '<span class="res">' + root + '</span>',
-            html: String(root),
-            text: 'Por tanto, √' + sq + ' = ' + root + '.',
-            detail: 'La raíz cuadrada exacta de ' + sq + ' es ' + root + '.'
-          }
-        ]
-      };
-    } else {
-      var low = ri(2, 14), high = low + 1;
-      var numInt = ri(low * low + 1, high * high - 1);
-      return {
-        canvasText: '¿Entre qué dos números está √' + numInt + '?',
-        plainExpr: 'Raíz no exacta: √' + numInt,
-        ansType: 'approx',
-        expectedLow: low,
-        expectedHigh: high,
-        expectedDisplay: 'Entre ' + low + ' y ' + high,
-        steps: [
-          {
-            prefix: '',
-            html: sqHtml(numInt),
-            text: numInt + ' no es un cuadrado perfecto. Buscamos en la tabla entre qué dos cuadrados consecutivos está.',
-            detail: 'Probamos cuadrados perfectos cercanos a ' + numInt + '.'
-          },
-          {
-            prefix: '→',
-            prevHlHtml: '<span class="hl">' + sqHtml(numInt) + '</span>',
-            resHtml: '<span class="res">' + powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2) + '</span>',
-            html: powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2),
-            text: 'Como ' + (low*low) + ' < ' + numInt + ' < ' + (high*high) + ', su raíz está entre ' + low + ' y ' + high + '.',
-            detail: 'El cuadrado anterior es ' + (low*low) + ' (' + low + '²) y el siguiente es ' + (high*high) + ' (' + high + '²).'
-          },
-          {
-            prefix: '⇒',
-            prevHlHtml: powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2),
-            resHtml: '<span class="res">Entre ' + low + ' y ' + high + '</span>',
-            html: 'Entre ' + low + ' y ' + high,
-            text: 'Por tanto, √' + numInt + ' está entre ' + low + ' y ' + high + '.',
-            detail: 'Queda comprendida entre dos números naturales consecutivos.'
-          }
-        ]
-      };
+    if (isExact) return buildExactRoot(seed);
+    return buildApproxRoot(seed);
+  }
+
+  function buildExactRoot(seed) {
+    var r = mulberry(seed * 23 + 11);
+    var root = Math.floor(r() * 15) + 1;
+    var sq = root * root;
+    return {
+      prompt: 'Calcula la raíz cuadrada exacta:',
+      htmlExpr: sqHtml(sq),
+      plainExpr: '√' + sq,
+      ansType: 'single',
+      expected: String(root),
+      expectedDisplay: String(root),
+      steps: [
+        {
+          prefix: '',
+          html: sqHtml(sq),
+          text: 'Buscamos un número natural que, al multiplicarlo por sí mismo, nos dé ' + sq + '.',
+          detail: 'Consulta la tabla de cuadrados perfectos hasta 15² = 225.'
+        },
+        {
+          prefix: '→',
+          prevHlHtml: '<span class="hl">' + sqHtml(sq) + '</span>',
+          resHtml: '<span class="res">' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq + '</span>',
+          html: 'Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq,
+          text: 'Comprobamos que ' + root + ' · ' + root + ' = ' + root + '² = ' + sq + '.',
+          detail: 'No escribimos "=" entre √' + sq + ' y ' + sq + ', porque √' + sq + ' vale ' + root + ', no ' + sq + '.'
+        },
+        {
+          prefix: '=',
+          prevHlHtml: 'Como ' + root + ' · ' + root + ' = ' + powHtml(root, 2) + ' = ' + sq,
+          resHtml: '<span class="res">' + root + '</span>',
+          html: String(root),
+          text: 'Por tanto, √' + sq + ' = ' + root + '.',
+          detail: 'La raíz cuadrada exacta de ' + sq + ' es ' + root + '.'
+        }
+      ]
+    };
+  }
+
+  // Raíz no exacta entre dos números menores que 10 (low de 2 a 8, high de 3 a 9)
+  function buildApproxRoot(seed) {
+    var r = mulberry(seed * 29 + 17);
+    var low = Math.floor(r() * 7) + 2; // 2..8
+    var high = low + 1;                // 3..9
+    var minN = low * low + 1;
+    var maxN = high * high - 1;
+    var numInt = Math.floor(r() * (maxN - minN + 1)) + minN;
+    return {
+      prompt: 'Esta raíz no es exacta. Indica entre qué dos números naturales consecutivos está:',
+      htmlExpr: sqHtml(numInt),
+      plainExpr: 'Raíz no exacta: √' + numInt,
+      ansType: 'approx',
+      expectedLow: low,
+      expectedHigh: high,
+      expectedDisplay: 'Entre ' + low + ' y ' + high,
+      steps: [
+        {
+          prefix: '',
+          html: sqHtml(numInt),
+          text: numInt + ' no es un cuadrado perfecto. Buscamos en la tabla entre qué dos cuadrados consecutivos está.',
+          detail: 'Probamos cuadrados perfectos cercanos a ' + numInt + '.'
+        },
+        {
+          prefix: '→',
+          prevHlHtml: '<span class="hl">' + sqHtml(numInt) + '</span>',
+          resHtml: '<span class="res">' + powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2) + '</span>',
+          html: powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2),
+          text: 'Como ' + (low*low) + ' < ' + numInt + ' < ' + (high*high) + ', su raíz está entre ' + low + ' y ' + high + '.',
+          detail: 'El cuadrado anterior es ' + (low*low) + ' (' + low + '²) y el siguiente es ' + (high*high) + ' (' + high + '²).'
+        },
+        {
+          prefix: '⇒',
+          prevHlHtml: powHtml(low, 2) + ' = ' + (low*low) + ' &lt; ' + numInt + ' &lt; ' + (high*high) + ' = ' + powHtml(high, 2),
+          resHtml: '<span class="res">Entre ' + low + ' y ' + high + '</span>',
+          html: 'Entre ' + low + ' y ' + high,
+          text: 'Por tanto, √' + numInt + ' está entre ' + low + ' y ' + high + '.',
+          detail: 'Queda comprendida entre dos números naturales consecutivos.'
+        }
+      ]
+    };
+  }
+
+  /* ----- PROPUESTA 1 (Nivel alto): Doble corchete / potencia de un corchete ----- */
+  function buildHighProp1(seed) {
+    var r = mulberry(seed * 37 + 5);
+    function ri(min, max) { return Math.floor(r() * (max - min + 1)) + min; }
+    function pk(arr) { return arr[Math.floor(r() * arr.length)]; }
+
+    var b = pk([2, 3, 5, 7, 10]);
+    var e1 = ri(2, 4), e2 = ri(1, 3), p1 = ri(2, 3);
+    var p2 = ri(2, 3), p3 = 2;
+    var leftIn = (e1 + e2) * p1;
+    var rightIn = p2 * p3;
+    while (leftIn <= rightIn) {
+      e1++;
+      leftIn = (e1 + e2) * p1;
     }
+    var diff = leftIn - rightIn;
+    var pOut = 2;
+    var powOut = diff * pOut;
+    var eFinal = ri(1, Math.max(2, Math.min(5, powOut - 1)));
+    var isDiv = r() < 0.5;
+    var resE = isDiv ? powOut - eFinal : powOut + eFinal;
+    var op = isDiv ? ' : ' : ' · ';
+
+    var exprPlain = '[(' + factorPlain(b, e1) + ' · ' + factorPlain(b, e2) + ')' + toSup(p1) + ' : (' + b + toSup(p2) + ')' + toSup(p3) + ']' + toSup(pOut) + op + factorPlain(b, eFinal);
+    var exprHtml = '[(' + factorHtml(b, e1) + ' · ' + factorHtml(b, e2) + ')<sup>' + p1 + '</sup> : (' + powHtml(b, p2) + ')<sup>' + p3 + '</sup>]<sup>' + pOut + '</sup>' + op + factorHtml(b, eFinal);
+    return {
+      prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+      htmlExpr: exprHtml,
+      plainExpr: exprPlain,
+      ansType: 'pow',
+      expectedBase: b,
+      expectedExp: resE,
+      expectedDisplay: b + toSup(resE)
+    };
+  }
+
+  /* ----- PROPUESTA 2 (Nivel alto): Exponentes 1 y 0 mezclados ----- */
+  function buildHighProp2(seed) {
+    var r = mulberry(seed * 41 + 9);
+    function ri(min, max) { return Math.floor(r() * (max - min + 1)) + min; }
+    function pk(arr) { return arr[Math.floor(r() * arr.length)]; }
+
+    var b = pk([2, 3, 5, 7, 10]);
+    var e1 = ri(3, 5);
+    var pIn = ri(2, 3);
+    var leftSum = e1 + 1; // b^e1 * b^1 * b^0
+    var rightSum = ri(2, leftSum - 1);
+    var r1 = 1, r2 = rightSum - 1;
+    var diff = leftSum - rightSum;
+    var pOut = ri(2, 3);
+    var powOut = diff * pOut;
+    var addEnd = r() < 0.5 ? 1 : 0;
+    var resE = powOut + addEnd;
+    var endPlain = addEnd === 1 ? String(b) : b + toSup(0);
+    var endHtml = addEnd === 1 ? String(b) : powHtml(b, 0);
+
+    var exprPlain = '[(' + b + toSup(e1) + ' · ' + b + ' · ' + b + toSup(0) + ') : (' + factorPlain(b, r1) + ' · ' + factorPlain(b, r2) + ')]' + toSup(pOut) + ' · ' + endPlain;
+    var exprHtml = '[(' + powHtml(b, e1) + ' · ' + b + ' · ' + powHtml(b, 0) + ') : (' + factorHtml(b, r1) + ' · ' + factorHtml(b, r2) + ')]<sup>' + pOut + '</sup> · ' + endHtml;
+    return {
+      prompt: 'Reduce esta operación a una única potencia (escribe la base y el exponente):',
+      htmlExpr: exprHtml,
+      plainExpr: exprPlain,
+      ansType: 'pow',
+      expectedBase: b,
+      expectedExp: resE,
+      expectedDisplay: b + toSup(resE)
+    };
   }
 
   /* =========================================================
@@ -1007,9 +1137,9 @@ document.addEventListener('DOMContentLoaded', function() {
   $('btnCloseTheory').addEventListener('click', function() { showView('study'); });
 
   /* =========================================================
-     MODO EXAMEN (15 PREGUNTAS: 5 SENCILLAS + 10 COMPLICADAS)
+     MODO EXAMEN (25 PREGUNTAS: 5 N1 + 10 N2 + 5 ALTO + 5 RAÍCES)
      ========================================================= */
-  var EXAM_TOTAL = 15;
+  var EXAM_TOTAL = 25;
   var exam = {
     active: false, student: '', course: '', questions: [], currentIndex: 0,
     records: [], totalSeconds: 0, qStartSec: 0, timerId: null,
@@ -1019,36 +1149,6 @@ document.addEventListener('DOMContentLoaded', function() {
   function formatTime(sec) {
     var m = Math.floor(sec / 60), s = sec % 60;
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-  }
-
-  function drawProtectedQuestion(text) {
-    var canvas = $('examCanvas');
-    var ctx = canvas.getContext('2d');
-    var w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.save();
-    ctx.fillStyle = 'rgba(130, 140, 145, 0.08)';
-    ctx.font = 'bold 15px system-ui, sans-serif';
-    ctx.rotate(-0.12);
-    for (var x = -100; x < w + 100; x += 210) {
-      for (var y = 30; y < h + 80; y += 45) {
-        ctx.fillText(exam.student + ' · 1º ESO', x, y);
-      }
-    }
-    ctx.restore();
-
-    var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    ctx.fillStyle = isDark ? '#E8EEF0' : '#1E2A32';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    var fontSize = 31;
-    ctx.font = '600 ' + fontSize + 'px Georgia, "Cambria Math", serif';
-    while (ctx.measureText(text).width > w - 40 && fontSize > 17) {
-      fontSize -= 2;
-      ctx.font = '600 ' + fontSize + 'px Georgia, "Cambria Math", serif';
-    }
-    ctx.fillText(text, w / 2, h / 2);
   }
 
   function registerIncident(reason) {
@@ -1073,6 +1173,8 @@ document.addEventListener('DOMContentLoaded', function() {
   function generateExamQuestions() {
     var qs = [];
     var used = {};
+
+    // 5 de Nivel 1
     while (qs.length < 5) {
       var ex1 = buildExercise(1, randSeed() + qs.length * 137);
       if (!used[ex1.plainExpr]) {
@@ -1080,11 +1182,44 @@ document.addEventListener('DOMContentLoaded', function() {
         qs.push(ex1);
       }
     }
-    while (qs.length < EXAM_TOTAL) {
+    // 10 de Nivel 2
+    while (qs.length < 15) {
       var ex2 = buildExercise(2, randSeed() + qs.length * 193);
       if (!used[ex2.plainExpr]) {
         used[ex2.plainExpr] = true;
         qs.push(ex2);
+      }
+    }
+    // 2 de Nivel alto (Propuesta 1: doble corchete / potencia de corchete)
+    while (qs.length < 17) {
+      var exH1 = buildHighProp1(randSeed() + qs.length * 211);
+      if (!used[exH1.plainExpr]) {
+        used[exH1.plainExpr] = true;
+        qs.push(exH1);
+      }
+    }
+    // 3 de Nivel alto (Propuesta 2: exponentes 1 y 0 mezclados)
+    while (qs.length < 20) {
+      var exH2 = buildHighProp2(randSeed() + qs.length * 251);
+      if (!used[exH2.plainExpr]) {
+        used[exH2.plainExpr] = true;
+        qs.push(exH2);
+      }
+    }
+    // 3 Raíces exactas
+    while (qs.length < 23) {
+      var exRE = buildExactRoot(randSeed() + qs.length * 307);
+      if (!used[exRE.plainExpr]) {
+        used[exRE.plainExpr] = true;
+        qs.push(exRE);
+      }
+    }
+    // 2 Raíces no exactas (< 10)
+    while (qs.length < EXAM_TOTAL) {
+      var exRA = buildApproxRoot(randSeed() + qs.length * 353);
+      if (!used[exRA.plainExpr]) {
+        used[exRA.plainExpr] = true;
+        qs.push(exRA);
       }
     }
     return qs;
@@ -1099,10 +1234,25 @@ document.addEventListener('DOMContentLoaded', function() {
     $('examCounter').textContent = 'Pregunta ' + (exam.currentIndex + 1) + ' de ' + EXAM_TOTAL;
     $('examProgressFill').style.width = (((exam.currentIndex + 1) / EXAM_TOTAL) * 100) + '%';
 
-    drawProtectedQuestion(q.canvasText);
-    $('examBaseInput').value = '';
-    $('examExpInput').value = '';
-    $('examBaseInput').focus();
+    $('examPromptText').textContent = q.prompt;
+    $('examQuestionHtml').innerHTML = q.htmlExpr;
+
+    $('examPowArea').classList.toggle('hidden', q.ansType !== 'pow');
+    $('examSingleArea').classList.toggle('hidden', q.ansType !== 'single');
+    $('examApproxArea').classList.toggle('hidden', q.ansType !== 'approx');
+
+    if (q.ansType === 'pow') {
+      $('examBaseInput').value = '';
+      $('examExpInput').value = '';
+      $('examBaseInput').focus();
+    } else if (q.ansType === 'single') {
+      $('examSingleInput').value = '';
+      $('examSingleInput').focus();
+    } else {
+      $('examLowInput').value = '';
+      $('examHighInput').value = '';
+      $('examLowInput').focus();
+    }
   }
 
   function recordAnswerAndAdvance(userStr, isOk) {
@@ -1228,7 +1378,24 @@ document.addEventListener('DOMContentLoaded', function() {
     recordAnswerAndAdvance(b + toSup(e), b === q.expectedBase && e === q.expectedExp);
   });
 
+  $('btnSubmitExamSingle').addEventListener('click', function() {
+    var q = exam.questions[exam.currentIndex];
+    var val = $('examSingleInput').value.trim();
+    if (!val || isNaN(Number(val))) { $('examInputError').textContent = 'Introduce un número entero.'; return; }
+    recordAnswerAndAdvance(String(Number(val)), String(Number(val)) === q.expected);
+  });
+
+  $('btnSubmitExamApprox').addEventListener('click', function() {
+    var q = exam.questions[exam.currentIndex];
+    var lo = parseInt($('examLowInput').value.trim(), 10);
+    var hi = parseInt($('examHighInput').value.trim(), 10);
+    if (isNaN(lo) || isNaN(hi)) { $('examInputError').textContent = 'Introduce dos números naturales consecutivos.'; return; }
+    recordAnswerAndAdvance('Entre ' + lo + ' y ' + hi, lo === q.expectedLow && hi === q.expectedHigh);
+  });
+
   $('examExpInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('btnSubmitExamPow').click(); });
+  $('examSingleInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('btnSubmitExamSingle').click(); });
+  $('examHighInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('btnSubmitExamApprox').click(); });
 
   /* Inicializar */
   var l0 = 1, s0 = randSeed();
