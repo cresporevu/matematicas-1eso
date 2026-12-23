@@ -196,17 +196,17 @@
   </div>
 </section>
 
-<!-- VISTA 2: MODO EXAMEN REAL (25 PREGUNTAS · ANTI-TRAMPAS) -->
+<!-- VISTA 2: MODO EXAMEN REAL (30 PREGUNTAS · ANTI-TRAMPAS) -->
 <section class="exam-container hidden" id="examView">
   <div class="exam-card" id="examSetup">
     <div class="exam-header">
       <span class="exam-badge">EVALUACIÓN · 1.º ESO</span>
       <button class="link" id="btnBackToStudy" type="button">← Volver al modo estudio</button>
     </div>
-    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Potencias y raíces (25 ejercicios)</h2>
+    <h2 style="margin:0 0 8px;font-family:var(--math);">Examen: Potencias y raíces (30 ejercicios)</h2>
     <p style="color:var(--mut);margin:0 0 16px;">Lee atentamente las condiciones antes de comenzar:</p>
     <ul class="rules-list">
-      <li>Consta de <strong>25 ejercicios</strong> (sin límite de tiempo por pregunta: hazlos con calma en tu cuaderno): 20 operaciones combinadas con potencias (inicial, medio y alto) y 5 raíces cuadradas (3 exactas y 2 no exactas).</li>
+      <li>Consta de <strong>30 ejercicios</strong> (sin límite de tiempo por pregunta: hazlos con calma en tu cuaderno): 20 operaciones combinadas con potencias (inicial, medio y alto) y 10 raíces cuadradas (5 exactas y 5 no exactas).</li>
       <li><strong>No se puede volver atrás</strong> ni repetir una pregunta una vez enviada.</li>
       <li><strong>Control de seguridad activo:</strong> Si cambias de pestaña, minimizas la ventana o intentas hacer captura de pantalla, <strong>quedará registrado en el informe final</strong> (y si sales 2 veces en la misma pregunta, se anulará).</li>
     </ul>
@@ -223,13 +223,13 @@
         </div>
       </div>
     </div>
-    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 25 preguntas</button>
+    <button class="btn" id="btnStartExam" type="button">Comenzar examen de 30 preguntas</button>
     <p class="fb no" id="setupError"></p>
   </div>
 
   <div class="exam-card hidden" id="examRunning">
     <div class="exam-header">
-      <span class="exam-badge" id="examCounter">Pregunta 1 de 25</span>
+      <span class="exam-badge" id="examCounter">Pregunta 1 de 30</span>
       <div class="exam-stats">
         <span id="examStudentTag" style="color:var(--mut);"></span>
         <span class="timer-pill" id="examElapsed" title="Tiempo transcurrido">⏱ 00:00</span>
@@ -290,7 +290,7 @@
       <div class="report-grid">
         <div class="stat-tile">
           <div class="lbl">Aciertos</div>
-          <div class="val" id="repScore">0 / 25</div>
+          <div class="val" id="repScore">0 / 30</div>
         </div>
         <div class="stat-tile">
           <div class="lbl">Calificación</div>
@@ -311,7 +311,7 @@
       </div>
     </div>
 
-    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 25 preguntas</h3>
+    <h3 style="margin:0 0 8px;font-size:1.05rem;">Desglose de las 30 preguntas</h3>
     <div style="overflow-x:auto;">
       <table class="review-table">
         <thead>
@@ -1137,9 +1137,9 @@ document.addEventListener('DOMContentLoaded', function() {
   $('btnCloseTheory').addEventListener('click', function() { showView('study'); });
 
   /* =========================================================
-     MODO EXAMEN (25 PREGUNTAS: 5 N1 + 10 N2 + 5 ALTO + 5 RAÍCES)
+     MODO EXAMEN (30 PREGUNTAS: 5 N1 + 10 N2 + 5 ALTO + 10 RAÍCES)
      ========================================================= */
-  var EXAM_TOTAL = 25;
+  var EXAM_TOTAL = 30;
   var exam = {
     active: false, student: '', course: '', questions: [], currentIndex: 0,
     records: [], totalSeconds: 0, qStartSec: 0, timerId: null,
@@ -1206,15 +1206,15 @@ document.addEventListener('DOMContentLoaded', function() {
         qs.push(exH2);
       }
     }
-    // 3 Raíces exactas
-    while (qs.length < 23) {
+    // 5 Raíces exactas
+    while (qs.length < 25) {
       var exRE = buildExactRoot(randSeed() + qs.length * 307);
       if (!used[exRE.plainExpr]) {
         used[exRE.plainExpr] = true;
         qs.push(exRE);
       }
     }
-    // 2 Raíces no exactas (< 10)
+    // 5 Raíces no exactas (< 10)
     while (qs.length < EXAM_TOTAL) {
       var exRA = buildApproxRoot(randSeed() + qs.length * 353);
       if (!used[exRA.plainExpr]) {

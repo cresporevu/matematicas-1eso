@@ -1118,7 +1118,7 @@
   </div>
 </section>
 
-<!-- VISTA 2: MODO EXAMEN REAL (15 EJERCICIOS) -->
+<!-- VISTA 2: MODO EXAMEN REAL (18 EJERCICIOS) -->
 <section class="exam-container hidden" id="examView">
   <div class="exam-card" id="examSetup">
     <div class="exam-header">
@@ -2592,9 +2592,10 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   /* =========================================================
-     MODO EXAMEN REAL (15 EJERCICIOS)
+     MODO EXAMEN REAL (18 EJERCICIOS)
      ========================================================= */
-  var EXAM_TOTAL = 15;
+  var EXAM_TOTAL = 18;
+  var MAX_SCORE = 10;
   var exam = { active: false, student: '', course: '', questions: [], currentIndex: 0, records: [], incidents: 0, questionLeaves: 0, qSeconds: 0, totalSeconds: 0, interval: null, startTimeStr: '' };
 
   function examQuestionHTML(q) {
@@ -2689,7 +2690,20 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!groupLetter || !/^[A-ZÑÁÉÍÓÚ0-9]+$/.test(groupLetter)) { $('setupError').textContent = 'Por favor, escribe la letra de tu curso de 1.º ESO.'; return; }
 
     exam.active = true; exam.student = name; exam.course = '1.º ESO ' + groupLetter;
-    exam.questions = []; exam.records = []; exam.currentIndex = 0; exam.incidents = 0; exam.questionLeaves = 0; exam.qSeconds = 0; exam.totalSeconds = 0;
+    exam.questions = [];
+    for (var s = 0; s < 2; s++) {
+      var qAdd = createProblem(7, baseSeed + 89 + s * 13); qAdd.op = '+'; qAdd.weight = 0.5;
+      var qSub = createProblem(7, baseSeed + 107 + s * 17); qSub.op = '-'; qSub.weight = 0.5;
+      var qMul = createProblem(8, baseSeed + 127 + s * 19); qMul.op = '·'; qMul.weight = 0.5;
+      var qDiv = createProblem(8, baseSeed + 149 + s * 23); qDiv.op = ':'; qDiv.weight = 0.5;
+      exam.questions.push(qAdd, qSub, qMul, qDiv);
+    }
+    for (var i = 0; i < 10; i++) {
+      var qComb = createProblem(9, baseSeed + 200 + i * 59);
+      qComb.weight = 0.6;
+      exam.questions.push(qComb);
+    }
+    exam.currentIndex = 0; exam.incidents = 0; exam.questionLeaves = 0; exam.qSeconds = 0; exam.totalSeconds = 0;
     var now = new Date(); exam.startTimeStr = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
     var baseSeed = Date.now() % 100000;
@@ -2743,12 +2757,12 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function submitCurrentExamAnswer(forced, reasonTag, cmpValue) {
-    var idx = exam.currentIndex, q = exam.questions[idx], sol = solveProblem(q);
+    var idx = exam.currentIndex, q = exam.questions[idx], sol = solveProblem(q), w = q.weight || 1;
     if (sol.mode === 'single') {
       var raw = $('examSingleInput').value.trim(), v = Number(raw);
       if (!forced && (raw === '' || !Number.isInteger(v) || v <= 0)) { $('examInputError').textContent = 'Introduce un número entero positivo.'; return; }
       var okS = !forced && (v === sol.val);
-      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : String(v), correctAns: String(sol.val), timeSpent: formatDuration(exam.qSeconds), score: okS ? 1 : 0, status: okS ? 'ok' : 'fail' });
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : String(v), correctAns: String(sol.val), timeSpent: formatDuration(exam.qSeconds), score: okS ? w : 0, weight: w, status: okS ? 'ok' : 'fail' });
     } else if (sol.mode === 'mix') {
       var uW = Number($('examMixIntInput').value.trim()), uMN = Number($('examMixNumInput').value.trim()), uMD = Number($('examMixDenInput').value.trim());
       if (!forced && (!Number.isInteger(uW) || !Number.isInteger(uMN) || !Number.isInteger(uMD) || uW <= 0 || uMN <= 0 || uMD <= 0)) { $('examInputError').textContent = 'Completa la parte entera y la fracción propia.'; return; }
@@ -2757,16 +2771,16 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (sol.mode === 'cmp') {
       if (!forced && !cmpValue) { $('examInputError').textContent = 'Pulsa uno de los botones (<, = o >).'; return; }
       var okC = !forced && (cmpValue === sol.val);
-      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : cmpValue, correctAns: sol.val, timeSpent: formatDuration(exam.qSeconds), score: okC ? 1 : 0, status: okC ? 'ok' : 'fail' });
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : cmpValue, correctAns: sol.val, timeSpent: formatDuration(exam.qSeconds), score: okC ? w : 0, weight: w, status: okC ? 'ok' : 'fail' });
     } else {
       var rawN = $('examNumInput').value.replace(/−/g, '-').trim(), rawD = $('examDenInput').value.trim(), uN = Number(rawN), uD = Number(rawD);
       if (!forced && (rawN === '' || rawD === '' || !Number.isInteger(uN) || !Number.isInteger(uD) || uD <= 0)) { $('examInputError').textContent = 'Completa numerador y denominador (si es entero, pon 1 abajo).'; return; }
       var scoreF = 0, statusF = 'fail';
       if (!forced) {
-        if (uN === sol.n && uD === sol.d) { scoreF = 1; statusF = 'ok'; }
-        else if (uN * sol.d === uD * sol.n) { scoreF = 0.5; statusF = 'half'; }
+        if (uN === sol.n && uD === sol.d) { scoreF = w; statusF = 'ok'; }
+        else if (uN * sol.d === uD * sol.n) { scoreF = w / 2; statusF = 'half'; }
       }
-      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : plainFrac(uN, uD), correctAns: plainFrac(sol.n, sol.d), timeSpent: formatDuration(exam.qSeconds), score: scoreF, status: statusF });
+      exam.records.push({ num: idx + 1, expr: plainProblemText(q), userAns: forced ? ('Anulada (' + reasonTag + ')') : plainFrac(uN, uD), correctAns: plainFrac(sol.n, sol.d), timeSpent: formatDuration(exam.qSeconds), score: scoreF, weight: w, status: statusF });
     }
     exam.currentIndex++;
     if (exam.currentIndex >= EXAM_TOTAL) finishExam(); else renderExamQuestion();
@@ -2788,7 +2802,8 @@ document.addEventListener('DOMContentLoaded', function() {
     $('examRunning').classList.add('hidden'); $('examFinished').classList.remove('hidden');
     var totalPts = exam.records.reduce(function(acc, r){ return acc + r.score; }, 0);
     var ptsStr = (totalPts % 1 === 0) ? String(totalPts) : totalPts.toFixed(1).replace('.', ',');
-    var grade = ((totalPts / EXAM_TOTAL) * 10).toFixed(2).replace('.', ',');
+    var maxPts = exam.questions.reduce(function(acc, q){ return acc + (q.weight || 1); }, 0);
+    var grade = ((totalPts / (maxPts || 1)) * 10).toFixed(2).replace('.', ',');
     var timeStr = formatDuration(exam.totalSeconds);
     var verifyCode = 'FRA1-' + Math.abs((exam.student + ptsStr + exam.totalSeconds).split('').reduce(function(a,b){return ((a<<5)-a)+b.charCodeAt(0)|0;},0)).toString(36).toUpperCase().slice(0,6);
 
